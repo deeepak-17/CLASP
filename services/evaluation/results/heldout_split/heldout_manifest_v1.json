@@ -1,0 +1,741 @@
+{
+  "manifest_version": "1.0.0",
+  "split_config": {
+    "function": "evaluation.partitions.materialize.split_held_out",
+    "seed": 20260616,
+    "held_out_fraction": 0.1,
+    "rule": "round(n*fraction) clamped to [1, n-1]; order by sha256(seed:client_id:file_id)"
+  },
+  "datasets": [
+    [
+      "datasets/partitions/manifest.json",
+      "1d2d6f6eae8eb65bb1b4ce0c22cc6f4fa7f86b2782b259025f03e77e3e2f3dac"
+    ],
+    [
+      "datasets/partitions/scientific/manifest.json",
+      "5901ae1ae5c8327f853f707bcd002411bf8b0b5811565cf61b540a0b472333ed"
+    ]
+  ],
+  "clients": [
+    {
+      "key": "scientific/client-numpy",
+      "client_id": "client-numpy",
+      "cluster_id": "numpy",
+      "partition_manifest": "datasets/partitions/scientific/manifest.json",
+      "corpus_sha256": "5901ae1ae5c8327f853f707bcd002411bf8b0b5811565cf61b540a0b472333ed",
+      "shard_content_sha256": "5e0859f5726edf9514a43b308f3ceedc799001e78625f363d978cd1f27bea1e8",
+      "num_files_total": 221,
+      "num_kept": 199,
+      "num_held_out": 22,
+      "kept_file_ids_sha256": "af14839f5dc84cf4b216c30dcd9f88f968d5871b8f2a10c335a01442252f39dd",
+      "held_out_files": [
+        {
+          "file_id": "numpy:numpy/_core/code_generators/genapi.py",
+          "relative_path": "numpy/_core/code_generators/genapi.py",
+          "content_sha256": "b603dfa97299a6e5b17ad384cd29c52b2671653c89df4cf0da9bc79f353fe9c2",
+          "num_lines": 569
+        },
+        {
+          "file_id": "numpy:numpy/_core/defchararray.py",
+          "relative_path": "numpy/_core/defchararray.py",
+          "content_sha256": "58bf90d2cc25328d0b6e5dd344d68aca8cc48a384d759ab9ebc1ed11ed4a464f",
+          "num_lines": 1402
+        },
+        {
+          "file_id": "numpy:numpy/_typing/_nested_sequence.py",
+          "relative_path": "numpy/_typing/_nested_sequence.py",
+          "content_sha256": "e5e35a559015f6d6502c558760eb95b37dfa263a22696c72650edc30a6fa9b52",
+          "num_lines": 86
+        },
+        {
+          "file_id": "numpy:numpy/core/_utils.py",
+          "relative_path": "numpy/core/_utils.py",
+          "content_sha256": "b39ee6ef268e9de6942258d3e16af0a97fadaaa7b1088a264902a078bd744485",
+          "num_lines": 21
+        },
+        {
+          "file_id": "numpy:numpy/distutils/armccompiler.py",
+          "relative_path": "numpy/distutils/armccompiler.py",
+          "content_sha256": "f2a51a621f101ce265cfb30dbe4b8937261d08e0a2bee5b4a5b99fff638f66ed",
+          "num_lines": 26
+        },
+        {
+          "file_id": "numpy:numpy/distutils/command/autodist.py",
+          "relative_path": "numpy/distutils/command/autodist.py",
+          "content_sha256": "f0a5b0af99a78d7db4529638213443c7e3eb780a7287d33b07dd88c2c12d4ec4",
+          "num_lines": 148
+        },
+        {
+          "file_id": "numpy:numpy/distutils/command/build_clib.py",
+          "relative_path": "numpy/distutils/command/build_clib.py",
+          "content_sha256": "4c2b990e945df193d91fa491c0865c5990b76a819cd7c46597a15871ac12eaa6",
+          "num_lines": 469
+        },
+        {
+          "file_id": "numpy:numpy/distutils/command/sdist.py",
+          "relative_path": "numpy/distutils/command/sdist.py",
+          "content_sha256": "f13b23bb54705cd6cfc90723bfc191305bde150a9895b35d4998765f5395f955",
+          "num_lines": 27
+        },
+        {
+          "file_id": "numpy:numpy/distutils/fcompiler/fujitsu.py",
+          "relative_path": "numpy/distutils/fcompiler/fujitsu.py",
+          "content_sha256": "c8adf0747a05e6aab6e5472720ce85cd35ec24627175f29afdffffb74e0d7bb3",
+          "num_lines": 46
+        },
+        {
+          "file_id": "numpy:numpy/distutils/fcompiler/g95.py",
+          "relative_path": "numpy/distutils/fcompiler/g95.py",
+          "content_sha256": "147e2ec30eab7b9d0e513fc17dda1648b08352a93c2ef990dbf8f94611799cb4",
+          "num_lines": 42
+        },
+        {
+          "file_id": "numpy:numpy/distutils/fcompiler/nv.py",
+          "relative_path": "numpy/distutils/fcompiler/nv.py",
+          "content_sha256": "35f538bdb5d50625791541baf4d41c88eeb54fe7453c1e8dd19774cc3f1de1e6",
+          "num_lines": 53
+        },
+        {
+          "file_id": "numpy:numpy/distutils/msvc9compiler.py",
+          "relative_path": "numpy/distutils/msvc9compiler.py",
+          "content_sha256": "142b4fee0df8015b8c21aa90947f005756417485176e4e46ede05e7934abd731",
+          "num_lines": 63
+        },
+        {
+          "file_id": "numpy:numpy/f2py/symbolic.py",
+          "relative_path": "numpy/f2py/symbolic.py",
+          "content_sha256": "9e6eb9043791afbe107485a383a68503c22447ff6e647c516facfc39c9ea2d4e",
+          "num_lines": 1517
+        },
+        {
+          "file_id": "numpy:numpy/fft/helper.py",
+          "relative_path": "numpy/fft/helper.py",
+          "content_sha256": "b2daf4349d6fa4b3650bfdef31fba54eef43f7f713871286db391a1ae6793536",
+          "num_lines": 16
+        },
+        {
+          "file_id": "numpy:numpy/lib/_arraypad_impl.py",
+          "relative_path": "numpy/lib/_arraypad_impl.py",
+          "content_sha256": "74b0c32b62bab456bb608a429f78547cd26ce64e2b6891398c6211df33c8a7ad",
+          "num_lines": 895
+        },
+        {
+          "file_id": "numpy:numpy/lib/_datasource.py",
+          "relative_path": "numpy/lib/_datasource.py",
+          "content_sha256": "149ee4d4782144453bb9d87c66e3b96591779c725f3a48fb8968a3868545a884",
+          "num_lines": 700
+        },
+        {
+          "file_id": "numpy:numpy/lib/_index_tricks_impl.py",
+          "relative_path": "numpy/lib/_index_tricks_impl.py",
+          "content_sha256": "478d80ce69a744a544b343d065d43c596dbaacab3e7aaaddc072dfe2ab823c31",
+          "num_lines": 1079
+        },
+        {
+          "file_id": "numpy:numpy/lib/_iotools.py",
+          "relative_path": "numpy/lib/_iotools.py",
+          "content_sha256": "98c87178606df93f29ae35a93619ffc6f6428fabba3965a69acbca3fabdb339c",
+          "num_lines": 899
+        },
+        {
+          "file_id": "numpy:numpy/lib/_type_check_impl.py",
+          "relative_path": "numpy/lib/_type_check_impl.py",
+          "content_sha256": "4112b2529d4263fe7ad3f66652823239d46e56e97d509d65eedf1f1031ff651c",
+          "num_lines": 709
+        },
+        {
+          "file_id": "numpy:numpy/lib/recfunctions.py",
+          "relative_path": "numpy/lib/recfunctions.py",
+          "content_sha256": "18f26c434c21136ee0ac4fc87eb7bee7e9add484185430d449a59a584bcafd5c",
+          "num_lines": 1690
+        },
+        {
+          "file_id": "numpy:numpy/testing/overrides.py",
+          "relative_path": "numpy/testing/overrides.py",
+          "content_sha256": "201d229c9ff9e3460e7004ec8e6d10cbc8c4beb63f987448e5f423fb223a67a4",
+          "num_lines": 83
+        },
+        {
+          "file_id": "numpy:numpy/typing/mypy_plugin.py",
+          "relative_path": "numpy/typing/mypy_plugin.py",
+          "content_sha256": "af9dc23ef9f822e8d258e027b9bfc89c3e38a9cf74f97992a5449738885667be",
+          "num_lines": 197
+        }
+      ],
+      "leakage": {
+        "file_id_overlap": [],
+        "content_overlap": []
+      },
+      "examples": {
+        "max_examples": 60,
+        "stride": 7,
+        "n_examples": 60,
+        "examples_sha256": "b136c30afa2852b566e967fbf001b132db125904a4abcd88cd759ebe23f5133b",
+        "directory_route_examples_sha256": "b136c30afa2852b566e967fbf001b132db125904a4abcd88cd759ebe23f5133b"
+      },
+      "client_fingerprint": "5bb039a8009f28329c47d0b563673a16c42f66ed33e25a9cead19c4be69f4ab7",
+      "p1_materialized_check": {
+        "checked": true,
+        "seed_matches": true,
+        "fraction_matches": true,
+        "held_out_ids_match": true,
+        "held_out_hashes_match": true,
+        "kept_ids_match": true,
+        "on_disk_held_out_match": true,
+        "on_disk_problems": [],
+        "ignored_os_metadata": []
+      }
+    },
+    {
+      "key": "scientific/client-pandas",
+      "client_id": "client-pandas",
+      "cluster_id": "pandas",
+      "partition_manifest": "datasets/partitions/scientific/manifest.json",
+      "corpus_sha256": "5901ae1ae5c8327f853f707bcd002411bf8b0b5811565cf61b540a0b472333ed",
+      "shard_content_sha256": "505d00e26d1a3e85c387526e0a304355197335c9e4bcc418c5449f9ac6eae2d3",
+      "num_files_total": 265,
+      "num_kept": 239,
+      "num_held_out": 26,
+      "kept_file_ids_sha256": "68b1b724adf863b1cd374aa25f4b5741a4623d43915d1641dcfe5b4a83ff56f0",
+      "held_out_files": [
+        {
+          "file_id": "pandas:pandas/_testing/asserters.py",
+          "relative_path": "pandas/_testing/asserters.py",
+          "content_sha256": "9c2ca0aceedd6832c1981b4fa49ca9f3b7b11604fae5a71c258810723261341f",
+          "num_lines": 1435
+        },
+        {
+          "file_id": "pandas:pandas/compat/__init__.py",
+          "relative_path": "pandas/compat/__init__.py",
+          "content_sha256": "90319bfd2f8b7a9f19752ffea463c835caefa123db8f7c74855551d59f29832f",
+          "num_lines": 199
+        },
+        {
+          "file_id": "pandas:pandas/compat/_constants.py",
+          "relative_path": "pandas/compat/_constants.py",
+          "content_sha256": "dffaf23a49a22533be89340095afc0a4425fa7757f94295b9dea523371a2f52e",
+          "num_lines": 30
+        },
+        {
+          "file_id": "pandas:pandas/compat/compressors.py",
+          "relative_path": "pandas/compat/compressors.py",
+          "content_sha256": "19d0d674acd6aa42268ddc33b950705b626f23b68cce93d5f10ca1c56809a348",
+          "num_lines": 77
+        },
+        {
+          "file_id": "pandas:pandas/core/_numba/kernels/__init__.py",
+          "relative_path": "pandas/core/_numba/kernels/__init__.py",
+          "content_sha256": "675b782140b630ed1ae4a6c0d0bbab59f4592f8c0d92c1d50432e9ac6b4f2e5a",
+          "num_lines": 27
+        },
+        {
+          "file_id": "pandas:pandas/core/_numba/kernels/mean_.py",
+          "relative_path": "pandas/core/_numba/kernels/mean_.py",
+          "content_sha256": "05eb2a6358301573c87ae5c042d0efbc3059b9e82cb331554e797897182e5c40",
+          "num_lines": 196
+        },
+        {
+          "file_id": "pandas:pandas/core/arrays/categorical.py",
+          "relative_path": "pandas/core/arrays/categorical.py",
+          "content_sha256": "7262c16924a3cca6803406cc8bae04ba4f8bc6fbba9fe3d9d332c7fafc6b4b6a",
+          "num_lines": 3070
+        },
+        {
+          "file_id": "pandas:pandas/core/arrays/sparse/scipy_sparse.py",
+          "relative_path": "pandas/core/arrays/sparse/scipy_sparse.py",
+          "content_sha256": "ad56a3dcfb5546b30f9739285454a4228a56574c60d06267a6dd58963593ff38",
+          "num_lines": 207
+        },
+        {
+          "file_id": "pandas:pandas/core/groupby/numba_.py",
+          "relative_path": "pandas/core/groupby/numba_.py",
+          "content_sha256": "5e37cf7d819b60982420a6058aaec68e7af9c3067c98aae47872935b8d8764c8",
+          "num_lines": 181
+        },
+        {
+          "file_id": "pandas:pandas/core/indexes/datetimelike.py",
+          "relative_path": "pandas/core/indexes/datetimelike.py",
+          "content_sha256": "247f3fa363493508f5034374605702de6e674064ad69c2396efd46f9dcd82950",
+          "num_lines": 843
+        },
+        {
+          "file_id": "pandas:pandas/core/indexes/datetimes.py",
+          "relative_path": "pandas/core/indexes/datetimes.py",
+          "content_sha256": "6f40798f91c6b618c62f2e052ec310b633cf8e5799107f1a80859f2d59def6fd",
+          "num_lines": 1127
+        },
+        {
+          "file_id": "pandas:pandas/core/indexes/extension.py",
+          "relative_path": "pandas/core/indexes/extension.py",
+          "content_sha256": "5b2e177ccac975ce07c6e029670e03f97af747206518238a6c8dbb2f5ead1c41",
+          "num_lines": 172
+        },
+        {
+          "file_id": "pandas:pandas/core/indexes/period.py",
+          "relative_path": "pandas/core/indexes/period.py",
+          "content_sha256": "a2187b278dc2815d628f19fda333613b9570bb4935fb7c9444859359e34f4608",
+          "num_lines": 614
+        },
+        {
+          "file_id": "pandas:pandas/core/interchange/buffer.py",
+          "relative_path": "pandas/core/interchange/buffer.py",
+          "content_sha256": "2ae8d5435a9e5cc8e045dbf079adfb16a3bd7f650b98b6ba46daff993435d575",
+          "num_lines": 136
+        },
+        {
+          "file_id": "pandas:pandas/core/ops/docstrings.py",
+          "relative_path": "pandas/core/ops/docstrings.py",
+          "content_sha256": "5a51967168cdb2574f5bbde4af16e047042f91a7262aa46a26c378555cfe1575",
+          "num_lines": 772
+        },
+        {
+          "file_id": "pandas:pandas/core/sorting.py",
+          "relative_path": "pandas/core/sorting.py",
+          "content_sha256": "931af83e1cfc1c702c11bcb1f49e52098678c44361a199c598c100508f8da485",
+          "num_lines": 748
+        },
+        {
+          "file_id": "pandas:pandas/core/window/common.py",
+          "relative_path": "pandas/core/window/common.py",
+          "content_sha256": "2d905d763132ec2fe76fef609ac936c10afe16c17558132c18a77ca6d98c76e8",
+          "num_lines": 169
+        },
+        {
+          "file_id": "pandas:pandas/core/window/numba_.py",
+          "relative_path": "pandas/core/window/numba_.py",
+          "content_sha256": "ef1f51bdc22f3da6f40b9b974f853d70fd5535a23b6329b409ebd3b0c22edbb5",
+          "num_lines": 351
+        },
+        {
+          "file_id": "pandas:pandas/io/excel/_odfreader.py",
+          "relative_path": "pandas/io/excel/_odfreader.py",
+          "content_sha256": "bcc559fa5349a4c074bd0f1c7b06a75698e3dfeb05cd4012f88fb0dbc9ce9a86",
+          "num_lines": 253
+        },
+        {
+          "file_id": "pandas:pandas/io/formats/excel.py",
+          "relative_path": "pandas/io/formats/excel.py",
+          "content_sha256": "bd6e7f3e28b88bfc2ffd5355474c27fbb205c1d81fdadcd13a8af87938553baf",
+          "num_lines": 962
+        },
+        {
+          "file_id": "pandas:pandas/io/formats/style_render.py",
+          "relative_path": "pandas/io/formats/style_render.py",
+          "content_sha256": "4e0c972b8d00e1da7c81e28878658cc0d9bfbf9f7b8d64262591fe1fe4d249d4",
+          "num_lines": 2497
+        },
+        {
+          "file_id": "pandas:pandas/io/json/_normalize.py",
+          "relative_path": "pandas/io/json/_normalize.py",
+          "content_sha256": "adbcab10ac2ec68b6b0018afe8999bf4937a93aac25ddf7d38dac466fd886d72",
+          "num_lines": 544
+        },
+        {
+          "file_id": "pandas:pandas/io/pickle.py",
+          "relative_path": "pandas/io/pickle.py",
+          "content_sha256": "b783ae946cbb0902fad0b5d30bc91e6de81633b41a24e9ae765ca70205b1a38c",
+          "num_lines": 210
+        },
+        {
+          "file_id": "pandas:pandas/io/xml.py",
+          "relative_path": "pandas/io/xml.py",
+          "content_sha256": "64a1ec14008826194d26a53c9cd0691be3a31d9dae13fc3387de0e381ba3f222",
+          "num_lines": 1177
+        },
+        {
+          "file_id": "pandas:pandas/testing.py",
+          "relative_path": "pandas/testing.py",
+          "content_sha256": "dd74c7b98e38d257b35bbaf1c382d6f607f1cc311aeecd25d7a71d9e4458c303",
+          "num_lines": 18
+        },
+        {
+          "file_id": "pandas:pandas/tseries/frequencies.py",
+          "relative_path": "pandas/tseries/frequencies.py",
+          "content_sha256": "1cd9811f3c513e1b659e9645ea2052beae9ed9dbbd275259f60436738f01befd",
+          "num_lines": 602
+        }
+      ],
+      "leakage": {
+        "file_id_overlap": [],
+        "content_overlap": []
+      },
+      "examples": {
+        "max_examples": 60,
+        "stride": 7,
+        "n_examples": 60,
+        "examples_sha256": "6bcd1b06b71a6015d0835bf99f5ad6de1ad14c9b08cd89132ea974388e12e847",
+        "directory_route_examples_sha256": "6bcd1b06b71a6015d0835bf99f5ad6de1ad14c9b08cd89132ea974388e12e847"
+      },
+      "client_fingerprint": "ec9c8c6e6a3b84500e260db6c933a2aea6d8b41c2cc2e3b5fefa5248f25cef76",
+      "p1_materialized_check": {
+        "checked": true,
+        "seed_matches": true,
+        "fraction_matches": true,
+        "held_out_ids_match": true,
+        "held_out_hashes_match": true,
+        "kept_ids_match": true,
+        "on_disk_held_out_match": true,
+        "on_disk_problems": [],
+        "ignored_os_metadata": []
+      }
+    },
+    {
+      "key": "scientific/client-scikit-learn",
+      "client_id": "client-scikit-learn",
+      "cluster_id": "scikit-learn",
+      "partition_manifest": "datasets/partitions/scientific/manifest.json",
+      "corpus_sha256": "5901ae1ae5c8327f853f707bcd002411bf8b0b5811565cf61b540a0b472333ed",
+      "shard_content_sha256": "676cf527086f185b6261783fde0bd31f6ffc725ec8c049b4f44f2380de49460d",
+      "num_files_total": 247,
+      "num_kept": 222,
+      "num_held_out": 25,
+      "kept_file_ids_sha256": "db3c54f37e333a44cc17553ddf946a81b56003863e5c3562f79e22889df0a6ec",
+      "held_out_files": [
+        {
+          "file_id": "scikit-learn:sklearn/__init__.py",
+          "relative_path": "sklearn/__init__.py",
+          "content_sha256": "cfc20835d0434f1ced9e6c5fd32e836c150d2202bcaa7983be60539a627bbc5a",
+          "num_lines": 154
+        },
+        {
+          "file_id": "scikit-learn:sklearn/_build_utils/pre_build_helpers.py",
+          "relative_path": "sklearn/_build_utils/pre_build_helpers.py",
+          "content_sha256": "8c49332a2c3f8662d0d4a6a250bee4bb7749b27e45c9745488495fa00e0d857a",
+          "num_lines": 75
+        },
+        {
+          "file_id": "scikit-learn:sklearn/cluster/__init__.py",
+          "relative_path": "sklearn/cluster/__init__.py",
+          "content_sha256": "80640b11737e6672ad9f20ffacb1118d27dcdedf9600d4dd39ce809b3863453d",
+          "num_lines": 53
+        },
+        {
+          "file_id": "scikit-learn:sklearn/cluster/_affinity_propagation.py",
+          "relative_path": "sklearn/cluster/_affinity_propagation.py",
+          "content_sha256": "528ebd22af99841c958696527a1649167d7be306e2a74a986a66884750ef7360",
+          "num_lines": 601
+        },
+        {
+          "file_id": "scikit-learn:sklearn/compose/__init__.py",
+          "relative_path": "sklearn/compose/__init__.py",
+          "content_sha256": "56b5834b5cdf8de0b93b8a4c80cb8e56603d934b2d6fa78cba633b0af56ed465",
+          "num_lines": 20
+        },
+        {
+          "file_id": "scikit-learn:sklearn/covariance/_elliptic_envelope.py",
+          "relative_path": "sklearn/covariance/_elliptic_envelope.py",
+          "content_sha256": "71e13a686b2b0457445a40120c059c273d2693c42fda6784bb785104de66025c",
+          "num_lines": 267
+        },
+        {
+          "file_id": "scikit-learn:sklearn/cross_decomposition/_pls.py",
+          "relative_path": "sklearn/cross_decomposition/_pls.py",
+          "content_sha256": "1a1702f5c42b92bf501297de08b051cb90397a358d2be9f61a0f7c65ac7efc54",
+          "num_lines": 1171
+        },
+        {
+          "file_id": "scikit-learn:sklearn/decomposition/_dict_learning.py",
+          "relative_path": "sklearn/decomposition/_dict_learning.py",
+          "content_sha256": "c08cc8e271523b4f66361eea18a4b5365ff5ac4b30078b1fe324d3149258ed92",
+          "num_lines": 2310
+        },
+        {
+          "file_id": "scikit-learn:sklearn/decomposition/_fastica.py",
+          "relative_path": "sklearn/decomposition/_fastica.py",
+          "content_sha256": "369b7278189b202b451b734b6891768aaf0f70c1871f99904c39e9b23f73e540",
+          "num_lines": 795
+        },
+        {
+          "file_id": "scikit-learn:sklearn/decomposition/_nmf.py",
+          "relative_path": "sklearn/decomposition/_nmf.py",
+          "content_sha256": "27b0e3213a6c9f3dff6e1f9b2a050e0863ade38f6acc8b91cf573cfbddf417d7",
+          "num_lines": 2431
+        },
+        {
+          "file_id": "scikit-learn:sklearn/ensemble/_base.py",
+          "relative_path": "sklearn/ensemble/_base.py",
+          "content_sha256": "5c5a384cf47ebf795914cf9354c23cb9ae68c1c872b968d082952afa6eb9d674",
+          "num_lines": 305
+        },
+        {
+          "file_id": "scikit-learn:sklearn/ensemble/_forest.py",
+          "relative_path": "sklearn/ensemble/_forest.py",
+          "content_sha256": "ba481baf173ba1fd45d3664390ef6abb989f4a91fecb4106536c631d1e77b187",
+          "num_lines": 2982
+        },
+        {
+          "file_id": "scikit-learn:sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py",
+          "relative_path": "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py",
+          "content_sha256": "06558dd4ce5609e977f4f88c084cd5c940d7fbea7f8a9c572bd0be459b0d82f2",
+          "num_lines": 2297
+        },
+        {
+          "file_id": "scikit-learn:sklearn/ensemble/_iforest.py",
+          "relative_path": "sklearn/ensemble/_iforest.py",
+          "content_sha256": "06b5e5c31110ae4a85b84a045baae4901de36b58b3a1cdcfdd56ad037071c17e",
+          "num_lines": 568
+        },
+        {
+          "file_id": "scikit-learn:sklearn/ensemble/_weight_boosting.py",
+          "relative_path": "sklearn/ensemble/_weight_boosting.py",
+          "content_sha256": "4b3c522424da5881b9dcfd01bffe0a534c7b49e1d24c6e23826690dd80abfad9",
+          "num_lines": 1278
+        },
+        {
+          "file_id": "scikit-learn:sklearn/experimental/enable_iterative_imputer.py",
+          "relative_path": "sklearn/experimental/enable_iterative_imputer.py",
+          "content_sha256": "e03a4d851b56a188031d754bb012f7d33a80c2ea4be4744acf8d13256c2fe2aa",
+          "num_lines": 20
+        },
+        {
+          "file_id": "scikit-learn:sklearn/gaussian_process/_gpc.py",
+          "relative_path": "sklearn/gaussian_process/_gpc.py",
+          "content_sha256": "e6c29675ebcffaa888b6e32415d30d51cc6202bf1e43c6a5d1c7eb6926162d89",
+          "num_lines": 902
+        },
+        {
+          "file_id": "scikit-learn:sklearn/metrics/_regression.py",
+          "relative_path": "sklearn/metrics/_regression.py",
+          "content_sha256": "c0419e30b4d012f863313448d7d976a6aca40515e847a366c022aa43aa8b6906",
+          "num_lines": 1851
+        },
+        {
+          "file_id": "scikit-learn:sklearn/metrics/cluster/_bicluster.py",
+          "relative_path": "sklearn/metrics/cluster/_bicluster.py",
+          "content_sha256": "431fbe99a5dd322982f82f88ff3b67f1f6080a8285b288f68bb6f82ee081029b",
+          "num_lines": 111
+        },
+        {
+          "file_id": "scikit-learn:sklearn/neighbors/_base.py",
+          "relative_path": "sklearn/neighbors/_base.py",
+          "content_sha256": "e7bf75c4b702586242fbd9c53f9b06867e66a006b8be6603185c2aa979c06dc0",
+          "num_lines": 1384
+        },
+        {
+          "file_id": "scikit-learn:sklearn/neighbors/_classification.py",
+          "relative_path": "sklearn/neighbors/_classification.py",
+          "content_sha256": "29383765ac37881b6b509c3532aac25f3a695437a7dcd0b741f25bbabed32a39",
+          "num_lines": 839
+        },
+        {
+          "file_id": "scikit-learn:sklearn/neural_network/_rbm.py",
+          "relative_path": "sklearn/neural_network/_rbm.py",
+          "content_sha256": "19d62f53cc235a942c86dc030b9a375d96d73b4c31cf6999ff14abb38ce99cc0",
+          "num_lines": 455
+        },
+        {
+          "file_id": "scikit-learn:sklearn/preprocessing/_function_transformer.py",
+          "relative_path": "sklearn/preprocessing/_function_transformer.py",
+          "content_sha256": "ff1c2d74a0c26c5d2045c3e55611a8eeec5e833758b30e6f8c05987ee04d12ce",
+          "num_lines": 416
+        },
+        {
+          "file_id": "scikit-learn:sklearn/random_projection.py",
+          "relative_path": "sklearn/random_projection.py",
+          "content_sha256": "0b74647146cfff501a70b7f192e53967a99b58b4ed8543e56341b67ce7530e8d",
+          "num_lines": 810
+        },
+        {
+          "file_id": "scikit-learn:sklearn/svm/_base.py",
+          "relative_path": "sklearn/svm/_base.py",
+          "content_sha256": "538a40eab78ee41ad35be40419817eae3c65f9687d1cda99e370aa1ff55913e8",
+          "num_lines": 1247
+        }
+      ],
+      "leakage": {
+        "file_id_overlap": [],
+        "content_overlap": []
+      },
+      "examples": {
+        "max_examples": 60,
+        "stride": 7,
+        "n_examples": 60,
+        "examples_sha256": "3ce1f684d04fcb09168acc86157a6a290d43789197df42e043503c744730829f",
+        "directory_route_examples_sha256": "3ce1f684d04fcb09168acc86157a6a290d43789197df42e043503c744730829f"
+      },
+      "client_fingerprint": "6cbd92141308e7357fdb361e6aa7ceb3baf12606bf71d3a0a65dc12f53f6c572",
+      "p1_materialized_check": {
+        "checked": true,
+        "seed_matches": true,
+        "fraction_matches": true,
+        "held_out_ids_match": true,
+        "held_out_hashes_match": true,
+        "kept_ids_match": true,
+        "on_disk_held_out_match": true,
+        "on_disk_problems": [],
+        "ignored_os_metadata": []
+      }
+    },
+    {
+      "key": "web/client-flask",
+      "client_id": "client-flask",
+      "cluster_id": "flask",
+      "partition_manifest": "datasets/partitions/manifest.json",
+      "corpus_sha256": "1d2d6f6eae8eb65bb1b4ce0c22cc6f4fa7f86b2782b259025f03e77e3e2f3dac",
+      "shard_content_sha256": "5a9dd2edaba67f5c7bb7f50877d70334399b4cb7c07f72d41874fc212e2bf021",
+      "num_files_total": 23,
+      "num_kept": 21,
+      "num_held_out": 2,
+      "kept_file_ids_sha256": "e9721e69d99827119ef1381822414f6bdbf1867e2c658388abe2616595275dd8",
+      "held_out_files": [
+        {
+          "file_id": "flask:src/flask/config.py",
+          "relative_path": "src/flask/config.py",
+          "content_sha256": "6cbccb5408fe72af97a2dbbd7aba8e16d7b4c5215a557c9fcf40243f819bc266",
+          "num_lines": 370
+        },
+        {
+          "file_id": "flask:src/flask/sansio/blueprints.py",
+          "relative_path": "src/flask/sansio/blueprints.py",
+          "content_sha256": "4ea7beec4919fad6d67219bc883a027c3f38f1fd3fde72efe8d3637883ef1f03",
+          "num_lines": 632
+        }
+      ],
+      "leakage": {
+        "file_id_overlap": [],
+        "content_overlap": []
+      },
+      "examples": {
+        "max_examples": 60,
+        "stride": 7,
+        "n_examples": 60,
+        "examples_sha256": "654a5a91eb6d8e81fd52cb58aa70f6aee5847a80ff72cee7dff6fb9816ef05c9",
+        "directory_route_examples_sha256": "654a5a91eb6d8e81fd52cb58aa70f6aee5847a80ff72cee7dff6fb9816ef05c9"
+      },
+      "client_fingerprint": "364faec84b7153276e937d5474248d7f8e6a1dd4d33df53624bbd8541414d803",
+      "p1_materialized_check": {
+        "checked": true,
+        "seed_matches": true,
+        "fraction_matches": true,
+        "held_out_ids_match": true,
+        "held_out_hashes_match": true,
+        "kept_ids_match": true,
+        "on_disk_held_out_match": true,
+        "on_disk_problems": [],
+        "ignored_os_metadata": [
+          ".DS_Store",
+          "src/.DS_Store"
+        ]
+      }
+    },
+    {
+      "key": "web/client-requests",
+      "client_id": "client-requests",
+      "cluster_id": "requests",
+      "partition_manifest": "datasets/partitions/manifest.json",
+      "corpus_sha256": "1d2d6f6eae8eb65bb1b4ce0c22cc6f4fa7f86b2782b259025f03e77e3e2f3dac",
+      "shard_content_sha256": "cc15fe04d18148e98f2292990348b89dd850ac4bcad0676e635fee073031d15d",
+      "num_files_total": 18,
+      "num_kept": 16,
+      "num_held_out": 2,
+      "kept_file_ids_sha256": "030d4ecbc670d9c56d46207b2e801c3cf092d70e26a494d6726499351853035e",
+      "held_out_files": [
+        {
+          "file_id": "requests:src/requests/hooks.py",
+          "relative_path": "src/requests/hooks.py",
+          "content_sha256": "0a2bb2b221c0dfd57951f702057148c7cdc8ac3a6ec1f37d45c4d482fdbc7ed4",
+          "num_lines": 33
+        },
+        {
+          "file_id": "requests:src/requests/packages.py",
+          "relative_path": "src/requests/packages.py",
+          "content_sha256": "fe0d2067af355320252874631fa91a9db6a8c71d9e01beaacdc5e2383c932287",
+          "num_lines": 23
+        }
+      ],
+      "leakage": {
+        "file_id_overlap": [],
+        "content_overlap": []
+      },
+      "examples": {
+        "max_examples": 60,
+        "stride": 7,
+        "n_examples": 5,
+        "examples_sha256": "769d162afb9f83a2b90a7e957578181c48b45634ab61f0dffe0075d4e319cad5",
+        "directory_route_examples_sha256": "769d162afb9f83a2b90a7e957578181c48b45634ab61f0dffe0075d4e319cad5"
+      },
+      "client_fingerprint": "6397c0cbef59689f4fc585b3b46cfd56652840a1e8c2a7df3ed933fae875e852",
+      "p1_materialized_check": {
+        "checked": true,
+        "seed_matches": true,
+        "fraction_matches": true,
+        "held_out_ids_match": true,
+        "held_out_hashes_match": true,
+        "kept_ids_match": true,
+        "on_disk_held_out_match": true,
+        "on_disk_problems": [],
+        "ignored_os_metadata": []
+      }
+    },
+    {
+      "key": "web/client-werkzeug",
+      "client_id": "client-werkzeug",
+      "cluster_id": "werkzeug",
+      "partition_manifest": "datasets/partitions/manifest.json",
+      "corpus_sha256": "1d2d6f6eae8eb65bb1b4ce0c22cc6f4fa7f86b2782b259025f03e77e3e2f3dac",
+      "shard_content_sha256": "a0934d72b22da824948f86916bc96b715ce8ce0c36e1014bf48cc98814c5ddcb",
+      "num_files_total": 49,
+      "num_kept": 44,
+      "num_held_out": 5,
+      "kept_file_ids_sha256": "44f329300a2a9b4b7c55d5bf10632df32674df028f7b6d559718aef895ed2523",
+      "held_out_files": [
+        {
+          "file_id": "werkzeug:src/werkzeug/datastructures/accept.py",
+          "relative_path": "src/werkzeug/datastructures/accept.py",
+          "content_sha256": "0ae0af040c4dcdbb784146f5eeb1fdf3abef395194445523a340d7d8f432ff22",
+          "num_lines": 326
+        },
+        {
+          "file_id": "werkzeug:src/werkzeug/debug/repr.py",
+          "relative_path": "src/werkzeug/debug/repr.py",
+          "content_sha256": "8873189f2f3086288c0dab2f52a8f49e6e3ed551d5bf07baf7b2a57a26552b5b",
+          "num_lines": 282
+        },
+        {
+          "file_id": "werkzeug:src/werkzeug/test.py",
+          "relative_path": "src/werkzeug/test.py",
+          "content_sha256": "90c116b42fdb6792eabc1c9af8fbedab526fb5be1147fb7ba41a76effe09a49a",
+          "num_lines": 1464
+        },
+        {
+          "file_id": "werkzeug:src/werkzeug/user_agent.py",
+          "relative_path": "src/werkzeug/user_agent.py",
+          "content_sha256": "95294b60a09c6f30944a46dd0283bcccf936511fbc31d9fa8aefe20369183c10",
+          "num_lines": 47
+        },
+        {
+          "file_id": "werkzeug:src/werkzeug/wrappers/response.py",
+          "relative_path": "src/werkzeug/wrappers/response.py",
+          "content_sha256": "bbace0ed5a4d62b09e123a4881ff15aa07da4a2f7247ff708bd972daeb9d8258",
+          "num_lines": 831
+        }
+      ],
+      "leakage": {
+        "file_id_overlap": [],
+        "content_overlap": []
+      },
+      "examples": {
+        "max_examples": 60,
+        "stride": 7,
+        "n_examples": 60,
+        "examples_sha256": "c32a9f5fc9f28780ff994aec03d071dd248998100cc8d180077844144e636749",
+        "directory_route_examples_sha256": "c32a9f5fc9f28780ff994aec03d071dd248998100cc8d180077844144e636749"
+      },
+      "client_fingerprint": "271521165026475fb516c05d89de526803c43c62e09bb47bc7f153728d0632cb",
+      "p1_materialized_check": {
+        "checked": true,
+        "seed_matches": true,
+        "fraction_matches": true,
+        "held_out_ids_match": true,
+        "held_out_hashes_match": true,
+        "kept_ids_match": true,
+        "on_disk_held_out_match": true,
+        "on_disk_problems": [],
+        "ignored_os_metadata": []
+      }
+    }
+  ],
+  "manifest_sha256": "7a7e21d6d609bb896aa8a59c356722b6b7339389a1f313cfbb04d51ccd6c0663",
+  "verdict": "PASS",
+  "problems": []
+}

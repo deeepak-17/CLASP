@@ -1,0 +1,71 @@
+% P5 (Aditya) · references for: evaluation protocol, metrics + statistics, related work
+% (code-completion evaluation). Read Mon 23 – Tue 24 Nov 2026.
+% Authors/IDs verified on arXiv abstract pages on 25 Nov 2026. Venue fields marked
+% "verify" come from the paper's own text or general knowledge, not the arXiv page.
+
+% Mon 23 — benchmark papers
+@inproceedings{lu2021codexglue,
+  title     = {{CodeXGLUE}: A Machine Learning Benchmark Dataset for Code Understanding and Generation},
+  author    = {Lu, Shuai and Guo, Daya and Ren, Shuo and Huang, Junjie and Svyatkovskiy, Alexey and
+               Blanco, Ambrosio and Clement, Colin and Drain, Dawn and Jiang, Daxin and Tang, Duyu and
+               Li, Ge and Zhou, Lidong and Shou, Linjun and Zhou, Long and Tufano, Michele and Gong, Ming and
+               Zhou, Ming and Duan, Nan and Sundaresan, Neel and Deng, Shao Kun and Fu, Shengyu and Liu, Shujie},
+  booktitle = {Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks},
+  year      = {2021},
+  eprint    = {2102.04664},
+  archivePrefix = {arXiv},
+  note      = {Venue: NeurIPS 2021 Datasets and Benchmarks (verify). Line-level code completion scored by
+               exact match and Levenshtein edit similarity: the convention CLASP's in-project metric follows.}
+}
+
+@inproceedings{liu2024repobench,
+  title     = {{RepoBench}: Benchmarking Repository-Level Code Auto-Completion Systems},
+  author    = {Liu, Tianyang and Xu, Canwen and McAuley, Julian},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  eprint    = {2306.03091},
+  archivePrefix = {arXiv},
+  note      = {Venue: ICLR 2024 (verify; not stated on arXiv). Next-line completion (RepoBench-C) with
+               in-file and cross-file context; EM + ES. Closest task to CLASP's next-line in-project eval.}
+}
+
+@inproceedings{ding2023crosscodeeval,
+  title     = {{CrossCodeEval}: A Diverse and Multilingual Benchmark for Cross-File Code Completion},
+  author    = {Ding, Yangruibo and Wang, Zijian and Ahmad, Wasi Uddin and Ding, Hantian and Tan, Ming and
+               Jain, Nihal and Ramanathan, Murali Krishna and Nallapati, Ramesh and Bhatia, Parminder and
+               Roth, Dan and Xiang, Bing},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
+  year      = {2023},
+  eprint    = {2310.11248},
+  archivePrefix = {arXiv},
+  note      = {Venue stated on arXiv ("To appear at NeurIPS 2023 (Datasets and Benchmarks Track)").
+               Python/Java/TypeScript/C#; code match (EM, ES) + identifier match (EM, F1); built from recent
+               repositories to limit training-data contamination.}
+}
+
+% Tue 24 — completion-metric papers
+@article{ren2020codebleu,
+  title   = {{CodeBLEU}: a Method for Automatic Evaluation of Code Synthesis},
+  author  = {Ren, Shuo and Guo, Daya and Lu, Shuai and Zhou, Long and Liu, Shujie and Tang, Duyu and
+             Sundaresan, Neel and Zhou, Ming and Blanco, Ambrosio and Ma, Shuai},
+  journal = {arXiv preprint arXiv:2009.10297},
+  year    = {2020},
+  note    = {BLEU + AST match + data-flow match; correlates better with programmer ratings than BLEU on
+             text-to-code, translation and refinement. Not used by CLASP: designed for whole-program
+             synthesis, not single-line completion.}
+}
+
+@article{evtikhiev2023outofbleu,
+  title   = {Out of the {BLEU}: How Should We Assess Quality of the Code Generation Models?},
+  author  = {Evtikhiev, Mikhail and Bogomolov, Egor and Sokolov, Yaroslav and Bryksin, Timofey},
+  journal = {Journal of Systems and Software},
+  volume  = {203},
+  pages   = {111741},
+  year    = {2023},
+  doi     = {10.1016/j.jss.2023.111741},
+  eprint  = {2208.03133},
+  archivePrefix = {arXiv},
+  note    = {DOI from the arXiv page; volume from general knowledge (verify). Compares BLEU, ROUGE-L,
+             METEOR, ChrF, CodeBLEU, RUBY with human judgment: score differences under about 2 to 5 points
+             are not reliable. Motivates CLASP reporting confidence intervals and not claiming small deltas.}
+}

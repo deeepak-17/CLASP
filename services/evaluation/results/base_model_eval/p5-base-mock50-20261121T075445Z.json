@@ -1,0 +1,836 @@
+{
+  "run_id": "p5-base-mock50-20261121T075445Z",
+  "label": "mock50",
+  "kind": "base_model_eval",
+  "arm": "A_base_model",
+  "created_at": "2026-11-21T07:54:45Z",
+  "provenance": "DEMO_TEST",
+  "backend": "mock",
+  "reproducibility": {
+    "model": {
+      "model_id": "mock/deepseek-ai/deepseek-coder-1.3b-base",
+      "revision": null,
+      "adapters": [],
+      "precision": "n/a",
+      "device": "n/a"
+    },
+    "heldout_manifest": "results/heldout_split/heldout_manifest_v1.json",
+    "heldout_manifest_sha256": "7a7e21d6d609bb896aa8a59c356722b6b7339389a1f313cfbb04d51ccd6c0663",
+    "dataset": {
+      "corpora": [
+        [
+          "datasets/partitions/manifest.json",
+          "1d2d6f6eae8eb65bb1b4ce0c22cc6f4fa7f86b2782b259025f03e77e3e2f3dac"
+        ],
+        [
+          "datasets/partitions/scientific/manifest.json",
+          "5901ae1ae5c8327f853f707bcd002411bf8b0b5811565cf61b540a0b472333ed"
+        ]
+      ]
+    },
+    "split": {
+      "function": "evaluation.partitions.materialize.split_held_out",
+      "seed": 20260616,
+      "held_out_fraction": 0.1,
+      "rule": "round(n*fraction) clamped to [1, n-1]; order by sha256(seed:client_id:file_id)"
+    },
+    "sample": {
+      "n": 50,
+      "seed": 20260616,
+      "method": "even per-client quota; members by sha256(seed:client:example_id)",
+      "sample_sha256": "8320536c021cb48c7e7b33af321aab74f7226fac73fb8595af8ad075bbf8a6f3",
+      "per_client_quota": {
+        "scientific/client-numpy": 10,
+        "scientific/client-pandas": 10,
+        "scientific/client-scikit-learn": 9,
+        "web/client-flask": 8,
+        "web/client-requests": 5,
+        "web/client-werkzeug": 8
+      }
+    },
+    "generation": {
+      "strategy": "greedy",
+      "do_sample": false,
+      "num_beams": 1,
+      "max_new_tokens": 48,
+      "prompt_tokens": 512,
+      "truncated_at": "first newline",
+      "seed": 0
+    },
+    "evaluation": {
+      "max_examples_per_client": 60,
+      "stride": 7,
+      "comparison": "line.strip()",
+      "metrics": [
+        "edit_similarity",
+        "exact_match"
+      ]
+    },
+    "perplexity_note": "null: the EdgeInferenceClient interface returns text, not logits, and the repo keeps one perplexity implementation (edge.train_client.evaluate, held-out blocks). Base held-out perplexity per client is recorded in results/edge_rounds/round1_manifest.json."
+  },
+  "environment": {
+    "python": "3.13.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "packages": {
+      "torch": null,
+      "transformers": null,
+      "accelerate": null,
+      "peft": null,
+      "bitsandbytes": null,
+      "safetensors": null,
+      "huggingface-hub": null,
+      "clasp-evaluation": "0.1.0",
+      "clasp-contracts": "1.0.0"
+    },
+    "accelerator": {
+      "cuda": false,
+      "mps": false,
+      "device_name": null
+    }
+  },
+  "timing": {
+    "model_load_seconds": 0.0,
+    "generation_seconds": 0.0,
+    "seconds_per_example": 0.0
+  },
+  "overall": {
+    "edit_similarity": 0.094663,
+    "exact_match": 0.0,
+    "n_examples": 50,
+    "generation_errors": 0
+  },
+  "per_client": {
+    "scientific/client-numpy": {
+      "edit_similarity": 0.10321,
+      "exact_match": 0.0,
+      "n_examples": 10,
+      "generation_errors": 0
+    },
+    "scientific/client-pandas": {
+      "edit_similarity": 0.092423,
+      "exact_match": 0.0,
+      "n_examples": 10,
+      "generation_errors": 0
+    },
+    "scientific/client-scikit-learn": {
+      "edit_similarity": 0.096577,
+      "exact_match": 0.0,
+      "n_examples": 9,
+      "generation_errors": 0
+    },
+    "web/client-flask": {
+      "edit_similarity": 0.094087,
+      "exact_match": 0.0,
+      "n_examples": 8,
+      "generation_errors": 0
+    },
+    "web/client-requests": {
+      "edit_similarity": 0.100661,
+      "exact_match": 0.0,
+      "n_examples": 5,
+      "generation_errors": 0
+    },
+    "web/client-werkzeug": {
+      "edit_similarity": 0.081453,
+      "exact_match": 0.0,
+      "n_examples": 8,
+      "generation_errors": 0
+    }
+  },
+  "contract_failures": [],
+  "eval_results": [
+    {
+      "adapter": {
+        "name": "client-numpy",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 10,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T07:54:45Z",
+      "run_id": "p5-base-mock50-20261121T075445Z",
+      "in_project": {
+        "edit_similarity": 0.10321,
+        "exact_match": 0.0,
+        "n_examples": 10,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    },
+    {
+      "adapter": {
+        "name": "client-pandas",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 10,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T07:54:45Z",
+      "run_id": "p5-base-mock50-20261121T075445Z",
+      "in_project": {
+        "edit_similarity": 0.092423,
+        "exact_match": 0.0,
+        "n_examples": 10,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    },
+    {
+      "adapter": {
+        "name": "client-scikit-learn",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 9,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T07:54:45Z",
+      "run_id": "p5-base-mock50-20261121T075445Z",
+      "in_project": {
+        "edit_similarity": 0.096577,
+        "exact_match": 0.0,
+        "n_examples": 9,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    },
+    {
+      "adapter": {
+        "name": "client-flask",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 8,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T07:54:45Z",
+      "run_id": "p5-base-mock50-20261121T075445Z",
+      "in_project": {
+        "edit_similarity": 0.094087,
+        "exact_match": 0.0,
+        "n_examples": 8,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    },
+    {
+      "adapter": {
+        "name": "client-requests",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 5,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T07:54:45Z",
+      "run_id": "p5-base-mock50-20261121T075445Z",
+      "in_project": {
+        "edit_similarity": 0.100661,
+        "exact_match": 0.0,
+        "n_examples": 5,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    },
+    {
+      "adapter": {
+        "name": "client-werkzeug",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 8,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T07:54:45Z",
+      "run_id": "p5-base-mock50-20261121T075445Z",
+      "in_project": {
+        "edit_similarity": 0.081453,
+        "exact_match": 0.0,
+        "n_examples": 8,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    }
+  ],
+  "caveats": [
+    "Unquantized (float16/bfloat16) inference. P1's edge lane loads the base in NF4 4-bit (bitsandbytes, CUDA only), so these numbers are close to but not interchangeable with edge-lane numbers. Paper numbers must all come from one platform and precision.",
+    "Single-prompt generation (no batching/left padding). Greedy decoding is deterministic for a fixed platform; it can differ across GPU kernels.",
+    "50 examples is a pilot. Per-client values rest on 8–9 examples; client-requests' whole canonical pool is 5 examples.",
+    "Perplexity not measured in this run (see perplexity_note)."
+  ],
+  "results_path": "results/base_model_eval/p5-base-mock50-20261121T075445Z.json",
+  "rows": [
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/_core/code_generators/genapi.py#L54",
+      "file": "numpy/_core/code_generators/genapi.py",
+      "line_number": 54,
+      "target": "join('multiarray', 'common_dtype.c'),",
+      "prediction": "# MOCK COMPLETION (seed=e4ac7b75, sample=0)",
+      "edit_similarity": 0.046512,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/_core/defchararray.py#L13",
+      "file": "numpy/_core/defchararray.py",
+      "line_number": 13,
+      "target": "available in your version of Python.",
+      "prediction": "# MOCK COMPLETION (seed=d4f2acab, sample=0)",
+      "edit_similarity": 0.069767,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/_core/defchararray.py#L41",
+      "file": "numpy/_core/defchararray.py",
+      "line_number": 41,
+      "target": "'greater', 'less', 'str_len', 'add', 'multiply', 'mod', 'capitalize',",
+      "prediction": "# MOCK COMPLETION (seed=543aa5e7, sample=0)",
+      "edit_similarity": 0.115942,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/core/_utils.py#L11",
+      "file": "numpy/core/_utils.py",
+      "line_number": 11,
+      "target": "f\"{old_module} is deprecated and has been renamed to {new_module}. \"",
+      "prediction": "# MOCK COMPLETION (seed=36d6b85f, sample=0)",
+      "edit_similarity": 0.147059,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/core/_utils.py#L18",
+      "file": "numpy/core/_utils.py",
+      "line_number": 18,
+      "target": "f\"use {new_module}.{attr}.\",",
+      "prediction": "# MOCK COMPLETION (seed=e0beddb7, sample=0)",
+      "edit_similarity": 0.093023,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/distutils/armccompiler.py#L16",
+      "file": "numpy/distutils/armccompiler.py",
+      "line_number": 16,
+      "target": "cxx_compiler = self.cxx_exe",
+      "prediction": "# MOCK COMPLETION (seed=c9d35ef3, sample=0)",
+      "edit_similarity": 0.139535,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/distutils/command/sdist.py#L24",
+      "file": "numpy/distutils/command/sdist.py",
+      "line_number": 24,
+      "target": "else: headers.append(h[1])",
+      "prediction": "# MOCK COMPLETION (seed=e0c18b27, sample=0)",
+      "edit_similarity": 0.116279,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/distutils/fcompiler/fujitsu.py#L42",
+      "file": "numpy/distutils/fcompiler/fujitsu.py",
+      "line_number": 42,
+      "target": "if __name__ == '__main__':",
+      "prediction": "# MOCK COMPLETION (seed=af1f7736, sample=0)",
+      "edit_similarity": 0.093023,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/distutils/fcompiler/g95.py#L4",
+      "file": "numpy/distutils/fcompiler/g95.py",
+      "line_number": 4,
+      "target": "compilers = ['G95FCompiler']",
+      "prediction": "# MOCK COMPLETION (seed=f023a91c, sample=0)",
+      "edit_similarity": 0.139535,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/distutils/fcompiler/nv.py#L53",
+      "file": "numpy/distutils/fcompiler/nv.py",
+      "line_number": 53,
+      "target": "print(customized_fcompiler(compiler='nv').get_version())",
+      "prediction": "# MOCK COMPLETION (seed=1cc2bb33, sample=0)",
+      "edit_similarity": 0.071429,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/_testing/asserters.py#L22",
+      "file": "pandas/_testing/asserters.py",
+      "line_number": 22,
+      "target": "is_integer_dtype,",
+      "prediction": "# MOCK COMPLETION (seed=101c2bd5, sample=0)",
+      "edit_similarity": 0.093023,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/compat/compressors.py#L27",
+      "file": "pandas/compat/compressors.py",
+      "line_number": 27,
+      "target": "b: bytes | bytearray | memoryview | PickleBuffer,",
+      "prediction": "# MOCK COMPLETION (seed=b7848671, sample=0)",
+      "edit_similarity": 0.122449,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/compat/compressors.py#L52",
+      "file": "pandas/compat/compressors.py",
+      "line_number": 52,
+      "target": "class BZ2File(bz2.BZ2File):",
+      "prediction": "# MOCK COMPLETION (seed=f701a545, sample=0)",
+      "edit_similarity": 0.093023,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/_numba/kernels/__init__.py#L5",
+      "file": "pandas/core/_numba/kernels/__init__.py",
+      "line_number": 5,
+      "target": "from pandas.core._numba.kernels.min_max_ import (",
+      "prediction": "# MOCK COMPLETION (seed=97f6aeba, sample=0)",
+      "edit_similarity": 0.102041,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/_numba/kernels/mean_.py#L40",
+      "file": "pandas/core/_numba/kernels/mean_.py",
+      "line_number": 40,
+      "target": "neg_ct += 1",
+      "prediction": "# MOCK COMPLETION (seed=f6a01d8e, sample=0)",
+      "edit_similarity": 0.069767,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/arrays/sparse/scipy_sparse.py#L47",
+      "file": "pandas/core/arrays/sparse/scipy_sparse.py",
+      "line_number": 47,
+      "target": "where `ax_coords` are the coordinates along one of the two axes of the",
+      "prediction": "# MOCK COMPLETION (seed=8fb4d955, sample=0)",
+      "edit_similarity": 0.085714,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/groupby/numba_.py#L27",
+      "file": "pandas/core/groupby/numba_.py",
+      "line_number": 27,
+      "target": "Validate user defined function for ops when using Numba with groupby ops.",
+      "prediction": "# MOCK COMPLETION (seed=a1fb3c14, sample=0)",
+      "edit_similarity": 0.109589,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/indexes/datetimelike.py#L4",
+      "file": "pandas/core/indexes/datetimelike.py",
+      "line_number": 4,
+      "target": "from __future__ import annotations",
+      "prediction": "# MOCK COMPLETION (seed=82b63151, sample=0)",
+      "edit_similarity": 0.069767,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/indexes/datetimes.py#L39",
+      "file": "pandas/core/indexes/datetimes.py",
+      "line_number": 39,
+      "target": "DatetimeArray,",
+      "prediction": "# MOCK COMPLETION (seed=5166e7c4, sample=0)",
+      "edit_similarity": 0.069767,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/indexes/datetimes.py#L48",
+      "file": "pandas/core/indexes/datetimes.py",
+      "line_number": 48,
+      "target": "from pandas.core.indexes.extension import inherit_names",
+      "prediction": "# MOCK COMPLETION (seed=d62e9b80, sample=0)",
+      "edit_similarity": 0.109091,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/__init__.py#L53",
+      "file": "sklearn/__init__.py",
+      "line_number": 53,
+      "target": "os.environ.setdefault(\"KMP_DUPLICATE_LIB_OK\", \"True\")",
+      "prediction": "# MOCK COMPLETION (seed=877e5169, sample=0)",
+      "edit_similarity": 0.056604,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/__init__.py#L87",
+      "file": "sklearn/__init__.py",
+      "line_number": 87,
+      "target": "__all__ = [",
+      "prediction": "# MOCK COMPLETION (seed=ab7c3db3, sample=0)",
+      "edit_similarity": 0.069767,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/_build_utils/pre_build_helpers.py#L14",
+      "file": "sklearn/_build_utils/pre_build_helpers.py",
+      "line_number": 14,
+      "target": "\"\"\"Check that some C code can be compiled and run\"\"\"",
+      "prediction": "# MOCK COMPLETION (seed=65de65a5, sample=0)",
+      "edit_similarity": 0.134615,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/cluster/__init__.py#L4",
+      "file": "sklearn/cluster/__init__.py",
+      "line_number": 4,
+      "target": "from ._agglomerative import (",
+      "prediction": "# MOCK COMPLETION (seed=a6f165d3, sample=0)",
+      "edit_similarity": 0.139535,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/cluster/_affinity_propagation.py#L8",
+      "file": "sklearn/cluster/_affinity_propagation.py",
+      "line_number": 8,
+      "target": "import warnings",
+      "prediction": "# MOCK COMPLETION (seed=abe45a9b, sample=0)",
+      "edit_similarity": 0.069767,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/cluster/_affinity_propagation.py#L49",
+      "file": "sklearn/cluster/_affinity_propagation.py",
+      "line_number": 49,
+      "target": "if n_samples == 1 or _equal_similarities_and_preferences(S, preference):",
+      "prediction": "# MOCK COMPLETION (seed=81d72421, sample=0)",
+      "edit_similarity": 0.125,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/compose/__init__.py#L4",
+      "file": "sklearn/compose/__init__.py",
+      "line_number": 4,
+      "target": "refurbished versions of :class:`~sklearn.pipeline.Pipeline` and",
+      "prediction": "# MOCK COMPLETION (seed=1b1f84e2, sample=0)",
+      "edit_similarity": 0.111111,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/cross_decomposition/_pls.py#L17",
+      "file": "sklearn/cross_decomposition/_pls.py",
+      "line_number": 17,
+      "target": "ClassNamePrefixFeaturesOutMixin,",
+      "prediction": "# MOCK COMPLETION (seed=73116c5d, sample=0)",
+      "edit_similarity": 0.069767,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/ensemble/_base.py#L6",
+      "file": "sklearn/ensemble/_base.py",
+      "line_number": 6,
+      "target": "from abc import ABCMeta, abstractmethod",
+      "prediction": "# MOCK COMPLETION (seed=6db1bf80, sample=0)",
+      "edit_similarity": 0.093023,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/config.py#L76",
+      "file": "src/flask/config.py",
+      "line_number": 76,
+      "target": "environment variable pointing to a file::",
+      "prediction": "# MOCK COMPLETION (seed=092622a5, sample=0)",
+      "edit_similarity": 0.093023,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/config.py#L141",
+      "file": "src/flask/config.py",
+      "line_number": 141,
+      "target": "doesn't exist, it will be initialized to an empty dict.",
+      "prediction": "# MOCK COMPLETION (seed=929741f9, sample=0)",
+      "edit_similarity": 0.109091,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/config.py#L186",
+      "file": "src/flask/config.py",
+      "line_number": 186,
+      "target": "current[tail] = value",
+      "prediction": "# MOCK COMPLETION (seed=4dfcb9fb, sample=0)",
+      "edit_similarity": 0.116279,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/config.py#L248",
+      "file": "src/flask/config.py",
+      "line_number": 248,
+      "target": "See :ref:`config-dev-prod` for an example of class-based configuration",
+      "prediction": "# MOCK COMPLETION (seed=c1a863d1, sample=0)",
+      "edit_similarity": 0.1,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/config.py#L265",
+      "file": "src/flask/config.py",
+      "line_number": 265,
+      "target": ") -> bool:",
+      "prediction": "# MOCK COMPLETION (seed=6b287b93, sample=0)",
+      "edit_similarity": 0.093023,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/config.py#L321",
+      "file": "src/flask/config.py",
+      "line_number": 321,
+      "target": "for key, value in mappings.items():",
+      "prediction": "# MOCK COMPLETION (seed=16c24b39, sample=0)",
+      "edit_similarity": 0.069767,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/sansio/blueprints.py#L29",
+      "file": "src/flask/sansio/blueprints.py",
+      "line_number": 29,
+      "target": "T_url_value_preprocessor = t.TypeVar(",
+      "prediction": "# MOCK COMPLETION (seed=483e1d6d, sample=0)",
+      "edit_similarity": 0.046512,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/sansio/blueprints.py#L100",
+      "file": "src/flask/sansio/blueprints.py",
+      "line_number": 100,
+      "target": "rule = \"/\".join((self.url_prefix.rstrip(\"/\"), rule.lstrip(\"/\")))",
+      "prediction": "# MOCK COMPLETION (seed=56d07530, sample=0)",
+      "edit_similarity": 0.125,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-requests",
+      "example_id": "requests:src/requests/hooks.py#L5",
+      "file": "src/requests/hooks.py",
+      "line_number": 5,
+      "target": "This module provides the capabilities for the Requests hooks system.",
+      "prediction": "# MOCK COMPLETION (seed=6a64be5d, sample=0)",
+      "edit_similarity": 0.102941,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-requests",
+      "example_id": "requests:src/requests/hooks.py#L22",
+      "file": "src/requests/hooks.py",
+      "line_number": 22,
+      "target": "def dispatch_hook(key, hooks, hook_data, **kwargs):",
+      "prediction": "# MOCK COMPLETION (seed=25210139, sample=0)",
+      "edit_similarity": 0.098039,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-requests",
+      "example_id": "requests:src/requests/hooks.py#L29",
+      "file": "src/requests/hooks.py",
+      "line_number": 29,
+      "target": "for hook in hooks:",
+      "prediction": "# MOCK COMPLETION (seed=3ecf8a2a, sample=0)",
+      "edit_similarity": 0.069767,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-requests",
+      "example_id": "requests:src/requests/packages.py#L8",
+      "file": "src/requests/packages.py",
+      "line_number": 8,
+      "target": "for package in (\"urllib3\", \"idna\"):",
+      "prediction": "# MOCK COMPLETION (seed=f526f8bb, sample=0)",
+      "edit_similarity": 0.116279,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-requests",
+      "example_id": "requests:src/requests/packages.py#L18",
+      "file": "src/requests/packages.py",
+      "line_number": 18,
+      "target": "for mod in list(sys.modules):",
+      "prediction": "# MOCK COMPLETION (seed=881b461c, sample=0)",
+      "edit_similarity": 0.116279,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/datastructures/accept.py#L4",
+      "file": "src/werkzeug/datastructures/accept.py",
+      "line_number": 4,
+      "target": "import re",
+      "prediction": "# MOCK COMPLETION (seed=14f895e6, sample=0)",
+      "edit_similarity": 0.046512,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/datastructures/accept.py#L81",
+      "file": "src/werkzeug/datastructures/accept.py",
+      "line_number": 81,
+      "target": "(eg: ``obj[key]`` instead of ``obj.quality(key)``)",
+      "prediction": "# MOCK COMPLETION (seed=dc1241ca, sample=0)",
+      "edit_similarity": 0.14,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/datastructures/accept.py#L170",
+      "file": "src/werkzeug/datastructures/accept.py",
+      "line_number": 170,
+      "target": "best_quality = quality",
+      "prediction": "# MOCK COMPLETION (seed=dae8e27e, sample=0)",
+      "edit_similarity": 0.093023,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/datastructures/accept.py#L207",
+      "file": "src/werkzeug/datastructures/accept.py",
+      "line_number": 207,
+      "target": "normalized_value = _normalize_mime(value)",
+      "prediction": "# MOCK COMPLETION (seed=ff31b010, sample=0)",
+      "edit_similarity": 0.069767,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/debug/repr.py#L24",
+      "file": "src/werkzeug/debug/repr.py",
+      "line_number": 24,
+      "target": "<div class=box>",
+      "prediction": "# MOCK COMPLETION (seed=f4e74b39, sample=0)",
+      "edit_similarity": 0.093023,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/debug/repr.py#L106",
+      "file": "src/werkzeug/debug/repr.py",
+      "line_number": 106,
+      "target": "if idx:",
+      "prediction": "# MOCK COMPLETION (seed=201095ea, sample=0)",
+      "edit_similarity": 0.046512,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/debug/repr.py#L143",
+      "file": "src/werkzeug/debug/repr.py",
+      "line_number": 143,
+      "target": "if len(r) - limit > 2:",
+      "prediction": "# MOCK COMPLETION (seed=9f717545, sample=0)",
+      "edit_similarity": 0.069767,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/test.py#L4",
+      "file": "src/werkzeug/test.py",
+      "line_number": 4,
+      "target": "import mimetypes",
+      "prediction": "# MOCK COMPLETION (seed=d47a147c, sample=0)",
+      "edit_similarity": 0.093023,
+      "exact_match": false,
+      "error": null
+    }
+  ]
+}

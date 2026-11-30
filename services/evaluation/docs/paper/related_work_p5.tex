@@ -1,0 +1,33 @@
+% P5 (Aditya) · Related work: code-completion evaluation
+% Plan v3 item: Thu 26 Nov 2026. Citations resolve against refs_p5.bib.
+% Drop into the paper's Related Work section as its own subsection.
+
+\subsection{Evaluating code completion}
+\label{sec:related-eval}
+
+Line-level code completion is conventionally scored by \emph{exact match} (EM) and
+character-level \emph{edit similarity} (ES), the normalised Levenshtein ratio between the
+predicted and reference line. CodeXGLUE established this pair for line completion on pooled
+Python and Java corpora~\cite{lu2021codexglue}. Repository-level benchmarks keep the same
+metrics while making the task more realistic. RepoBench evaluates next-line completion with
+in-file and cross-file context, alongside a retrieval task and an end-to-end
+pipeline~\cite{liu2024repobench}. CrossCodeEval restricts examples to those that need
+cross-file information, adds identifier-level match, and builds its data from recently
+created repositories to reduce overlap with model pre-training data~\cite{ding2023crosscodeeval}.
+Structure-aware metrics such as CodeBLEU, which add abstract-syntax-tree and data-flow
+matching to $n$-gram overlap, target whole-program synthesis rather than single
+lines~\cite{ren2020codebleu}. Evtikhiev et al.\ further show that differences of a few
+points on such automatic metrics do not reliably reflect quality as judged by
+humans~\cite{evtikhiev2023outofbleu}.
+
+These benchmarks measure a \emph{single} model on a \emph{shared} test pool, so they cannot
+show whether a model has adapted to one organisation's code. CLASP keeps the EM/ES convention
+but measures it per client: each federated client is scored on a held-out 10\% of its own
+project files that are never trained on, fixed by seed and fingerprinted, with identical
+examples, prompts and greedy decoding across every compared system. Following
+\cite{evtikhiev2023outofbleu}, we do not interpret small metric gaps directly. Differences
+between systems are reported with paired bootstrap confidence intervals over the same
+held-out examples and across training seeds (Section~\ref{sec:stats}). Like
+CrossCodeEval, we note that our client projects are widely used open-source repositories that
+the base model has likely seen during pre-training. This inflates absolute scores for every
+system equally, so we interpret only the differences between systems.

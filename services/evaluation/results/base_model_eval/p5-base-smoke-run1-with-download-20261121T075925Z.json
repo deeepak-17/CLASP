@@ -1,0 +1,232 @@
+{
+  "run_id": "p5-base-smoke-20261121T075925Z",
+  "label": "smoke",
+  "kind": "base_model_eval",
+  "arm": "A_base_model",
+  "created_at": "2026-11-21T07:59:25Z",
+  "provenance": "REAL",
+  "backend": "transformers",
+  "reproducibility": {
+    "model": {
+      "model_id": "deepseek-ai/deepseek-coder-1.3b-base",
+      "revision": "c919139c3a9b4070729c8b2cca4847ab29ca8d94",
+      "adapters": [],
+      "precision": "float16, unquantized",
+      "device": "mps:0"
+    },
+    "heldout_manifest": "results/heldout_split/heldout_manifest_v1.json",
+    "heldout_manifest_sha256": "faef33c20a9c5828d83b7950d9c4b75254752e522c309a5ff95f8a7467e185c7",
+    "dataset": {
+      "corpora": [
+        [
+          "datasets/partitions/manifest.json",
+          "1d2d6f6eae8eb65bb1b4ce0c22cc6f4fa7f86b2782b259025f03e77e3e2f3dac"
+        ],
+        [
+          "datasets/partitions/scientific/manifest.json",
+          "5901ae1ae5c8327f853f707bcd002411bf8b0b5811565cf61b540a0b472333ed"
+        ]
+      ]
+    },
+    "split": {
+      "function": "evaluation.partitions.materialize.split_held_out",
+      "seed": 20260616,
+      "held_out_fraction": 0.1,
+      "rule": "round(n*fraction) clamped to [1, n-1]; order by sha256(seed:client_id:file_id)"
+    },
+    "sample": {
+      "n": 3,
+      "seed": 20260616,
+      "method": "even per-client quota; members by sha256(seed:client:example_id)",
+      "sample_sha256": "1a53ea4eeb17c50c697cee093a0834619ccc2f30b1ae7b50115362d3d9bfa905",
+      "per_client_quota": {
+        "scientific/client-numpy": 1,
+        "scientific/client-pandas": 1,
+        "scientific/client-scikit-learn": 1
+      }
+    },
+    "generation": {
+      "strategy": "greedy",
+      "do_sample": false,
+      "num_beams": 1,
+      "max_new_tokens": 48,
+      "prompt_tokens": 512,
+      "truncated_at": "first newline",
+      "seed": 0
+    },
+    "evaluation": {
+      "max_examples_per_client": 60,
+      "stride": 7,
+      "comparison": "line.strip()",
+      "metrics": [
+        "edit_similarity",
+        "exact_match"
+      ]
+    },
+    "perplexity_note": "null: the EdgeInferenceClient interface returns text, not logits, and the repo keeps one perplexity implementation (edge.train_client.evaluate, held-out blocks). Base held-out perplexity per client is recorded in results/edge_rounds/round1_manifest.json."
+  },
+  "environment": {
+    "python": "3.13.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "packages": {
+      "torch": "2.6.0",
+      "transformers": "4.48.3",
+      "accelerate": "1.3.0",
+      "peft": null,
+      "bitsandbytes": null,
+      "safetensors": "0.8.0",
+      "huggingface-hub": "0.36.2",
+      "clasp-evaluation": "0.1.0",
+      "clasp-contracts": "1.1.0"
+    },
+    "accelerator": {
+      "cuda": false,
+      "mps": true,
+      "device_name": "Apple Metal (MPS)"
+    }
+  },
+  "timing": {
+    "model_load_seconds": 1024.7,
+    "generation_seconds": 13.8,
+    "seconds_per_example": 4.6
+  },
+  "overall": {
+    "edit_similarity": 0.417406,
+    "exact_match": 0.0,
+    "n_examples": 3,
+    "generation_errors": 0
+  },
+  "per_client": {
+    "scientific/client-numpy": {
+      "edit_similarity": 0.446429,
+      "exact_match": 0.0,
+      "n_examples": 1,
+      "generation_errors": 0
+    },
+    "scientific/client-pandas": {
+      "edit_similarity": 0.647059,
+      "exact_match": 0.0,
+      "n_examples": 1,
+      "generation_errors": 0
+    },
+    "scientific/client-scikit-learn": {
+      "edit_similarity": 0.15873,
+      "exact_match": 0.0,
+      "n_examples": 1,
+      "generation_errors": 0
+    }
+  },
+  "contract_failures": [],
+  "eval_results": [
+    {
+      "adapter": {
+        "name": "client-numpy",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 1,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T07:59:25Z",
+      "run_id": "p5-base-smoke-20261121T075925Z",
+      "in_project": {
+        "edit_similarity": 0.446429,
+        "exact_match": 0.0,
+        "n_examples": 1,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    },
+    {
+      "adapter": {
+        "name": "client-pandas",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 1,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T07:59:25Z",
+      "run_id": "p5-base-smoke-20261121T075925Z",
+      "in_project": {
+        "edit_similarity": 0.647059,
+        "exact_match": 0.0,
+        "n_examples": 1,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    },
+    {
+      "adapter": {
+        "name": "client-scikit-learn",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 1,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T07:59:25Z",
+      "run_id": "p5-base-smoke-20261121T075925Z",
+      "in_project": {
+        "edit_similarity": 0.15873,
+        "exact_match": 0.0,
+        "n_examples": 1,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    }
+  ],
+  "caveats": [
+    "Unquantized (float16/bfloat16) inference. P1's edge lane loads the base in NF4 4-bit (bitsandbytes, CUDA only), so these numbers are close to but not interchangeable with edge-lane numbers. Paper numbers must all come from one platform and precision.",
+    "Single-prompt generation (no batching/left padding). Greedy decoding is deterministic for a fixed platform; it can differ across GPU kernels.",
+    "50 examples is a pilot. Per-client values rest on 8–9 examples; client-requests' whole canonical pool is 5 examples.",
+    "Perplexity not measured in this run (see perplexity_note)."
+  ],
+  "results_path": "results/base_model_eval/p5-base-smoke-20261121T075925Z.json",
+  "rows": [
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/distutils/fcompiler/nv.py#L53",
+      "file": "numpy/distutils/fcompiler/nv.py",
+      "line_number": 53,
+      "target": "print(customized_fcompiler(compiler='nv').get_version())",
+      "prediction": "customized_fcompiler.main()",
+      "edit_similarity": 0.446429,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/_testing/asserters.py#L22",
+      "file": "pandas/_testing/asserters.py",
+      "line_number": 22,
+      "target": "is_integer_dtype,",
+      "prediction": "is_integer,",
+      "edit_similarity": 0.647059,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/compose/__init__.py#L4",
+      "file": "sklearn/compose/__init__.py",
+      "line_number": 4,
+      "target": "refurbished versions of :class:`~sklearn.pipeline.Pipeline` and",
+      "prediction": "the following meta-estimators:",
+      "edit_similarity": 0.15873,
+      "exact_match": false,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,836 @@
+{
+  "run_id": "p5-base-50sample-20261121T082112Z",
+  "label": "50sample",
+  "kind": "base_model_eval",
+  "arm": "A_base_model",
+  "created_at": "2026-11-21T08:21:12Z",
+  "provenance": "REAL",
+  "backend": "transformers",
+  "reproducibility": {
+    "model": {
+      "model_id": "deepseek-ai/deepseek-coder-1.3b-base",
+      "revision": "c919139c3a9b4070729c8b2cca4847ab29ca8d94",
+      "adapters": [],
+      "precision": "float16, unquantized",
+      "device": "mps:0"
+    },
+    "heldout_manifest": "results/heldout_split/heldout_manifest_v1.json",
+    "heldout_manifest_sha256": "7a7e21d6d609bb896aa8a59c356722b6b7339389a1f313cfbb04d51ccd6c0663",
+    "dataset": {
+      "corpora": [
+        [
+          "datasets/partitions/manifest.json",
+          "1d2d6f6eae8eb65bb1b4ce0c22cc6f4fa7f86b2782b259025f03e77e3e2f3dac"
+        ],
+        [
+          "datasets/partitions/scientific/manifest.json",
+          "5901ae1ae5c8327f853f707bcd002411bf8b0b5811565cf61b540a0b472333ed"
+        ]
+      ]
+    },
+    "split": {
+      "function": "evaluation.partitions.materialize.split_held_out",
+      "seed": 20260616,
+      "held_out_fraction": 0.1,
+      "rule": "round(n*fraction) clamped to [1, n-1]; order by sha256(seed:client_id:file_id)"
+    },
+    "sample": {
+      "n": 50,
+      "seed": 20260616,
+      "method": "even per-client quota; members by sha256(seed:client:example_id)",
+      "sample_sha256": "8320536c021cb48c7e7b33af321aab74f7226fac73fb8595af8ad075bbf8a6f3",
+      "per_client_quota": {
+        "scientific/client-numpy": 10,
+        "scientific/client-pandas": 10,
+        "scientific/client-scikit-learn": 9,
+        "web/client-flask": 8,
+        "web/client-requests": 5,
+        "web/client-werkzeug": 8
+      }
+    },
+    "generation": {
+      "strategy": "greedy",
+      "do_sample": false,
+      "num_beams": 1,
+      "max_new_tokens": 48,
+      "prompt_tokens": 512,
+      "truncated_at": "first newline",
+      "seed": 0
+    },
+    "evaluation": {
+      "max_examples_per_client": 60,
+      "stride": 7,
+      "comparison": "line.strip()",
+      "metrics": [
+        "edit_similarity",
+        "exact_match"
+      ]
+    },
+    "perplexity_note": "null: the EdgeInferenceClient interface returns text, not logits, and the repo keeps one perplexity implementation (edge.train_client.evaluate, held-out blocks). Base held-out perplexity per client is recorded in results/edge_rounds/round1_manifest.json."
+  },
+  "environment": {
+    "python": "3.13.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm",
+    "packages": {
+      "torch": "2.6.0",
+      "transformers": "4.48.3",
+      "accelerate": "1.3.0",
+      "peft": null,
+      "bitsandbytes": null,
+      "safetensors": "0.8.0",
+      "huggingface-hub": "0.36.2",
+      "clasp-evaluation": "0.1.0",
+      "clasp-contracts": "1.1.0"
+    },
+    "accelerator": {
+      "cuda": false,
+      "mps": true,
+      "device_name": "Apple Metal (MPS)"
+    }
+  },
+  "timing": {
+    "model_load_seconds": 7.1,
+    "generation_seconds": 412.5,
+    "seconds_per_example": 8.25
+  },
+  "overall": {
+    "edit_similarity": 0.426773,
+    "exact_match": 0.14,
+    "n_examples": 50,
+    "generation_errors": 0
+  },
+  "per_client": {
+    "scientific/client-numpy": {
+      "edit_similarity": 0.518466,
+      "exact_match": 0.1,
+      "n_examples": 10,
+      "generation_errors": 0
+    },
+    "scientific/client-pandas": {
+      "edit_similarity": 0.532849,
+      "exact_match": 0.3,
+      "n_examples": 10,
+      "generation_errors": 0
+    },
+    "scientific/client-scikit-learn": {
+      "edit_similarity": 0.268022,
+      "exact_match": 0.0,
+      "n_examples": 9,
+      "generation_errors": 0
+    },
+    "web/client-flask": {
+      "edit_similarity": 0.35345,
+      "exact_match": 0.125,
+      "n_examples": 8,
+      "generation_errors": 0
+    },
+    "web/client-requests": {
+      "edit_similarity": 0.36846,
+      "exact_match": 0.2,
+      "n_examples": 5,
+      "generation_errors": 0
+    },
+    "web/client-werkzeug": {
+      "edit_similarity": 0.467928,
+      "exact_match": 0.125,
+      "n_examples": 8,
+      "generation_errors": 0
+    }
+  },
+  "contract_failures": [],
+  "eval_results": [
+    {
+      "adapter": {
+        "name": "client-numpy",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 10,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T08:21:12Z",
+      "run_id": "p5-base-50sample-20261121T082112Z",
+      "in_project": {
+        "edit_similarity": 0.518466,
+        "exact_match": 0.1,
+        "n_examples": 10,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    },
+    {
+      "adapter": {
+        "name": "client-pandas",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 10,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T08:21:12Z",
+      "run_id": "p5-base-50sample-20261121T082112Z",
+      "in_project": {
+        "edit_similarity": 0.532849,
+        "exact_match": 0.3,
+        "n_examples": 10,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    },
+    {
+      "adapter": {
+        "name": "client-scikit-learn",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 9,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T08:21:12Z",
+      "run_id": "p5-base-50sample-20261121T082112Z",
+      "in_project": {
+        "edit_similarity": 0.268022,
+        "exact_match": 0.0,
+        "n_examples": 9,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    },
+    {
+      "adapter": {
+        "name": "client-flask",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 8,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T08:21:12Z",
+      "run_id": "p5-base-50sample-20261121T082112Z",
+      "in_project": {
+        "edit_similarity": 0.35345,
+        "exact_match": 0.125,
+        "n_examples": 8,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    },
+    {
+      "adapter": {
+        "name": "client-requests",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 5,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T08:21:12Z",
+      "run_id": "p5-base-50sample-20261121T082112Z",
+      "in_project": {
+        "edit_similarity": 0.36846,
+        "exact_match": 0.2,
+        "n_examples": 5,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    },
+    {
+      "adapter": {
+        "name": "client-werkzeug",
+        "version": 0,
+        "kind": "client",
+        "cluster_id": null
+      },
+      "benchmark": "HumanEval",
+      "pass_at_k": {},
+      "num_tasks": 8,
+      "num_samples_per_task": 1,
+      "created_at": "2026-11-21T08:21:12Z",
+      "run_id": "p5-base-50sample-20261121T082112Z",
+      "in_project": {
+        "edit_similarity": 0.467928,
+        "exact_match": 0.125,
+        "n_examples": 8,
+        "perplexity": null
+      },
+      "baseline_noise_band": 0.0,
+      "contract_version": "0.3.0"
+    }
+  ],
+  "caveats": [
+    "Unquantized (float16/bfloat16) inference. P1's edge lane loads the base in NF4 4-bit (bitsandbytes, CUDA only), so these numbers are close to but not interchangeable with edge-lane numbers. Paper numbers must all come from one platform and precision.",
+    "Single-prompt generation (no batching/left padding). Greedy decoding is deterministic for a fixed platform; it can differ across GPU kernels.",
+    "50 examples is a pilot. Per-client values rest on 8–9 examples; client-requests' whole canonical pool is 5 examples.",
+    "Perplexity not measured in this run (see perplexity_note)."
+  ],
+  "results_path": "results/base_model_eval/p5-base-50sample-20261121T082112Z.json",
+  "rows": [
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/_core/code_generators/genapi.py#L54",
+      "file": "numpy/_core/code_generators/genapi.py",
+      "line_number": 54,
+      "target": "join('multiarray', 'common_dtype.c'),",
+      "prediction": "join('multiarray', 'c_api.c'),",
+      "edit_similarity": 0.756757,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/_core/defchararray.py#L13",
+      "file": "numpy/_core/defchararray.py",
+      "line_number": 13,
+      "target": "available in your version of Python.",
+      "prediction": "available.",
+      "edit_similarity": 0.277778,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/_core/defchararray.py#L41",
+      "file": "numpy/_core/defchararray.py",
+      "line_number": 41,
+      "target": "'greater', 'less', 'str_len', 'add', 'multiply', 'mod', 'capitalize',",
+      "prediction": "'greater', 'less', 'find', 'find_all', 'find_in_set',",
+      "edit_similarity": 0.492754,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/core/_utils.py#L11",
+      "file": "numpy/core/_utils.py",
+      "line_number": 11,
+      "target": "f\"{old_module} is deprecated and has been renamed to {new_module}. \"",
+      "prediction": "f\"The {attr} attribute is deprecated and will be removed in a future version. \"",
+      "edit_similarity": 0.443038,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/core/_utils.py#L18",
+      "file": "numpy/core/_utils.py",
+      "line_number": 18,
+      "target": "f\"use {new_module}.{attr}.\",",
+      "prediction": "f\"import {old_module} instead.\",",
+      "edit_similarity": 0.5,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/distutils/armccompiler.py#L16",
+      "file": "numpy/distutils/armccompiler.py",
+      "line_number": 16,
+      "target": "cxx_compiler = self.cxx_exe",
+      "prediction": "cxx_compiler = self.cxx_exe",
+      "edit_similarity": 1.0,
+      "exact_match": true,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/distutils/command/sdist.py#L24",
+      "file": "numpy/distutils/command/sdist.py",
+      "line_number": 24,
+      "target": "else: headers.append(h[1])",
+      "prediction": "else: headers.extend(h)",
+      "edit_similarity": 0.769231,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/distutils/fcompiler/fujitsu.py#L42",
+      "file": "numpy/distutils/fcompiler/fujitsu.py",
+      "line_number": 42,
+      "target": "if __name__ == '__main__':",
+      "prediction": "def get_flags_f77(self):",
+      "edit_similarity": 0.153846,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/distutils/fcompiler/g95.py#L4",
+      "file": "numpy/distutils/fcompiler/g95.py",
+      "line_number": 4,
+      "target": "compilers = ['G95FCompiler']",
+      "prediction": "class G95Compiler(FCompiler):",
+      "edit_similarity": 0.344828,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-numpy",
+      "example_id": "numpy:numpy/distutils/fcompiler/nv.py#L53",
+      "file": "numpy/distutils/fcompiler/nv.py",
+      "line_number": 53,
+      "target": "print(customized_fcompiler(compiler='nv').get_version())",
+      "prediction": "customized_fcompiler.main()",
+      "edit_similarity": 0.446429,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/_testing/asserters.py#L22",
+      "file": "pandas/_testing/asserters.py",
+      "line_number": 22,
+      "target": "is_integer_dtype,",
+      "prediction": "is_integer,",
+      "edit_similarity": 0.647059,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/compat/compressors.py#L27",
+      "file": "pandas/compat/compressors.py",
+      "line_number": 27,
+      "target": "b: bytes | bytearray | memoryview | PickleBuffer,",
+      "prediction": "buffer: bytes,",
+      "edit_similarity": 0.163265,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/compat/compressors.py#L52",
+      "file": "pandas/compat/compressors.py",
+      "line_number": 52,
+      "target": "class BZ2File(bz2.BZ2File):",
+      "prediction": "class BZ2File(bz2.BZ2File):",
+      "edit_similarity": 1.0,
+      "exact_match": true,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/_numba/kernels/__init__.py#L5",
+      "file": "pandas/core/_numba/kernels/__init__.py",
+      "line_number": 5,
+      "target": "from pandas.core._numba.kernels.min_max_ import (",
+      "prediction": "",
+      "edit_similarity": 0.0,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/_numba/kernels/mean_.py#L40",
+      "file": "pandas/core/_numba/kernels/mean_.py",
+      "line_number": 40,
+      "target": "neg_ct += 1",
+      "prediction": "neg_ct += 1",
+      "edit_similarity": 1.0,
+      "exact_match": true,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/arrays/sparse/scipy_sparse.py#L47",
+      "file": "pandas/core/arrays/sparse/scipy_sparse.py",
+      "line_number": 47,
+      "target": "where `ax_coords` are the coordinates along one of the two axes of the",
+      "prediction": "where `ax_coords` is a 2D array of the coordinates of the non-null",
+      "edit_similarity": 0.457143,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/groupby/numba_.py#L27",
+      "file": "pandas/core/groupby/numba_.py",
+      "line_number": 27,
+      "target": "Validate user defined function for ops when using Numba with groupby ops.",
+      "prediction": "Validate that the function is a user defined function.",
+      "edit_similarity": 0.424658,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/indexes/datetimelike.py#L4",
+      "file": "pandas/core/indexes/datetimelike.py",
+      "line_number": 4,
+      "target": "from __future__ import annotations",
+      "prediction": "",
+      "edit_similarity": 0.0,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/indexes/datetimes.py#L39",
+      "file": "pandas/core/indexes/datetimes.py",
+      "line_number": 39,
+      "target": "DatetimeArray,",
+      "prediction": "DatetimeArray,",
+      "edit_similarity": 1.0,
+      "exact_match": true,
+      "error": null
+    },
+    {
+      "client": "scientific/client-pandas",
+      "example_id": "pandas:pandas/core/indexes/datetimes.py#L48",
+      "file": "pandas/core/indexes/datetimes.py",
+      "line_number": 48,
+      "target": "from pandas.core.indexes.extension import inherit_names",
+      "prediction": "from pandas.core.indexes.datetimes import (",
+      "edit_similarity": 0.636364,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/__init__.py#L53",
+      "file": "sklearn/__init__.py",
+      "line_number": 53,
+      "target": "os.environ.setdefault(\"KMP_DUPLICATE_LIB_OK\", \"True\")",
+      "prediction": "#",
+      "edit_similarity": 0.0,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/__init__.py#L87",
+      "file": "sklearn/__init__.py",
+      "line_number": 87,
+      "target": "__all__ = [",
+      "prediction": "__all__ = [\"clone\", \"show_versions\"]",
+      "edit_similarity": 0.305556,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/_build_utils/pre_build_helpers.py#L14",
+      "file": "sklearn/_build_utils/pre_build_helpers.py",
+      "line_number": 14,
+      "target": "\"\"\"Check that some C code can be compiled and run\"\"\"",
+      "prediction": "\"\"\"Compile a test program and run it.",
+      "edit_similarity": 0.326923,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/cluster/__init__.py#L4",
+      "file": "sklearn/cluster/__init__.py",
+      "line_number": 4,
+      "target": "from ._agglomerative import (",
+      "prediction": "from ._birch import Birch, birch",
+      "edit_similarity": 0.3125,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/cluster/_affinity_propagation.py#L8",
+      "file": "sklearn/cluster/_affinity_propagation.py",
+      "line_number": 8,
+      "target": "import warnings",
+      "prediction": "import numpy as np",
+      "edit_similarity": 0.444444,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/cluster/_affinity_propagation.py#L49",
+      "file": "sklearn/cluster/_affinity_propagation.py",
+      "line_number": 49,
+      "target": "if n_samples == 1 or _equal_similarities_and_preferences(S, preference):",
+      "prediction": "n_clusters = preference.shape[0]",
+      "edit_similarity": 0.263889,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/compose/__init__.py#L4",
+      "file": "sklearn/compose/__init__.py",
+      "line_number": 4,
+      "target": "refurbished versions of :class:`~sklearn.pipeline.Pipeline` and",
+      "prediction": "the following meta-estimators:",
+      "edit_similarity": 0.15873,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/cross_decomposition/_pls.py#L17",
+      "file": "sklearn/cross_decomposition/_pls.py",
+      "line_number": 17,
+      "target": "ClassNamePrefixFeaturesOutMixin,",
+      "prediction": "TransformerMixin,",
+      "edit_similarity": 0.34375,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "scientific/client-scikit-learn",
+      "example_id": "scikit-learn:sklearn/ensemble/_base.py#L6",
+      "file": "sklearn/ensemble/_base.py",
+      "line_number": 6,
+      "target": "from abc import ABCMeta, abstractmethod",
+      "prediction": "import numpy as np",
+      "edit_similarity": 0.25641,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/config.py#L76",
+      "file": "src/flask/config.py",
+      "line_number": 76,
+      "target": "environment variable pointing to a file::",
+      "prediction": "environment variable.  For example, you can set the environment variable",
+      "edit_similarity": 0.402778,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/config.py#L141",
+      "file": "src/flask/config.py",
+      "line_number": 141,
+      "target": "doesn't exist, it will be initialized to an empty dict.",
+      "prediction": "is missing, the value is set to ``None``.",
+      "edit_similarity": 0.254545,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/config.py#L186",
+      "file": "src/flask/config.py",
+      "line_number": 186,
+      "target": "current[tail] = value",
+      "prediction": "# Set the value.",
+      "edit_similarity": 0.380952,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/config.py#L248",
+      "file": "src/flask/config.py",
+      "line_number": 248,
+      "target": "See :ref:`config-dev-prod` for an example of class-based configuration",
+      "prediction": ".. versionadded:: 0.7",
+      "edit_similarity": 0.114286,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/config.py#L265",
+      "file": "src/flask/config.py",
+      "line_number": 265,
+      "target": ") -> bool:",
+      "prediction": ") -> bool:",
+      "edit_similarity": 1.0,
+      "exact_match": true,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/config.py#L321",
+      "file": "src/flask/config.py",
+      "line_number": 321,
+      "target": "for key, value in mappings.items():",
+      "prediction": "",
+      "edit_similarity": 0.0,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/sansio/blueprints.py#L29",
+      "file": "src/flask/sansio/blueprints.py",
+      "line_number": 29,
+      "target": "T_url_value_preprocessor = t.TypeVar(",
+      "prediction": "T_url_converters = t.TypeVar(\"T_url_converters\", bound=ft.URLConverterCallable)",
+      "edit_similarity": 0.253165,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-flask",
+      "example_id": "flask:src/flask/sansio/blueprints.py#L100",
+      "file": "src/flask/sansio/blueprints.py",
+      "line_number": 100,
+      "target": "rule = \"/\".join((self.url_prefix.rstrip(\"/\"), rule.lstrip(\"/\")))",
+      "prediction": "rule = self.url_prefix + rule",
+      "edit_similarity": 0.421875,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-requests",
+      "example_id": "requests:src/requests/hooks.py#L5",
+      "file": "src/requests/hooks.py",
+      "line_number": 5,
+      "target": "This module provides the capabilities for the Requests hooks system.",
+      "prediction": ".. autoclass:: requests.hooks.BaseHook",
+      "edit_similarity": 0.279412,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-requests",
+      "example_id": "requests:src/requests/hooks.py#L22",
+      "file": "src/requests/hooks.py",
+      "line_number": 22,
+      "target": "def dispatch_hook(key, hooks, hook_data, **kwargs):",
+      "prediction": "def register_hook(event, hook):",
+      "edit_similarity": 0.392157,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-requests",
+      "example_id": "requests:src/requests/hooks.py#L29",
+      "file": "src/requests/hooks.py",
+      "line_number": 29,
+      "target": "for hook in hooks:",
+      "prediction": "for hook in hooks:",
+      "edit_similarity": 1.0,
+      "exact_match": true,
+      "error": null
+    },
+    {
+      "client": "web/client-requests",
+      "example_id": "requests:src/requests/packages.py#L8",
+      "file": "src/requests/packages.py",
+      "line_number": 8,
+      "target": "for package in (\"urllib3\", \"idna\"):",
+      "prediction": "",
+      "edit_similarity": 0.0,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-requests",
+      "example_id": "requests:src/requests/packages.py#L18",
+      "file": "src/requests/packages.py",
+      "line_number": 18,
+      "target": "for mod in list(sys.modules):",
+      "prediction": "if target == \"chardet.universaldetector\":",
+      "edit_similarity": 0.170732,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/datastructures/accept.py#L4",
+      "file": "src/werkzeug/datastructures/accept.py",
+      "line_number": 4,
+      "target": "import re",
+      "prediction": "import os",
+      "edit_similarity": 0.777778,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/datastructures/accept.py#L81",
+      "file": "src/werkzeug/datastructures/accept.py",
+      "line_number": 81,
+      "target": "(eg: ``obj[key]`` instead of ``obj.quality(key)``)",
+      "prediction": "to get the quality of an item.",
+      "edit_similarity": 0.22,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/datastructures/accept.py#L170",
+      "file": "src/werkzeug/datastructures/accept.py",
+      "line_number": 170,
+      "target": "best_quality = quality",
+      "prediction": "best_quality = quality",
+      "edit_similarity": 1.0,
+      "exact_match": true,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/datastructures/accept.py#L207",
+      "file": "src/werkzeug/datastructures/accept.py",
+      "line_number": 207,
+      "target": "normalized_value = _normalize_mime(value)",
+      "prediction": "# The parameters are sorted to make the match more specific.",
+      "edit_similarity": 0.183333,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/debug/repr.py#L24",
+      "file": "src/werkzeug/debug/repr.py",
+      "line_number": 24,
+      "target": "<div class=box>",
+      "prediction": "<p>",
+      "edit_similarity": 0.133333,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/debug/repr.py#L106",
+      "file": "src/werkzeug/debug/repr.py",
+      "line_number": 106,
+      "target": "if idx:",
+      "prediction": "if idx >= limit:",
+      "edit_similarity": 0.4375,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/debug/repr.py#L143",
+      "file": "src/werkzeug/debug/repr.py",
+      "line_number": 143,
+      "target": "if len(r) - limit > 2:",
+      "prediction": "if len(r) > limit:",
+      "edit_similarity": 0.772727,
+      "exact_match": false,
+      "error": null
+    },
+    {
+      "client": "web/client-werkzeug",
+      "example_id": "werkzeug:src/werkzeug/test.py#L4",
+      "file": "src/werkzeug/test.py",
+      "line_number": 4,
+      "target": "import mimetypes",
+      "prediction": "from typing import TYPE_CHECKING",
+      "edit_similarity": 0.21875,
+      "exact_match": false,
+      "error": null
+    }
+  ]
+}

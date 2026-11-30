@@ -1,0 +1,76 @@
+# Phase III · P5 track: non-federated baselines (A base, B local-only, C centralized)
+# DRAFT 2026-11-21 — design: services/evaluation/docs/P5_NonFederated_Baseline_Design.md
+# Items marked DECISION are open for the 27 Nov call; do not launch B or C until they are set.
+name: nonfed-baselines
+owner: P5 Aditya
+status: draft
+
+base_model: deepseek-ai/deepseek-coder-1.3b-base     # dev profile, as in every round
+model_revision: c919139c3a9b4070729c8b2cca4847ab29ca8d94   # HF commit used by the P5 eval runs; DECISION: adopt for all tracks
+device_profile: dev
+seed: 0
+seeds: [0, 1, 2]
+# D8: estimated BEFORE running, scaled from P1's RTX 2050 timings (design note §7).
+gpu_hours_estimate: 1.9          # per trained run (one local-only seed = 6 clients, or one centralized seed)
+budget:
+  gpu_hours_total: 13.5
+gpus: 1
+
+clients: 6
+corpus_root: datasets/materialized
+clusters:                        # same composition as every round (werkzeug, not django; docs/dataset.md)
+  web:        [client-flask, client-requests, client-werkzeug]
+  scientific: [client-numpy, client-pandas, client-scikit-learn]
+heldout_manifest: services/evaluation/results/heldout_split/heldout_manifest_v1.json
+
+# --- training: identical to experiments/w4w5-g2-g3-round (B and C only) ---
+rank: 16
+seq_len: 1024
+lora:
+  r: 16
+  lora_alpha: 16
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+  lora_dropout: 0.0
+lr: 1.0e-3
+lr_scheduler: cosine_with_warmup
+warmup_ratio: 0.03
+grad_clip: 1.0
+micro_batch: 1
+grad_accum: 1
+budget_policy: sqrt
+total_chunks: 1200               # per round-equivalent
+max_steps: 200                   # D8 per-client cap per round
+rounds: 2                        # DECISION: CLASP rounds the budgets are matched to
+
+arms:
+  A_base:
+    train: false
+    adapters: []
+  B_local_only:
+    train: per_client             # 6 adapters per seed, frozen base, alpha = 0, no communication
+    budget: matched_compute       # DECISION: matched_compute (per-round budget x rounds) | single_round
+    beta: 1.0
+  C_centralized:
+    train: pooled                 # 1 adapter per seed on the union of the six repo/ splits
+    mixing: matched_exposure      # DECISION: matched_exposure | natural_pooling
+    evaluate: per_client          # scored on each client's own held-out examples
+
+# --- evaluation: identical for every arm and for CLASP ---
+eval:
+  primary: in_project             # edit similarity + exact match, held-out 10%
+  max_examples_per_client: 60
+  stride: 7
+  prompt_tokens: 512
+  max_new_tokens: 48
+  decoding: greedy
+  perplexity: edge.train_client.evaluate   # held-out blocks, the repo's single implementation
+  guard: line_guard_v1            # DECISION: every arm, or final comparison only
+statistics:
+  across_seeds: mean +/- 95% t-interval (n=3)
+  across_examples: paired bootstrap, 10000 resamples, seed 0 (eval_harness/noise.py)
+  effect_size: [mean difference, cohen_dz, discordant counts for exact match]
+  multiple_comparisons: holm over H1a/H1b/H1c on the macro-average
+
+notes: >
+  A runs today on any machine (eval only). B and C need CUDA (bitsandbytes NF4), e.g. Kaggle
+  or P1's RTX 2050. All paper numbers must come from one platform and precision.

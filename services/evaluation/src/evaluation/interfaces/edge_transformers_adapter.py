@@ -109,17 +109,36 @@ class TransformersEdgeInferenceClient:
         load_in_4bit: bool = True,
         device_map: str = "auto",
         dtype: str = "bfloat16",
+        revision: str | None = None,
+        prompt_tokens: int | None = None,
     ) -> None:
+        if prompt_tokens is not None and prompt_tokens < 1:
+            raise ValueError("prompt_tokens must be >= 1 or None")
         self._model_id = model_id
+        self._revision = revision
+        #: Keep only the last N prompt tokens (left truncation), exactly as
+        #: ``edge.completion_eval._encode_prompts`` does (512 there), so a number
+        #: from this client is comparable with the edge lane's. None = no truncation.
+        self._prompt_tokens = prompt_tokens
         self._adapter_refs = [composition.ref for composition in adapters]
         self._model, self._tokenizer = self._load(
-            model_id, adapters=adapters, load_in_4bit=load_in_4bit, device_map=device_map, dtype=dtype
+            model_id, adapters=adapters, load_in_4bit=load_in_4bit, device_map=device_map, dtype=dtype,
+            revision=revision,
         )
 
     # --- EdgeInferenceClient -------------------------------------------
     @property
     def model_id(self) -> str:
         return self._model_id
+
+    @property
+    def revision(self) -> str | None:
+        """The pinned Hugging Face revision the weights were loaded from, if any."""
+        return self._revision
+
+    @property
+    def device(self) -> str:
+        return str(self._model.device)
 
     def loaded_adapters(self) -> Sequence[AdapterRef]:
         return tuple(self._adapter_refs)
@@ -149,22 +168,34 @@ class TransformersEdgeInferenceClient:
         import torch
 
         # Turn the prompt into tokens on the model's device.
-        inputs = self._tokenizer(request.prompt, return_tensors="pt").to(self._model.device)
+        if self._prompt_tokens is None:
+            inputs = self._tokenizer(request.prompt, return_tensors="pt").to(self._model.device)
+        else:
+            # Left-truncate like edge.completion_eval: no special tokens, keep the
+            # final N so the lines nearest the target always survive.
+            ids = self._tokenizer(request.prompt, add_special_tokens=False)["input_ids"]
+            ids = ids[-self._prompt_tokens:]
+            input_ids = torch.tensor([ids], dtype=torch.long, device=self._model.device)
+            inputs = {"input_ids": input_ids, "attention_mask": torch.ones_like(input_ids)}
         prompt_len = inputs["input_ids"].shape[1]
         if request.temperature > 0 and request.seed is not None:
             # Seeded sampling: the same (seed, task) reproduces the same samples.
             # [Step 4] Seeded per task → reproducible sampling.
             torch.manual_seed(task_seed(request.seed, request.task_id))
 
+        sampling = request.temperature > 0
+        sampling_kwargs = {"temperature": request.temperature} if sampling else {}
         with torch.no_grad():
-            # [Step 4] Generate the completion.
+            # [Step 4] Generate the completion. Greedy when temperature == 0
+            # (no temperature passed, so transformers does not warn).
             output = self._model.generate(
                 **inputs,
                 max_new_tokens=request.max_new_tokens,
-                do_sample=request.temperature > 0,
-                temperature=max(request.temperature, 1e-5),
+                do_sample=sampling,
+                num_beams=1,
                 num_return_sequences=request.num_samples,
                 pad_token_id=self._tokenizer.eos_token_id,
+                **sampling_kwargs,
             )
 
         completions = []
@@ -182,6 +213,7 @@ class TransformersEdgeInferenceClient:
         load_in_4bit: bool,
         device_map: str,
         dtype: str,
+        revision: str | None = None,
     ) -> tuple["PreTrainedModel", "PreTrainedTokenizerBase"]:
         # Without torch/transformers, fail with a clear message instead of an import crash.
         missing = [pkg for pkg in ("torch", "transformers") if not _is_importable(pkg)]
@@ -212,13 +244,20 @@ class TransformersEdgeInferenceClient:
                 )
             from transformers import BitsAndBytesConfig
 
-            # Load the base model in 4-bit to fit in GPU memory (same as P1's setup).
-            quantisation_kwargs["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True)
+            # Load the base model in 4-bit, with exactly P1's edge.model_loader settings
+            # (NF4, bf16 compute, double quantization) so eval matches training.
+            quantisation_kwargs["quantization_config"] = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_compute_dtype=torch.bfloat16,
+                bnb_4bit_use_double_quant=True,
+            )
 
         try:
-            tokenizer = AutoTokenizer.from_pretrained(model_id)
+            tokenizer = AutoTokenizer.from_pretrained(model_id, revision=revision)
             model = AutoModelForCausalLM.from_pretrained(
                 model_id,
+                revision=revision,
                 device_map=device_map,
                 torch_dtype=getattr(torch, dtype),
                 **quantisation_kwargs,
