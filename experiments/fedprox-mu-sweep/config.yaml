@@ -1,17 +1,25 @@
-# Phase III mini-sweep (only if budget remains) — FedProx proximal strength mu.
+# Phase III sweep — FedProx proximal strength mu (P4 track; FedProx itself is P2's).
+# mu = 0 must reproduce FedAvg exactly: that point is the sanity check for the rest.
 name: fedprox-mu-sweep
 owner: P2 Prasanth · P4 (orchestration)
 base_model: deepseek-ai/deepseek-coder-1.3b-base
 seed: 0
-gpu_hours_estimate: 1.4
+# One point = one 3-round federated run over 6 clients. One full round measured
+# 83.6 min = 1.4 GPU-h on the RTX 2050 (docs/compute-budget.md), so 3 x 1.4 = 4.2.
+# Replace with the Kaggle figure after the first point finishes.
+gpu_hours_estimate: 4.2
 gpus: 1
 budget:
-  gpu_hours_total: 6           # 4 x 1.4 = 5.6
+  gpu_hours_total: 17          # 4 mu x 4.2 = 16.8 per seed; seeds 1 and 2 are separate launches
 clients: 6
 rank: 16
 seq_len: 1024
 max_steps: 200
-rounds: 1
+# The proximal term only acts once clients start from a shared global model,
+# so one round shows nothing. 3 rounds is the smallest run with a trend; D8 caps at 5.
+rounds: 3
 sweep:
   mu: [0.0, 0.001, 0.01, 0.1]
-notes: ""
+notes: >-
+  Per seed ~17 GPU-h, about 3 overnight Kaggle sessions (30 h/week quota).
+  Seeds 1 and 2 relaunch with seed changed; do not edit other fields between seeds.
