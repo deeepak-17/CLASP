@@ -1,0 +1,102 @@
+% Method: promotion gate (D5) and provenance. Owner: Deepak (P4).
+% Venue-neutral: plain \section/\subsection, citations from refs.bib.
+% Every claim here is implemented in services/registry/src/registry/
+% (promotion.py, composite.py, cascade.py, lineage.py, retention.py, runs.py, repro.py).
+
+\subsection{State registry, promotion gate and provenance}
+\label{sec:registry}
+
+Federated rounds produce a stream of adapters, and most of them should never be served.
+The state registry decides which adapter reaches developers and keeps the evidence for
+that decision. Production platforms check a model before it serves~\cite{baylor2017tfx},
+and model-management systems record where a model came from~\cite{vartak2016modeldb} or
+version its weights~\cite{miao2017modelhub}. The registry needs all three at once, for
+three kinds of adapter (client, cluster and composite) whose versions depend on one another.
+
+\paragraph{Immutable versions.}
+Every upload is written as a new safetensors version under the adapter's name, with a
+SHA-256 digest of the tensors and a metadata record: kind, round, LoRA hyperparameters,
+aggregation method, privacy budget spent ($\varepsilon$), and the parents it was built from.
+Versions are never overwritten. A new version is an inactive \emph{candidate}: uploading
+it does not move the \texttt{active} pointer that inference reads.
+
+\paragraph{Two-sided promotion rule.}
+Let $c$ be a candidate and $b$ the active version (or the base model when there is none).
+The evaluator reports the in-project edit similarity $\mathrm{ES}_{\mathrm{in}}$ on the
+client's held-out files, and the edit similarity $\mathrm{ES}_{\mathrm{g}}$ on a frozen
+line-completion guard set shared by all clients. The registry promotes $c$ if and only if
+\begin{equation}
+  \underbrace{\mathrm{ES}_{\mathrm{in}}(c) - \mathrm{ES}_{\mathrm{in}}(b) > \tau}_{\text{personalisation helped}}
+  \quad\wedge\quad
+  \underbrace{\mathrm{ES}_{\mathrm{g}}(b) - \mathrm{ES}_{\mathrm{g}}(c) \le 0.02}_{\text{general skill kept}},
+  \label{eq:gate}
+\end{equation}
+where $\tau$ is the measured noise band of the baseline. Promotion requires both conditions;
+neither one alone is enough. A candidate that only improves in-project
+can do so by overfitting the developer's code at the cost of general completion. A candidate that
+only holds the guard has not shown that it personalises anything. Missing evidence never
+counts as a pass: without a guard result on both candidate and baseline the request fails
+before anything is recorded, and without a baseline in-project score the candidate is
+rejected. A rejected candidate stays
+inactive, so a failed round never goes live. The decision, with both deltas written into
+its reason, is appended to the adapter's audit log.
+
+\paragraph{Signed evaluations.}
+The registry does not trust the party that uploads an adapter to also report its scores.
+The evaluator signs each result with an HMAC over the adapter name, version, the
+candidate's SHA-256, the metrics and the baseline guard. The registry recomputes the
+signature and refuses the result if any field changed after signing, including the case
+where a correctly signed result is replayed against a different tensor file. All service channels,
+the registry included, use mutual TLS.
+
+\paragraph{Pre-merged composites.}
+Under D6 the edge serves one adapter per developer: the composite
+$\alpha\,\Delta W_{\mathrm{cluster}} + \beta\,\Delta W_{\mathrm{client}}$, built when a
+client version is promoted. Two LoRA deltas sum exactly into one LoRA of rank
+$r_c + r_l$ by concatenating factors along the rank axis,
+\begin{equation}
+  \alpha s_c B_c A_c + \beta s_l B_l A_l
+  = \begin{bmatrix} \alpha s_c B_c & \beta s_l B_l \end{bmatrix}
+    \begin{bmatrix} A_c \\ A_l \end{bmatrix},
+  \label{eq:composite}
+\end{equation}
+where $s$ is the LoRA scaling. Folding $\alpha s_c$ and $\beta s_l$ into the $B$ blocks
+and pinning the composite's own scaling to 1 makes the stored tensors mean exactly what
+they say. No SVD truncation happens at this step. The registry refuses to compose parts that adapt
+different modules or come from different base models, and refuses variants for which
+concatenation is not exact (DoRA, fan-in/fan-out, LoRA bias).
+
+\paragraph{Rollback that reaches the served adapter.}
+Because the edge serves the composite, moving a part's \texttt{active} pointer alone would
+report a successful rollback while the old weights kept serving. When a client or cluster
+adapter moves from $v$ to $v'$, every active composite built from version $v$ is repointed, in
+the same transaction, to a composite of version $v'$ with the same other part, $\alpha$, $\beta$
+and base model. An existing composite with exactly that provenance is reused; otherwise
+one is built as a new immutable version. Restores are recorded in the same audit log as
+promotions, marked as operator actions rather than gate decisions.
+
+\paragraph{Provenance.}
+A version's parents are read from its own metadata, never inferred: a cluster adapter
+names the clients aggregated into it, and a composite names the exact cluster and client
+versions and coefficients it was built from. One lineage query returns every version of
+an adapter with its digest, round, $\varepsilon$, parents and the gate decisions that
+targeted it. Retention preserves this record: garbage collection never deletes the active
+version, a version that was ever live, or a version that some stored composite was built
+from, since deleting it would make that composite unreproducible.
+ModelDB~\cite{vartak2016modeldb} records how a model was produced but not the weights;
+ModelHub~\cite{miao2017modelhub} versions weights but has no notion of a composite or a
+gate. The registry keeps both the weights and how they were produced, and links them.
+
+\paragraph{Run manifests.}
+Every experiment run writes a manifest before it starts: seed, a SHA-256 of the fully
+resolved configuration, the adapter versions it uses and its estimated GPU-hours. On
+completion it adds the measured GPU-hours, exit status, git commit and a digest of every
+output file. A completed run, or a frozen experiment, cannot be rewritten
+(Section~\ref{sec:repro}).
+
+\paragraph{Limitation: the noise band.}
+$\tau$ in Eq.~\eqref{eq:gate} is meant to be the spread of $\mathrm{ES}_{\mathrm{in}}$
+across training seeds. Evaluation decodes greedily, so repeating an evaluation of the same
+adapter gives identical scores and a band of exactly 0. That band reflects deterministic decoding only.
+We estimate $\tau$ from the spread across seeds 0--2 of the FedProx $\mu$ sweep
+(Section~\ref{sec:setup}): \textbf{[TBD: $\tau$ = \ldots{} once seeds 1--2 finish]}.
