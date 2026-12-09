@@ -1,0 +1,106 @@
+% Shared section: experimental setup + reproducibility. Owner: Deepak (P4).
+% Venue-neutral. Sources: docs/dataset.md, docs/architecture.md, docs/hardware.md,
+% docs/dp_config.md, docs/compute-budget.md, experiments/*/config.yaml,
+% services/registry/src/registry/{runs,repro}.py.
+% [TBD] marks a number that waits on a run or a team decision.
+
+\section{Experimental setup}
+\label{sec:setup}
+
+\paragraph{Base model.}
+$W_{\mathrm{base}}$ is DeepSeek-Coder-1.3B-base, frozen and loaded in 4-bit NF4. The design
+names the 6.7B model; every reported run uses 1.3B because the development GPUs have 4\,GB
+of memory. All components are size-agnostic, so moving to 6.7B changes no code.
+
+\paragraph{Data and federation.}
+Each client is one permissively licensed Python repository, pinned to a release
+(Table~\ref{tab:clients}). Collection keeps source \texttt{.py} files only, dropping tests,
+documentation, examples, generated files, files under 10 code lines or over 256\,KiB, and
+exact duplicates. Shards are disjoint by file and by content. From each client, 10\% of its
+files (seed 20260616) are held out as that client's in-project evaluation set and never trained on.
+Six clients form two clusters.
+
+\begin{table}[t]
+  \centering
+  \caption{Clients and clusters. One client per repository.}
+  \label{tab:clients}
+  \begin{tabular}{lll}
+    \hline
+    Cluster & Client & Version \\
+    \hline
+    web        & Flask        & 3.0.3   \\
+    web        & Requests     & 2.32.3  \\
+    web        & Werkzeug     & 3.0.3   \\
+    scientific & NumPy        & 2.1.3   \\
+    scientific & pandas       & 2.2.3   \\
+    scientific & scikit-learn & 1.5.2   \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\paragraph{Training.}
+LoRA rank 16 on the attention projections ($q, k, v, o$), sequence length 1024, at most
+200 optimiser steps per client per round, clients simulated one after another on a single GPU.
+Clients optimise the FedProx objective~\cite{li2020fedprox} with proximal strength $\mu$.
+Client adapters are trained on the frozen merge
+$W_{\mathrm{base}} + \alpha_{\mathrm{train}}\Delta W_{\mathrm{cluster}}$ rather than on the bare
+base. The server aggregates without averaging LoRA factors: it reconstructs each client's
+$\Delta W_i = B_i A_i$ per module, averages exactly, and re-factorises to rank 16 by truncated
+SVD. Clients are grouped by project cluster in rounds 1--2 and by $k$-means ($k=2$) on the
+cosine similarity of their updates from round 3.
+
+\paragraph{Privacy.}
+Clients train with DP-SGD (Opacus) on the LoRA parameters only, at the example level:
+$(\varepsilon, \delta)$ bounds what any one training block reveals, with $\varepsilon \le 8$
+and $\delta = 10^{-5}$ over a client's whole federated run. The noise multiplier is calibrated
+once per run so that all its rounds compose to within budget under the PRV
+accountant. The registry records the cumulative $\varepsilon$ on every version.
+\textbf{[TBD: whether the $\mu$ sweep trains with DP; the current calibration assumes 2 rounds and the sweep runs 3.]}
+
+\paragraph{Metrics.}
+The primary metric is in-project next-line completion on each client's held-out files:
+greedy decoding, completion truncated at the first newline, scored by edit similarity and
+exact match against the true line, together with perplexity on the same split. Up to 60
+examples per client. A frozen line-completion guard set, shared by all clients, measures
+general completion ability; it is the second side of the promotion gate
+(Section~\ref{sec:registry}).
+
+\paragraph{Sweeps.}
+\emph{Composition coefficients.} One round's cluster and client adapters are recomposed at
+$\alpha \in \{0, 0.25, 0.5, 0.75, 1\}$ and $\beta \in \{0, 0.5, 1\}$ for each of the six
+clients (90 points) and re-evaluated without retraining. $(\alpha,\beta) = (0,0)$ is the
+base model; $\beta = 0$ is the cluster-only row. Greedy decoding makes each point
+deterministic, so one seed suffices. Points with $\alpha \ne \alpha_{\mathrm{train}}$ evaluate
+the client adapter on a base it was not trained against; we report them, marked as such.
+\emph{FedProx strength.} $\mu \in \{0, 0.001, 0.01, 0.1\}$, three rounds each, seeds 0, 1
+and 2. $\mu = 0$ is FedAvg and serves as the check that the proximal term is the only change.
+
+\paragraph{Compute.}
+Runs execute on \textbf{[TBD: Kaggle GPU model]}. On the 4\,GB development GPU one full
+round (six clients training plus aggregation, composition and evaluation) took 83.6 minutes
+(1.4 GPU-hours), and one composite evaluation took about 7 minutes. The $\alpha/\beta$ sweep is
+budgeted at 11 GPU-hours and the $\mu$ sweep at 17 GPU-hours per seed. Measured GPU-hours for every run are in
+its manifest and will be reported in a compute table \textbf{[TBD]}.
+
+\section{Reproducibility}
+\label{sec:repro}
+
+Every experiment is a configuration file; no parameter is set in code. Before a run starts,
+a validator rejects any configuration that lacks a seed or a GPU-hour estimate, exceeds
+the compute caps (6 clients, rank 16, sequence length 1024, 200 steps, 5 rounds) without
+a written justification, or would exceed its own GPU-hour budget. Continuous integration runs the same
+check on every configuration in the repository.
+
+Each run is recorded with its manifest (Section~\ref{sec:registry}): seed, configuration
+hash, adapter versions, estimated and measured GPU-hours, git commit, Python version and
+platform, and a SHA-256 digest of every output. Completed runs are immutable; an experiment
+is frozen and tagged once its results are reported, after which no run in it can change.
+
+A single command packs a reproducibility archive: the commit, every configuration and
+results write-up, every run manifest, the installed package versions, and the registry's
+version metadata, lineage and audit trail, with a SHA-256 digest of every file in the pack.
+A companion command verifies an archive: it re-hashes every file, re-validates every
+configuration, and checks that every run completed with a full manifest. Adapter tensors
+are not shipped; they are identified by digest and can be regenerated from the
+configurations and seeds. \textbf{[TBD: one point per track re-run by another member (Dec 28)
+and the agreement observed.]}
