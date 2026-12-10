@@ -1,0 +1,17 @@
+name: r4_seed0
+rank: 4
+lora_alpha: 4
+seed: 0
+experiment: rank-sweep-bench
+profile: dev
+base_model: deepseek-ai/deepseek-coder-1.3b-base
+target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+bench:
+  ttft_repeats: 20
+  ttft_warmup: 3
+  decode_tokens: 64
+  decode_repeats: 5

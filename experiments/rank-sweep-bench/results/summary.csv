@@ -1,0 +1,2 @@
+name,rank,seed,ttft_median_ms,ttft_worst_p95_ms,tok_s_median,peak_vram_gb,adapter,device,utc
+r4_seed0,4,0,114.85,235.89,4.17,1.218,fresh (untrained),NVIDIA GeForce RTX 2050,2026-12-10T05:36:38.287724+00:00

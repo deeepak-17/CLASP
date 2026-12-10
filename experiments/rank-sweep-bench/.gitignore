@@ -1,0 +1,3 @@
+# Results here are small JSON/CSV files, so they are tracked
+# (override of the repo-wide experiments/**/results/* ignore).
+!results/*

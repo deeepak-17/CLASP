@@ -1,0 +1,13 @@
+name,rank,seed,file
+r4_seed0,4,0,r4_seed0.yaml
+r4_seed1,4,1,r4_seed1.yaml
+r4_seed2,4,2,r4_seed2.yaml
+r8_seed0,8,0,r8_seed0.yaml
+r8_seed1,8,1,r8_seed1.yaml
+r8_seed2,8,2,r8_seed2.yaml
+r16_seed0,16,0,r16_seed0.yaml
+r16_seed1,16,1,r16_seed1.yaml
+r16_seed2,16,2,r16_seed2.yaml
+r32_seed0,32,0,r32_seed0.yaml
+r32_seed1,32,1,r32_seed1.yaml
+r32_seed2,32,2,r32_seed2.yaml

@@ -1,0 +1,17 @@
+name: r8_seed2
+rank: 8
+lora_alpha: 8
+seed: 2
+experiment: rank-sweep-bench
+profile: dev
+base_model: deepseek-ai/deepseek-coder-1.3b-base
+target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+bench:
+  ttft_repeats: 20
+  ttft_warmup: 3
+  decode_tokens: 64
+  decode_repeats: 5
