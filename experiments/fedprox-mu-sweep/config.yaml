@@ -20,6 +20,18 @@ max_steps: 200
 rounds: 3
 sweep:
   mu: [0.0, 0.001, 0.01, 0.1]
+
+# --- what run_point.py needs (one sweep point = `rounds` chained rounds) ---
+corpus_root: datasets/materialized
+clusters:
+  web:        [web/client-flask, web/client-requests, web/client-werkzeug]
+  scientific: [scientific/client-numpy, scientific/client-pandas, scientific/client-scikit-learn]
+train_alpha: 0.5     # D3: rounds 2+ train each client on frozen base + 0.5*cluster
+eval_beta: 1.0       # final eval: base + train_alpha*cluster + eval_beta*client
+lr: 1.0e-3           # same as rounds 1-2 (d3-round2-dp)
+# Step budget: train_client's built-in default, min(200, 2 x blocks). run_point.py
+# refuses a max_steps other than 200, so this field and the trainer cannot disagree.
+# Rounds 1-2 used the sqrt budget plan (up to 335 steps), which exceeds the cap.
 notes: >-
   Per seed ~17 GPU-h, about 3 overnight Kaggle sessions (30 h/week quota).
   Seeds 1 and 2 relaunch with seed changed; do not edit other fields between seeds.
