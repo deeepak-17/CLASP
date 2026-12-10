@@ -28,4 +28,18 @@ python experiments/rank-sweep-bench/bench.py --config (Get-ChildItem experiments
 
 - Skeleton: a **fresh (untrained) adapter** is used. Latency depends on the adapter's shape, not on what it learned, so the numbers are already real.
 - Next: pass `--adapter <dir>` with the trained adapters from `experiments/rank-sweep` once they exist.
-- Smoke run done for `r4_seed0` (RTX 2050, 4 GB): TTFT 114.85 ms, 4.17 tok/s, 1.22 GB peak VRAM.
+- All 12 runs done on 2026-12-10 (RTX 2050, 4 GB, fresh adapters). Per-run numbers: `results/summary.csv`.
+
+## Results (mean ± std over 3 seeds)
+
+| rank | TTFT (ms) | tok/s | peak VRAM (GB) |
+|---|---|---|---|
+| 4  | 219.8 ± 37.7 | 5.00 ± 0.21 | 1.22–1.23 |
+| 8  | 189.6 ± 1.8  | 5.18 ± 0.12 | 1.23 |
+| 16 | 127.5 ± 40.8 | 5.82 ± 1.97 | 1.22–1.23 |
+| 32 | 203.0 ± 6.7  | 6.14 ± 1.54 | 1.23 |
+
+**Reading:** no trend with rank. The spread between seeds (up to ~40 ms TTFT, ~2 tok/s) is
+as large as the differences between ranks, so on this laptop GPU the rank does not change
+serving speed measurably. Peak VRAM is flat. This matches the earlier pilot
+(`experiments/rank-sweep-latency`): choose rank on quality, not on latency.

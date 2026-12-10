@@ -1,0 +1,68 @@
+{
+  "name": "r16_seed1",
+  "rank": 16,
+  "seed": 1,
+  "adapter": "fresh (untrained)",
+  "ttft_median_ms": 88.34,
+  "ttft_worst_p95_ms": 195.58,
+  "tok_s_median": 4.81,
+  "peak_vram_gb": 1.228,
+  "ttft_per_prompt": [
+    {
+      "prompt_tokens": 2,
+      "median_ms": 77.03,
+      "p95_ms": 101.79,
+      "min_ms": 67.98,
+      "max_ms": 101.79,
+      "stdev_ms": 8.38,
+      "n": 20
+    },
+    {
+      "prompt_tokens": 9,
+      "median_ms": 86.43,
+      "p95_ms": 175.8,
+      "min_ms": 74.15,
+      "max_ms": 175.8,
+      "stdev_ms": 32.39,
+      "n": 20
+    },
+    {
+      "prompt_tokens": 30,
+      "median_ms": 101.55,
+      "p95_ms": 195.58,
+      "min_ms": 78.71,
+      "max_ms": 195.58,
+      "stdev_ms": 26.47,
+      "n": 20
+    }
+  ],
+  "tok_s_detail": {
+    "median_tok_s": 4.81,
+    "min_tok_s": 3.35,
+    "n": 5
+  },
+  "config": {
+    "name": "r16_seed1",
+    "rank": 16,
+    "lora_alpha": 16,
+    "seed": 1,
+    "experiment": "rank-sweep-bench",
+    "profile": "dev",
+    "base_model": "deepseek-ai/deepseek-coder-1.3b-base",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "bench": {
+      "ttft_repeats": 20,
+      "ttft_warmup": 3,
+      "decode_tokens": 64,
+      "decode_repeats": 5
+    }
+  },
+  "device": "NVIDIA GeForce RTX 2050",
+  "torch": "2.14.0+cu126",
+  "utc": "2026-12-10T05:52:22.376084+00:00"
+}
