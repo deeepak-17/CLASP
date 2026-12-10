@@ -113,13 +113,14 @@ def attach_adapter(model, args):
     from peft import LoraConfig, get_peft_model
     from edge.train_client import LORA_ALPHA, LORA_DROPOUT, LORA_R, LORA_TARGET_MODULES
 
+    r = getattr(args, "lora_r", None) or LORA_R      # --lora-r: rank sweep (RepairLLaMA RQ2a); alpha stays pinned
     if args.nf4:
         from edge.lora_init import attach_lora
-        return attach_lora(model, r=LORA_R, lora_alpha=LORA_ALPHA,
+        return attach_lora(model, r=r, lora_alpha=LORA_ALPHA,
                            target_modules=LORA_TARGET_MODULES, dropout=LORA_DROPOUT)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.enable_input_require_grads()
-    config = LoraConfig(r=LORA_R, lora_alpha=LORA_ALPHA, target_modules=list(LORA_TARGET_MODULES),
+    config = LoraConfig(r=r, lora_alpha=LORA_ALPHA, target_modules=list(LORA_TARGET_MODULES),
                         lora_dropout=LORA_DROPOUT, task_type="CAUSAL_LM")
     return get_peft_model(model, config)
 
@@ -157,6 +158,7 @@ def train_one(key: str, client_dir: Path, args, run_dir: Path) -> dict:
     base_ppl = None if args.skip_ppl else evaluate(model, held_split["chunks"], tok.pad_token_id)
 
     model = attach_adapter(model, args)
+    trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
     if torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
 
@@ -176,8 +178,9 @@ def train_one(key: str, client_dir: Path, args, run_dir: Path) -> dict:
         "budget": {"per_round_blocks": per_round, "rounds_matched": args.rounds_matched,
                    "blocks": budget, "policy": plan.get("policy")},
         "data": {"train": split_summary(train_split), "held_out": split_summary(held_split)},
-        "lora": {"r": LORA_R, "lora_alpha": LORA_ALPHA, "target_modules": list(LORA_TARGET_MODULES),
-                 "lora_dropout": LORA_DROPOUT},
+        "lora": {"r": args.lora_r or LORA_R, "lora_alpha": LORA_ALPHA,
+                 "target_modules": list(LORA_TARGET_MODULES), "lora_dropout": LORA_DROPOUT,
+                 "trainable_params": trainable},
         "optimization": {"lr": args.lr, "scheduler": "cosine_with_warmup",
                          "warmup_ratio": args.warmup_ratio, "grad_clip": args.grad_clip,
                          "micro_batch": 1, "grad_accum": 1, "seq_len": args.seq_len},
@@ -255,6 +258,7 @@ def main() -> int:
     ap.add_argument("--grad-clip", type=float, default=1.0)
     ap.add_argument("--seq-len", type=int, default=1024)
     ap.add_argument("--rounds-matched", type=int, default=1)
+    ap.add_argument("--lora-r", type=int, help="LoRA rank override (rank sweep); default P1's pinned 16")
     ap.add_argument("--max-steps", type=int, help="override the block budget (smoke tests)")
     ap.add_argument("--max-examples", type=int, help="cap completion examples (smoke tests)")
     ap.add_argument("--prompt-tokens", type=int, default=512)
