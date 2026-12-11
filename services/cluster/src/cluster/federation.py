@@ -33,7 +33,7 @@ from contracts.types import AdapterRef
 from flwr.client import NumPyClient
 
 from cluster.adapter_format import AdapterFormatError, LoRAAdapter
-from cluster.aggregation import aggregate_naive, aggregate_svd
+from cluster.aggregation import aggregate_ffa, aggregate_naive, aggregate_svd
 from cluster.clustering import AssignmentRecord, ClusterAssigner
 from cluster.integration import SnapshotSink, cluster_adapter_ref
 from cluster.redistribution import (
@@ -101,7 +101,7 @@ class MultiClusterFederation:
         fit_config: Mapping[str, object] | None = None,
         sink: SnapshotSink | None = None,
     ) -> None:
-        if aggregation not in ("svd", "naive"):
+        if aggregation not in ("svd", "naive", "ffa"):
             raise ValueError(f"unknown aggregation {aggregation!r}")
         missing = sorted(set(clients) - set(assigner.assignment))
         if missing:
@@ -204,6 +204,9 @@ class MultiClusterFederation:
                 adapters_iter = iter(u.adapter for u in outcome.accepted)
                 if self.aggregation == "svd":
                     merged = aggregate_svd(adapters_iter, outcome.weights, rank=self.rank)
+                elif self.aggregation == "ffa":
+                    # FFA-LoRA: B averaged under the cluster's shared frozen A0.
+                    merged = aggregate_ffa(list(adapters_iter), outcome.weights)
                 else:
                     merged = aggregate_naive(adapters_iter, outcome.weights)
                 self.cluster_adapters[cluster_id] = merged

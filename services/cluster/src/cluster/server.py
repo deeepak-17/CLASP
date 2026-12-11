@@ -1965,6 +1965,9 @@ def _recluster_locked(req: ReclusterRequest) -> dict[str, object]:
         "separation": record.separation,
         "comparison": record.comparison,
         "ignored": ignored,
+        "status": record.status,  # "accepted" | "fallback"
+        "previous_assignment": dict(sorted(record.previous_assignment.items())),
+        "excluded": dict(sorted(record.excluded.items())),
     }
     if req.include_similarity:
         out["similarity"] = record.similarity

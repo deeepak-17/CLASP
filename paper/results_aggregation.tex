@@ -1,0 +1,25 @@
+% Results: aggregation error (P2, Dec 9-10, 2026). Numbers come from
+% experiments/aggregation-baselines/results/{harness_real_web_round1,compare_seed0}.json
+% via make_seed0_table.py and make_agg_error_figure.py; do not type them by hand.
+
+\subsection{Aggregation error}
+\label{sec:results-agg}
+
+Fig.~\ref{fig:agg-error} reports how faithfully each rule represents the weighted
+sum of client updates. On the real round-1 adapters of the three web clients,
+naive factor averaging loses 33.0\% of the update on average over the 96 modules
+(39.2\% at worst), and SVD truncation to rank 16 loses 17.2\% (22.8\% at worst).
+Truncation is not lossless here: three rank-16 updates span up to 48 directions.
+FLoRA is exact, but its factors are 48 wide, three times the width of the other
+rules. FFA-LoRA does not apply to these adapters, because the clients trained their
+own $A$ matrices. In the synthetic simulation every rule is close to exact by round
+8 (at most 0.76\%), because clients start each round from the same adapter and drift
+little.
+
+These are reconstruction errors from one seed, not prediction quality. In the
+simulation, FLoRA and FFA-LoRA aggregate exactly yet ended with 3.5 and 6.8 times
+SVD's \emph{training} error (0.342 and 0.660 against 0.097). That error is measured on
+the clients' training data, as the simulation has no held-out split. Held-out
+completion quality of the merged real adapters has not yet been measured.
+
+\input{figures/agg_error}

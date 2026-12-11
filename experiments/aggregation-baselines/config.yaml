@@ -1,0 +1,25 @@
+# Phase III ablation — aggregation baselines (naive, FFA-LoRA, FLoRA vs SVD-exact).
+# Design: experiments/aggregation-baselines/DESIGN.md
+name: aggregation-baselines
+owner: P2 Prasanth
+base_model: deepseek-ai/deepseek-coder-1.3b-base
+seed: 0
+seeds: [0, 1, 2]
+# Round-1 client training (6 clients x 200 steps x 2.38 s/step, measured Nov 20)
+# plus aggregate + eval. Naive / FLoRA / SVD share one training run per seed;
+# FFA-LoRA needs its own (frozen A). See DESIGN.md section 5.
+gpu_hours_estimate: 1.0
+gpus: 1
+budget:
+  # Validator view: 4 methods x 3 seeds x 1.0 = 12. Planned actual: 6.6, since
+  # naive/FLoRA/SVD reuse one training per seed (2 trainings x 3 seeds x 0.9 +
+  # 12 aggregate/eval x 0.1).
+  gpu_hours_total: 12
+clients: 6
+rank: 16
+seq_len: 1024
+max_steps: 200
+rounds: 1
+sweep:
+  aggregation: [naive, ffa, flora, svd]
+notes: "harness: run_harness.py (synthetic + real round-1 web adapters)"

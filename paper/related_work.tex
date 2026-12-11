@@ -1,0 +1,58 @@
+% Related work: federated LoRA aggregation (P2, Thu Nov 26, 2026; revised Dec 8 to
+% attribute SVD redistribution to FlexLoRA and add clustered/personalized LoRA work).
+% Citations resolve against paper/refs.bib. Every factual statement was checked
+% against the paper notes in experiments/aggregation-baselines/STUDY_NOTES_federated_LoRA.md
+% (sections 0.2 and 2.1-2.5 record which parts of each paper were read and verified).
+
+\paragraph{Aggregating federated LoRA adapters.}
+Low-rank adaptation (LoRA) is a natural fit for federated fine-tuning of large
+models: each client trains a small pair of factors $B_k A_k$ on top of a frozen
+base weight $W_0$, so only the factors have to be communicated. FedIT applies
+FedAvg directly to these factors, averaging the $A$ and $B$ matrices
+separately~\cite{zhang2024fedit}. When clients train their own $A_k$, this is
+generally not the same as averaging their updates, because
+$\bigl(\sum_k p_k B_k\bigr)\bigl(\sum_k p_k A_k\bigr) \neq \sum_k p_k B_k A_k$:
+the product of averages contains cross terms $B_i A_j$ that no client produced.
+FFA-LoRA removes the mismatch by freezing a randomly initialised $A$ shared by
+all clients and training and averaging only $B$; with a common $A_0$,
+$\bigl(\sum_k p_k B_k\bigr)A_0 = \sum_k p_k B_k A_0$ holds exactly, and for
+square adapted modules communicating only $B$ halves the number of factor values
+sent relative to communicating both factors, at the price of restricting what
+each update can express~\cite{sun2024ffalora}. FLoRA keeps both factors trainable and instead
+stacks the clients' factors, so that the product of the stacked matrices equals
+the weighted sum of client updates exactly and clients may use different
+ranks; the cost is that the aggregated factors are as wide as the sum of the
+client ranks~\cite{wang2024flora}. FedSA-LoRA pursues a different objective:
+it argues that $A$ captures general and $B$ client-specific knowledge, shares
+and averages only $A$, and keeps each client's $B$ personal, which yields one
+model per client rather than a single aggregate~\cite{guo2025fedsalora}.
+FlexLoRA forms the full-size weighted sum of the client updates
+$\sum_k p_k B_k A_k$ on the server and redistributes it through a truncated singular
+value decomposition, cut to each client's own rank, so that clients with different
+resources can take part~\cite{bai2024flexlora}. CLASP's server uses this rule with
+one shared rank $r$: by the Eckart--Young theorem the truncation is the closest
+rank-$r$ matrix in Frobenius norm. This keeps the output width fixed at $r$, unlike
+stacking, and lets clients train both factors, unlike a frozen shared $A$, but it is
+not lossless when the clients' updates together span more than $r$ directions. A
+lower reconstruction error does not by itself imply better downstream quality, so
+we compare these methods on both measures.
+
+\paragraph{Clustered and personalized federated LoRA.}
+Because CLASP aggregates within clusters, it is related to clustered federated
+learning. IFCA lets each client select the cluster model with the lowest local
+loss~\cite{ghosh2020ifca}, and Sattler et al.\ split clients by the cosine similarity
+of their updates~\cite{sattler2021clustered}. Two recent LoRA methods are closer
+still. CF-LoRA (a 2026 preprint) learns a globally shared $A$, groups clients by the
+cosine similarity of their learned $B$ factors, and then aggregates $B$ within each
+cluster under the frozen $A$~\cite{yi2026cflora}. HiLoRA places adapters at a root,
+cluster and leaf tier to capture global, subgroup and client-specific knowledge,
+for vision transformers~\cite{peng2026hilora}. FedDPA pairs a global adapter with a
+local one per client to handle personalization and test-time distribution
+shift~\cite{yang2024feddpa}. Clustering clients by update similarity, and combining
+shared with personal adapters, are therefore not new in themselves. CLASP's
+clustering differs in its representation and its use: it compares the change of the
+full product $B_iA_i$ in a round, measured from the adapter each client started
+from, computes these similarities from the factors without forming the products,
+and keeps the current assignment unless the grouping passes explicit size and
+separation checks. Whether this changes code-completion quality is an empirical
+question that our clustering experiment is designed to answer.

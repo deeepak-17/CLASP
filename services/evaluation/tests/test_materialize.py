@@ -171,3 +171,20 @@ def test_repository_config_writes_to_the_shared_corpus_location() -> None:
 
     repo_root = project_paths().root.parent.parent
     assert load_materialize_config().output_root == (repo_root / "datasets" / "materialized").resolve()
+
+
+def test_written_files_match_the_manifest_sha256_byte_for_byte(manifest, materialize_config) -> None:
+    """Regression (Dec 10): Windows text mode turned "\\n" into "\\r\\n", so every
+    materialized file disagreed with the content_sha256 its manifest recorded."""
+    import hashlib
+    import json
+
+    result = materialize_client_repo(manifest, "client-alpha", materialize_config)
+    mm = json.loads(Path(result.manifest_path).read_text(encoding="utf-8"))
+    checked = 0
+    for key, root in (("kept_files", result.repo_dir), ("held_out_files", result.held_out_dir)):
+        for entry in mm[key]:
+            data = (Path(root) / entry["relative_path"]).read_bytes()
+            assert hashlib.sha256(data).hexdigest() == entry["content_sha256"], entry["relative_path"]
+            checked += 1
+    assert checked > 0

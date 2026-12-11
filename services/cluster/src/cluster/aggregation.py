@@ -495,6 +495,154 @@ def aggregate_svd_lowrank(
     return merged, errors
 
 
+def aggregate_ffa(
+    adapters: Sequence[LoRAAdapter],
+    weights: Sequence[float],
+    atol: float = 1e-6,
+) -> LoRAAdapter:
+    """FFA-LoRA baseline (Sun et al., ICLR 2024): A is frozen and shared, only B trains.
+
+    With one shared A, sum_k w_k B_k A = (sum_k w_k B_k) A, so averaging B alone
+    is the exact average of the updates. That exactness depends on A really being
+    shared: clients trained with an unfrozen A are rejected rather than averaged,
+    because averaging B over different A's is just the naive baseline mislabelled.
+    """
+    adapters = list(adapters)
+    weights = [float(w) for w in weights]
+    if not adapters:
+        raise ValueError("no adapters to aggregate")
+    if len(adapters) != len(weights):
+        raise ValueError(
+            f"got {len(adapters)} adapters and {len(weights)} weights — "
+            f"cannot aggregate a partial pair"
+        )
+    template = adapters[0]
+    template.validate()
+    for other in adapters[1:]:
+        other.validate()
+        ensure_compatible(template, other)
+        for layer in template.layer_indices:
+            for module in template.target_modules:
+                if not np.allclose(
+                    other.modules[layer][module]["lora_A"],
+                    template.modules[layer][module]["lora_A"],
+                    atol=atol,
+                ):
+                    raise ValueError(
+                        f"FFA-LoRA needs one frozen A shared by every client; "
+                        f"layer {layer} {module} lora_A differs between clients"
+                    )
+    modules: dict[int, dict[str, dict[str, np.ndarray]]] = {}
+    for layer in template.layer_indices:
+        modules[layer] = {}
+        for module in template.target_modules:
+            mean_b = StreamingWeightedMean()
+            for adapter, w in zip(adapters, weights):
+                mean_b.update(adapter.modules[layer][module]["lora_B"], w)
+            parts = template.modules[layer][module]
+            modules[layer][module] = {
+                "lora_A": parts["lora_A"].copy(),
+                "lora_B": mean_b.result().astype(parts["lora_B"].dtype),
+            }
+    return LoRAAdapter(
+        rank=template.rank,
+        alpha=template.alpha,
+        target_modules=template.target_modules,
+        num_layers=template.num_layers,
+        modules=modules,
+    )
+
+
+def aggregate_flora(
+    adapters: Sequence[LoRAAdapter],
+    weights: Sequence[float],
+) -> LoRAAdapter:
+    """FLoRA baseline (Wang et al., NeurIPS 2024): stack the client adapters.
+
+        B = [c_1 B_1 | ... | c_k B_k],  A = [A_1 ; ... ; A_k],  c = normalized weights
+        B @ A = sum_k c_k B_k A_k      (exact, no truncation)
+
+    The price is rank: the result has rank k*r, so the download grows with the
+    number of clients. alpha is scaled by k as well, so the LoRA scaling
+    alpha / rank — and therefore the effective update — matches the clients'.
+    """
+    adapters = list(adapters)
+    weights = [float(w) for w in weights]
+    if not adapters:
+        raise ValueError("no adapters to aggregate")
+    if len(adapters) != len(weights):
+        raise ValueError(
+            f"got {len(adapters)} adapters and {len(weights)} weights — "
+            f"cannot aggregate a partial pair"
+        )
+    if any(w <= 0 for w in weights):
+        raise ValueError(f"weights must be positive, got {weights}")
+    template = adapters[0]
+    template.validate()
+    for other in adapters[1:]:
+        other.validate()
+        ensure_compatible(template, other)
+    total = sum(weights)
+    coeffs = [w / total for w in weights]
+    k = len(adapters)
+    modules: dict[int, dict[str, dict[str, np.ndarray]]] = {}
+    for layer in template.layer_indices:
+        modules[layer] = {}
+        for module in template.target_modules:
+            dtype = template.modules[layer][module]["lora_A"].dtype
+            b = np.concatenate(
+                [c * a.modules[layer][module]["lora_B"].astype(np.float64)
+                 for c, a in zip(coeffs, adapters)],
+                axis=1,
+            )
+            a_ = np.concatenate(
+                [a.modules[layer][module]["lora_A"] for a in adapters], axis=0
+            )
+            modules[layer][module] = {"lora_A": a_.astype(dtype), "lora_B": b.astype(dtype)}
+    return LoRAAdapter(
+        rank=template.rank * k,
+        alpha=template.alpha * k,
+        target_modules=template.target_modules,
+        num_layers=template.num_layers,
+        modules=modules,
+    )
+
+
+AGGREGATION_METHODS: tuple[str, ...] = ("naive", "ffa", "flora", "svd")
+
+
+def aggregate(
+    method: str,
+    adapters: Sequence[LoRAAdapter],
+    weights: Sequence[float],
+    rank: int | None = None,
+) -> tuple[LoRAAdapter, dict[str, float]]:
+    """One entry point for the four aggregation baselines (Phase III, P2 track).
+
+    Returns the aggregated adapter and its error against the exact weighted
+    average of the clients' updates (``layerwise_exact_average_error``), so
+    every method is scored by the same yardstick.
+
+        naive  mean(A), mean(B) separately          rank r     inexact
+        ffa    shared frozen A, mean(B)             rank r     exact iff A shared
+        flora  stack all clients                    rank k*r   exact
+        svd    exact mean, best rank-r truncation   rank r     optimal at rank r
+    """
+    adapters = list(adapters)
+    weights = list(weights)
+    if method == "naive":
+        merged = aggregate_naive(iter(adapters), weights)
+    elif method == "ffa":
+        merged = aggregate_ffa(adapters, weights)
+    elif method == "flora":
+        merged = aggregate_flora(adapters, weights)
+    elif method == "svd":
+        merged, _ = aggregate_svd_lowrank(adapters, weights, rank=rank)
+    else:
+        raise ValueError(f"unknown aggregation method {method!r}; use one of {AGGREGATION_METHODS}")
+    return merged, layerwise_exact_average_error(adapters, weights, merged)
+
+
 def accumulate_svd_lowrank(
     start: LoRAAdapter,
     residuals: Sequence[LoRAAdapter],

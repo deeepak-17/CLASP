@@ -1,0 +1,1467 @@
+{
+  "label": "SYNTHETIC MECHANISM VALIDATION -- held-out MSE of synthetic regression, not code quality",
+  "utc": "2026-12-10T15:01:13Z",
+  "python": "3.11.9",
+  "torch": "2.14.0+cu126",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "command": "cd services\\cluster; ..\\..\\.venv\\Scripts\\python.exe ..\\..\\experiments\\clustering-static-vs-dynamic\\run_mechanism_sim.py",
+  "config": {
+    "experiment": "clustering-static-vs-dynamic-mechanism-sim",
+    "seed": 0,
+    "rounds": 5,
+    "clients": {
+      "cluster-web": 3,
+      "cluster-sci": 3
+    },
+    "dim": 32,
+    "lora": {
+      "r": 16,
+      "alpha": 16
+    },
+    "local_training": {
+      "local_steps": 30,
+      "lr": 0.1,
+      "fedprox_mu": 0.01,
+      "samples_per_client": 64
+    },
+    "heldout_samples_per_client": 256,
+    "aggregation": "svd",
+    "client_weights": "num_examples",
+    "clustering": {
+      "k": 2,
+      "recluster_after_round": 2,
+      "recluster_every": null,
+      "min_cluster_size": 2,
+      "min_separation": 0.1,
+      "kmeans_seed": 0
+    },
+    "scenarios": {
+      "correct_labels": [],
+      "one_mislabelled": [
+        "cluster-sci/client-2"
+      ]
+    }
+  },
+  "metric_definitions": {
+    "heldout_mse": "MSE on each client's synthetic held-out inputs (separate generator) of the adapter the client holds after the round's redistribution",
+    "train_mse": "same adapter on the client's training data (reported separately, not for claims)",
+    "round_seconds": "wall time of MultiClusterFederation.run_round (training + aggregation + re-clustering + redistribution); evaluation excluded"
+  },
+  "scenarios": {
+    "correct_labels": {
+      "static": {
+        "mode": "static",
+        "mislabelled": [],
+        "true_groups": {
+          "cluster-sci/client-0": "cluster-sci",
+          "cluster-sci/client-1": "cluster-sci",
+          "cluster-sci/client-2": "cluster-sci",
+          "cluster-web/client-0": "cluster-web",
+          "cluster-web/client-1": "cluster-web",
+          "cluster-web/client-2": "cluster-web"
+        },
+        "schedule": [],
+        "rounds": [
+          {
+            "round": 0,
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "heldout_mse": {
+              "cluster-sci/client-0": 4.414971351623535,
+              "cluster-sci/client-1": 4.463919639587402,
+              "cluster-sci/client-2": 4.468190670013428,
+              "cluster-web/client-0": 4.257730960845947,
+              "cluster-web/client-1": 4.281031131744385,
+              "cluster-web/client-2": 4.416958808898926
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 4.671170711517334,
+              "cluster-sci/client-1": 4.582204818725586,
+              "cluster-sci/client-2": 4.542675971984863,
+              "cluster-web/client-0": 4.028451442718506,
+              "cluster-web/client-1": 4.449311256408691,
+              "cluster-web/client-2": 4.113799571990967
+            }
+          },
+          {
+            "round": 1,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2"
+              ],
+              "cluster-web": [
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 4.139855861663818,
+              "cluster-sci/client-1": 4.190193176269531,
+              "cluster-sci/client-2": 4.206580638885498,
+              "cluster-web/client-0": 4.088286399841309,
+              "cluster-web/client-1": 4.0982255935668945,
+              "cluster-web/client-2": 4.233626365661621
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 4.344202995300293,
+              "cluster-sci/client-1": 4.2634968757629395,
+              "cluster-sci/client-2": 4.218524932861328,
+              "cluster-web/client-0": 3.8340306282043457,
+              "cluster-web/client-1": 4.251020908355713,
+              "cluster-web/client-2": 3.9199085235595703
+            },
+            "round_seconds": 4.227561099920422
+          },
+          {
+            "round": 2,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2"
+              ],
+              "cluster-web": [
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 3.2562508583068848,
+              "cluster-sci/client-1": 3.325758218765259,
+              "cluster-sci/client-2": 3.361642599105835,
+              "cluster-web/client-0": 3.444923162460327,
+              "cluster-web/client-1": 3.42734694480896,
+              "cluster-web/client-2": 3.5429043769836426
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 3.355633020401001,
+              "cluster-sci/client-1": 3.2717387676239014,
+              "cluster-sci/client-2": 3.157721519470215,
+              "cluster-web/client-0": 3.106884002685547,
+              "cluster-web/client-1": 3.5261776447296143,
+              "cluster-web/client-2": 3.198009967803955
+            },
+            "round_seconds": 0.35323229990899563
+          },
+          {
+            "round": 3,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2"
+              ],
+              "cluster-web": [
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 2.578049898147583,
+              "cluster-sci/client-1": 2.651771306991577,
+              "cluster-sci/client-2": 2.6802146434783936,
+              "cluster-web/client-0": 2.8108105659484863,
+              "cluster-web/client-1": 2.765159845352173,
+              "cluster-web/client-2": 2.8468739986419678
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 2.650167226791382,
+              "cluster-sci/client-1": 2.5473389625549316,
+              "cluster-sci/client-2": 2.4220237731933594,
+              "cluster-web/client-0": 2.418897867202759,
+              "cluster-web/client-1": 2.8245902061462402,
+              "cluster-web/client-2": 2.5233781337738037
+            },
+            "round_seconds": 0.33020529989153147
+          },
+          {
+            "round": 4,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2"
+              ],
+              "cluster-web": [
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 2.0622968673706055,
+              "cluster-sci/client-1": 2.1299760341644287,
+              "cluster-sci/client-2": 2.1590607166290283,
+              "cluster-web/client-0": 2.3478920459747314,
+              "cluster-web/client-1": 2.29166841506958,
+              "cluster-web/client-2": 2.3503899574279785
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 2.111074447631836,
+              "cluster-sci/client-1": 2.0254223346710205,
+              "cluster-sci/client-2": 1.910493016242981,
+              "cluster-web/client-0": 1.9516817331314087,
+              "cluster-web/client-1": 2.297288179397583,
+              "cluster-web/client-2": 2.0374398231506348
+            },
+            "round_seconds": 0.34907260024920106
+          },
+          {
+            "round": 5,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2"
+              ],
+              "cluster-web": [
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 1.660732626914978,
+              "cluster-sci/client-1": 1.7394773960113525,
+              "cluster-sci/client-2": 1.761083722114563,
+              "cluster-web/client-0": 1.9597454071044922,
+              "cluster-web/client-1": 1.9061481952667236,
+              "cluster-web/client-2": 1.9634016752243042
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 1.6806000471115112,
+              "cluster-sci/client-1": 1.632071614265442,
+              "cluster-sci/client-2": 1.484604001045227,
+              "cluster-web/client-0": 1.5854299068450928,
+              "cluster-web/client-1": 1.8624954223632812,
+              "cluster-web/client-2": 1.6243234872817993
+            },
+            "round_seconds": 0.31736950017511845
+          }
+        ],
+        "final_heldout_mse_mean": 1.8317648371060689,
+        "final_heldout_mse_by_client": {
+          "cluster-sci/client-0": 1.660732626914978,
+          "cluster-sci/client-1": 1.7394773960113525,
+          "cluster-sci/client-2": 1.761083722114563,
+          "cluster-web/client-0": 1.9597454071044922,
+          "cluster-web/client-1": 1.9061481952667236,
+          "cluster-web/client-2": 1.9634016752243042
+        },
+        "final_assignment_equals_truth": true,
+        "isolation_violations": []
+      },
+      "dynamic": {
+        "mode": "dynamic",
+        "mislabelled": [],
+        "true_groups": {
+          "cluster-sci/client-0": "cluster-sci",
+          "cluster-sci/client-1": "cluster-sci",
+          "cluster-sci/client-2": "cluster-sci",
+          "cluster-web/client-0": "cluster-web",
+          "cluster-web/client-1": "cluster-web",
+          "cluster-web/client-2": "cluster-web"
+        },
+        "schedule": [
+          2
+        ],
+        "rounds": [
+          {
+            "round": 0,
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "heldout_mse": {
+              "cluster-sci/client-0": 4.414971351623535,
+              "cluster-sci/client-1": 4.463919639587402,
+              "cluster-sci/client-2": 4.468190670013428,
+              "cluster-web/client-0": 4.257730960845947,
+              "cluster-web/client-1": 4.281031131744385,
+              "cluster-web/client-2": 4.416958808898926
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 4.671170711517334,
+              "cluster-sci/client-1": 4.582204818725586,
+              "cluster-sci/client-2": 4.542675971984863,
+              "cluster-web/client-0": 4.028451442718506,
+              "cluster-web/client-1": 4.449311256408691,
+              "cluster-web/client-2": 4.113799571990967
+            }
+          },
+          {
+            "round": 1,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2"
+              ],
+              "cluster-web": [
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 4.139855861663818,
+              "cluster-sci/client-1": 4.190193176269531,
+              "cluster-sci/client-2": 4.206580638885498,
+              "cluster-web/client-0": 4.088286399841309,
+              "cluster-web/client-1": 4.0982255935668945,
+              "cluster-web/client-2": 4.233626365661621
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 4.344202995300293,
+              "cluster-sci/client-1": 4.2634968757629395,
+              "cluster-sci/client-2": 4.218524932861328,
+              "cluster-web/client-0": 3.8340306282043457,
+              "cluster-web/client-1": 4.251020908355713,
+              "cluster-web/client-2": 3.9199085235595703
+            },
+            "round_seconds": 0.31017199996858835
+          },
+          {
+            "round": 2,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2"
+              ],
+              "cluster-web": [
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": {
+              "status": "accepted",
+              "method": "dynamic",
+              "reason": "k-means on cosine similarity of flattened delta_W updates",
+              "trigger_round": 2,
+              "applies_from_round": 3,
+              "previous_assignment": {
+                "cluster-sci/client-0": "cluster-sci",
+                "cluster-sci/client-1": "cluster-sci",
+                "cluster-sci/client-2": "cluster-sci",
+                "cluster-web/client-0": "cluster-web",
+                "cluster-web/client-1": "cluster-web",
+                "cluster-web/client-2": "cluster-web"
+              },
+              "assignment": {
+                "cluster-sci/client-0": "cluster-sci",
+                "cluster-sci/client-1": "cluster-sci",
+                "cluster-sci/client-2": "cluster-sci",
+                "cluster-web/client-0": "cluster-web",
+                "cluster-web/client-1": "cluster-web",
+                "cluster-web/client-2": "cluster-web"
+              },
+              "moved": {},
+              "clients_clustered": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2",
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ],
+              "excluded": {},
+              "missing": [],
+              "cohesion": 0.7404292952244349,
+              "separation": 0.38534717029593824,
+              "comparison": {
+                "agreement": 1.0,
+                "ari": 1.0,
+                "dynamic_cohesion": 0.7404292952244349,
+                "dynamic_separation": 0.38534717029593824,
+                "warm_start_cohesion": 0.7404292952244349,
+                "warm_start_separation": 0.38534717029593824
+              },
+              "similarity": [
+                [
+                  1.0,
+                  0.7740071583378908,
+                  0.773697762224508,
+                  0.3843371554601688,
+                  0.3441000554139435,
+                  0.3786590547941759
+                ],
+                [
+                  0.7740071583378908,
+                  1.0,
+                  0.7880203254197279,
+                  0.343237035546896,
+                  0.37655938015509016,
+                  0.35223624607490733
+                ],
+                [
+                  0.773697762224508,
+                  0.7880203254197279,
+                  1.0,
+                  0.44784034513363863,
+                  0.4173567455219169,
+                  0.42379851456270684
+                ],
+                [
+                  0.3843371554601688,
+                  0.343237035546896,
+                  0.44784034513363863,
+                  1.0,
+                  0.6366327151636374,
+                  0.7676322548255096
+                ],
+                [
+                  0.3441000554139435,
+                  0.37655938015509016,
+                  0.4173567455219169,
+                  0.6366327151636374,
+                  1.0,
+                  0.7025855553753358
+                ],
+                [
+                  0.3786590547941759,
+                  0.35223624607490733,
+                  0.42379851456270684,
+                  0.7676322548255096,
+                  0.7025855553753358,
+                  1.0
+                ]
+              ]
+            },
+            "heldout_mse": {
+              "cluster-sci/client-0": 3.2562508583068848,
+              "cluster-sci/client-1": 3.325758218765259,
+              "cluster-sci/client-2": 3.361642599105835,
+              "cluster-web/client-0": 3.444923162460327,
+              "cluster-web/client-1": 3.42734694480896,
+              "cluster-web/client-2": 3.5429043769836426
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 3.355633020401001,
+              "cluster-sci/client-1": 3.2717387676239014,
+              "cluster-sci/client-2": 3.157721519470215,
+              "cluster-web/client-0": 3.106884002685547,
+              "cluster-web/client-1": 3.5261776447296143,
+              "cluster-web/client-2": 3.198009967803955
+            },
+            "round_seconds": 0.355492000002414
+          },
+          {
+            "round": 3,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2"
+              ],
+              "cluster-web": [
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 2.578049898147583,
+              "cluster-sci/client-1": 2.651771306991577,
+              "cluster-sci/client-2": 2.6802146434783936,
+              "cluster-web/client-0": 2.8108105659484863,
+              "cluster-web/client-1": 2.765159845352173,
+              "cluster-web/client-2": 2.8468739986419678
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 2.650167226791382,
+              "cluster-sci/client-1": 2.5473389625549316,
+              "cluster-sci/client-2": 2.4220237731933594,
+              "cluster-web/client-0": 2.418897867202759,
+              "cluster-web/client-1": 2.8245902061462402,
+              "cluster-web/client-2": 2.5233781337738037
+            },
+            "round_seconds": 0.3292446997947991
+          },
+          {
+            "round": 4,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2"
+              ],
+              "cluster-web": [
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 2.0622968673706055,
+              "cluster-sci/client-1": 2.1299760341644287,
+              "cluster-sci/client-2": 2.1590607166290283,
+              "cluster-web/client-0": 2.3478920459747314,
+              "cluster-web/client-1": 2.29166841506958,
+              "cluster-web/client-2": 2.3503899574279785
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 2.111074447631836,
+              "cluster-sci/client-1": 2.0254223346710205,
+              "cluster-sci/client-2": 1.910493016242981,
+              "cluster-web/client-0": 1.9516817331314087,
+              "cluster-web/client-1": 2.297288179397583,
+              "cluster-web/client-2": 2.0374398231506348
+            },
+            "round_seconds": 0.331757599953562
+          },
+          {
+            "round": 5,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2"
+              ],
+              "cluster-web": [
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 1.660732626914978,
+              "cluster-sci/client-1": 1.7394773960113525,
+              "cluster-sci/client-2": 1.761083722114563,
+              "cluster-web/client-0": 1.9597454071044922,
+              "cluster-web/client-1": 1.9061481952667236,
+              "cluster-web/client-2": 1.9634016752243042
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 1.6806000471115112,
+              "cluster-sci/client-1": 1.632071614265442,
+              "cluster-sci/client-2": 1.484604001045227,
+              "cluster-web/client-0": 1.5854299068450928,
+              "cluster-web/client-1": 1.8624954223632812,
+              "cluster-web/client-2": 1.6243234872817993
+            },
+            "round_seconds": 0.34617239981889725
+          }
+        ],
+        "final_heldout_mse_mean": 1.8317648371060689,
+        "final_heldout_mse_by_client": {
+          "cluster-sci/client-0": 1.660732626914978,
+          "cluster-sci/client-1": 1.7394773960113525,
+          "cluster-sci/client-2": 1.761083722114563,
+          "cluster-web/client-0": 1.9597454071044922,
+          "cluster-web/client-1": 1.9061481952667236,
+          "cluster-web/client-2": 1.9634016752243042
+        },
+        "final_assignment_equals_truth": true,
+        "isolation_violations": []
+      }
+    },
+    "one_mislabelled": {
+      "static": {
+        "mode": "static",
+        "mislabelled": [
+          "cluster-sci/client-2"
+        ],
+        "true_groups": {
+          "cluster-sci/client-0": "cluster-sci",
+          "cluster-sci/client-1": "cluster-sci",
+          "cluster-sci/client-2": "cluster-sci",
+          "cluster-web/client-0": "cluster-web",
+          "cluster-web/client-1": "cluster-web",
+          "cluster-web/client-2": "cluster-web"
+        },
+        "schedule": [],
+        "rounds": [
+          {
+            "round": 0,
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "heldout_mse": {
+              "cluster-sci/client-0": 4.414971351623535,
+              "cluster-sci/client-1": 4.463919639587402,
+              "cluster-sci/client-2": 4.468190670013428,
+              "cluster-web/client-0": 4.257730960845947,
+              "cluster-web/client-1": 4.281031131744385,
+              "cluster-web/client-2": 4.416958808898926
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 4.671170711517334,
+              "cluster-sci/client-1": 4.582204818725586,
+              "cluster-sci/client-2": 4.542675971984863,
+              "cluster-web/client-0": 4.028451442718506,
+              "cluster-web/client-1": 4.449311256408691,
+              "cluster-web/client-2": 4.113799571990967
+            }
+          },
+          {
+            "round": 1,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1"
+              ],
+              "cluster-web": [
+                "cluster-sci/client-2",
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 4.141058444976807,
+              "cluster-sci/client-1": 4.184940814971924,
+              "cluster-sci/client-2": 4.301271438598633,
+              "cluster-web/client-0": 4.087059020996094,
+              "cluster-web/client-1": 4.098330974578857,
+              "cluster-web/client-2": 4.233621597290039
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 4.324647903442383,
+              "cluster-sci/client-1": 4.237936496734619,
+              "cluster-sci/client-2": 4.334332466125488,
+              "cluster-web/client-0": 3.8403210639953613,
+              "cluster-web/client-1": 4.256860256195068,
+              "cluster-web/client-2": 3.925722599029541
+            },
+            "round_seconds": 0.3543875999748707
+          },
+          {
+            "round": 2,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1"
+              ],
+              "cluster-web": [
+                "cluster-sci/client-2",
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 3.3181281089782715,
+              "cluster-sci/client-1": 3.3714792728424072,
+              "cluster-sci/client-2": 3.6941394805908203,
+              "cluster-web/client-0": 3.4555675983428955,
+              "cluster-web/client-1": 3.43601393699646,
+              "cluster-web/client-2": 3.5500874519348145
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 3.342796564102173,
+              "cluster-sci/client-1": 3.2479705810546875,
+              "cluster-sci/client-2": 3.5568442344665527,
+              "cluster-web/client-0": 3.1362340450286865,
+              "cluster-web/client-1": 3.560192584991455,
+              "cluster-web/client-2": 3.241420269012451
+            },
+            "round_seconds": 0.3183450000360608
+          },
+          {
+            "round": 3,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1"
+              ],
+              "cluster-web": [
+                "cluster-sci/client-2",
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 2.6299192905426025,
+              "cluster-sci/client-1": 2.6943764686584473,
+              "cluster-sci/client-2": 3.2433836460113525,
+              "cluster-web/client-0": 2.892411470413208,
+              "cluster-web/client-1": 2.8496453762054443,
+              "cluster-web/client-2": 2.9325976371765137
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 2.5797266960144043,
+              "cluster-sci/client-1": 2.4593849182128906,
+              "cluster-sci/client-2": 2.9750540256500244,
+              "cluster-web/client-0": 2.532794952392578,
+              "cluster-web/client-1": 2.9388513565063477,
+              "cluster-web/client-2": 2.6664795875549316
+            },
+            "round_seconds": 0.3398087997920811
+          },
+          {
+            "round": 4,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1"
+              ],
+              "cluster-web": [
+                "cluster-sci/client-2",
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 2.1628410816192627,
+              "cluster-sci/client-1": 2.2320427894592285,
+              "cluster-sci/client-2": 2.988337278366089,
+              "cluster-web/client-0": 2.4976792335510254,
+              "cluster-web/client-1": 2.4550600051879883,
+              "cluster-web/client-2": 2.512678623199463
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 2.0680952072143555,
+              "cluster-sci/client-1": 1.9350981712341309,
+              "cluster-sci/client-2": 2.6801400184631348,
+              "cluster-web/client-0": 2.1376450061798096,
+              "cluster-web/client-1": 2.5011792182922363,
+              "cluster-web/client-2": 2.2668862342834473
+            },
+            "round_seconds": 0.3523299000225961
+          },
+          {
+            "round": 5,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1"
+              ],
+              "cluster-web": [
+                "cluster-sci/client-2",
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 1.8283451795578003,
+              "cluster-sci/client-1": 1.8962550163269043,
+              "cluster-sci/client-2": 2.8314201831817627,
+              "cluster-web/client-0": 2.1724607944488525,
+              "cluster-web/client-1": 2.1315882205963135,
+              "cluster-web/client-2": 2.180072784423828
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 1.663201093673706,
+              "cluster-sci/client-1": 1.5831575393676758,
+              "cluster-sci/client-2": 2.5229837894439697,
+              "cluster-web/client-0": 1.8204503059387207,
+              "cluster-web/client-1": 2.125314474105835,
+              "cluster-web/client-2": 1.932726502418518
+            },
+            "round_seconds": 0.33776620030403137
+          }
+        ],
+        "final_heldout_mse_mean": 2.1733570297559104,
+        "final_heldout_mse_by_client": {
+          "cluster-sci/client-0": 1.8283451795578003,
+          "cluster-sci/client-1": 1.8962550163269043,
+          "cluster-sci/client-2": 2.8314201831817627,
+          "cluster-web/client-0": 2.1724607944488525,
+          "cluster-web/client-1": 2.1315882205963135,
+          "cluster-web/client-2": 2.180072784423828
+        },
+        "final_assignment_equals_truth": false,
+        "isolation_violations": []
+      },
+      "dynamic": {
+        "mode": "dynamic",
+        "mislabelled": [
+          "cluster-sci/client-2"
+        ],
+        "true_groups": {
+          "cluster-sci/client-0": "cluster-sci",
+          "cluster-sci/client-1": "cluster-sci",
+          "cluster-sci/client-2": "cluster-sci",
+          "cluster-web/client-0": "cluster-web",
+          "cluster-web/client-1": "cluster-web",
+          "cluster-web/client-2": "cluster-web"
+        },
+        "schedule": [
+          2
+        ],
+        "rounds": [
+          {
+            "round": 0,
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "heldout_mse": {
+              "cluster-sci/client-0": 4.414971351623535,
+              "cluster-sci/client-1": 4.463919639587402,
+              "cluster-sci/client-2": 4.468190670013428,
+              "cluster-web/client-0": 4.257730960845947,
+              "cluster-web/client-1": 4.281031131744385,
+              "cluster-web/client-2": 4.416958808898926
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 4.671170711517334,
+              "cluster-sci/client-1": 4.582204818725586,
+              "cluster-sci/client-2": 4.542675971984863,
+              "cluster-web/client-0": 4.028451442718506,
+              "cluster-web/client-1": 4.449311256408691,
+              "cluster-web/client-2": 4.113799571990967
+            }
+          },
+          {
+            "round": 1,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1"
+              ],
+              "cluster-web": [
+                "cluster-sci/client-2",
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 4.141058444976807,
+              "cluster-sci/client-1": 4.184940814971924,
+              "cluster-sci/client-2": 4.301271438598633,
+              "cluster-web/client-0": 4.087059020996094,
+              "cluster-web/client-1": 4.098330974578857,
+              "cluster-web/client-2": 4.233621597290039
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 4.324647903442383,
+              "cluster-sci/client-1": 4.237936496734619,
+              "cluster-sci/client-2": 4.334332466125488,
+              "cluster-web/client-0": 3.8403210639953613,
+              "cluster-web/client-1": 4.256860256195068,
+              "cluster-web/client-2": 3.925722599029541
+            },
+            "round_seconds": 0.34161200001835823
+          },
+          {
+            "round": 2,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-web",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1"
+              ],
+              "cluster-web": [
+                "cluster-sci/client-2",
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": {
+              "status": "accepted",
+              "method": "dynamic",
+              "reason": "k-means on cosine similarity of flattened delta_W updates",
+              "trigger_round": 2,
+              "applies_from_round": 3,
+              "previous_assignment": {
+                "cluster-sci/client-0": "cluster-sci",
+                "cluster-sci/client-1": "cluster-sci",
+                "cluster-sci/client-2": "cluster-web",
+                "cluster-web/client-0": "cluster-web",
+                "cluster-web/client-1": "cluster-web",
+                "cluster-web/client-2": "cluster-web"
+              },
+              "assignment": {
+                "cluster-sci/client-0": "cluster-sci",
+                "cluster-sci/client-1": "cluster-sci",
+                "cluster-sci/client-2": "cluster-sci",
+                "cluster-web/client-0": "cluster-web",
+                "cluster-web/client-1": "cluster-web",
+                "cluster-web/client-2": "cluster-web"
+              },
+              "moved": {
+                "cluster-sci/client-2": [
+                  "cluster-web",
+                  "cluster-sci"
+                ]
+              },
+              "clients_clustered": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2",
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ],
+              "excluded": {},
+              "missing": [],
+              "cohesion": 0.6958802014941979,
+              "separation": 0.4480058015908568,
+              "comparison": {
+                "agreement": 0.8333333333333334,
+                "ari": 0.32432432432432434,
+                "dynamic_cohesion": 0.6958802014941979,
+                "dynamic_separation": 0.4480058015908568,
+                "warm_start_cohesion": 0.6621182532249605,
+                "warm_start_separation": 0.44656320633852176
+              },
+              "similarity": [
+                [
+                  1.0,
+                  0.7676947206754914,
+                  0.6478942062750119,
+                  0.38472771120600385,
+                  0.3536811690980642,
+                  0.39190123375504865
+                ],
+                [
+                  0.7676947206754914,
+                  1.0,
+                  0.6541425189026757,
+                  0.3565185861981879,
+                  0.40544443611945225,
+                  0.3781957891537294
+                ],
+                [
+                  0.6478942062750119,
+                  0.6541425189026757,
+                  1.0,
+                  0.6066925911017497,
+                  0.5706728347551656,
+                  0.5842178629303093
+                ],
+                [
+                  0.38472771120600385,
+                  0.3565185861981879,
+                  0.6066925911017497,
+                  1.0,
+                  0.6374228225816043,
+                  0.7683179042717934
+                ],
+                [
+                  0.3536811690980642,
+                  0.40544443611945225,
+                  0.5706728347551656,
+                  0.6374228225816043,
+                  1.0,
+                  0.6998090362586106
+                ],
+                [
+                  0.39190123375504865,
+                  0.3781957891537294,
+                  0.5842178629303093,
+                  0.7683179042717934,
+                  0.6998090362586106,
+                  1.0
+                ]
+              ]
+            },
+            "heldout_mse": {
+              "cluster-sci/client-0": 3.3181281089782715,
+              "cluster-sci/client-1": 3.3714792728424072,
+              "cluster-sci/client-2": 3.3971798419952393,
+              "cluster-web/client-0": 3.4555675983428955,
+              "cluster-web/client-1": 3.43601393699646,
+              "cluster-web/client-2": 3.5500874519348145
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 3.342796564102173,
+              "cluster-sci/client-1": 3.2479705810546875,
+              "cluster-sci/client-2": 3.380613327026367,
+              "cluster-web/client-0": 3.1362340450286865,
+              "cluster-web/client-1": 3.560192584991455,
+              "cluster-web/client-2": 3.241420269012451
+            },
+            "round_seconds": 0.3507131999358535
+          },
+          {
+            "round": 3,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2"
+              ],
+              "cluster-web": [
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 2.600834369659424,
+              "cluster-sci/client-1": 2.672842025756836,
+              "cluster-sci/client-2": 2.6857457160949707,
+              "cluster-web/client-0": 2.8364789485931396,
+              "cluster-web/client-1": 2.7900681495666504,
+              "cluster-web/client-2": 2.869819164276123
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 2.6144332885742188,
+              "cluster-sci/client-1": 2.4998111724853516,
+              "cluster-sci/client-2": 2.562467098236084,
+              "cluster-web/client-0": 2.460585832595825,
+              "cluster-web/client-1": 2.8658108711242676,
+              "cluster-web/client-2": 2.5835957527160645
+            },
+            "round_seconds": 0.34938029991462827
+          },
+          {
+            "round": 4,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2"
+              ],
+              "cluster-web": [
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 2.0996551513671875,
+              "cluster-sci/client-1": 2.1745834350585938,
+              "cluster-sci/client-2": 2.1805214881896973,
+              "cluster-web/client-0": 2.3863697052001953,
+              "cluster-web/client-1": 2.3347597122192383,
+              "cluster-web/client-2": 2.3872616291046143
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 2.113424062728882,
+              "cluster-sci/client-1": 2.0027997493743896,
+              "cluster-sci/client-2": 2.0399129390716553,
+              "cluster-web/client-0": 2.003124475479126,
+              "cluster-web/client-1": 2.355020523071289,
+              "cluster-web/client-2": 2.1082026958465576
+            },
+            "round_seconds": 0.3234033999033272
+          },
+          {
+            "round": 5,
+            "assignment_before": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "assignment": {
+              "cluster-sci/client-0": "cluster-sci",
+              "cluster-sci/client-1": "cluster-sci",
+              "cluster-sci/client-2": "cluster-sci",
+              "cluster-web/client-0": "cluster-web",
+              "cluster-web/client-1": "cluster-web",
+              "cluster-web/client-2": "cluster-web"
+            },
+            "contributors": {
+              "cluster-sci": [
+                "cluster-sci/client-0",
+                "cluster-sci/client-1",
+                "cluster-sci/client-2"
+              ],
+              "cluster-web": [
+                "cluster-web/client-0",
+                "cluster-web/client-1",
+                "cluster-web/client-2"
+              ]
+            },
+            "skipped": {},
+            "recluster": null,
+            "heldout_mse": {
+              "cluster-sci/client-0": 1.7006034851074219,
+              "cluster-sci/client-1": 1.7884390354156494,
+              "cluster-sci/client-2": 1.7893588542938232,
+              "cluster-web/client-0": 1.990126132965088,
+              "cluster-web/client-1": 1.9411065578460693,
+              "cluster-web/client-2": 1.992134690284729
+            },
+            "train_mse": {
+              "cluster-sci/client-0": 1.6975044012069702,
+              "cluster-sci/client-1": 1.6288820505142212,
+              "cluster-sci/client-2": 1.5961720943450928,
+              "cluster-web/client-0": 1.6205167770385742,
+              "cluster-web/client-1": 1.901204228401184,
+              "cluster-web/client-2": 1.6843000650405884
+            },
+            "round_seconds": 0.3222515000961721
+          }
+        ],
+        "final_heldout_mse_mean": 1.8669614593187969,
+        "final_heldout_mse_by_client": {
+          "cluster-sci/client-0": 1.7006034851074219,
+          "cluster-sci/client-1": 1.7884390354156494,
+          "cluster-sci/client-2": 1.7893588542938232,
+          "cluster-web/client-0": 1.990126132965088,
+          "cluster-web/client-1": 1.9411065578460693,
+          "cluster-web/client-2": 1.992134690284729
+        },
+        "final_assignment_equals_truth": true,
+        "isolation_violations": []
+      }
+    }
+  }
+}

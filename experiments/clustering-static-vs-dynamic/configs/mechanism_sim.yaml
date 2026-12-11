@@ -1,0 +1,16 @@
+# MECHANISM VALIDATION ONLY -- synthetic linear regression, NOT code quality.
+# Both arms share everything below; they differ only in clustering mode.
+experiment: clustering-static-vs-dynamic-mechanism-sim
+seed: 0
+rounds: 5
+clients: {cluster-web: 3, cluster-sci: 3}   # make_clustered_clients(groups=...)
+dim: 32
+lora: {r: 16, alpha: 16}
+local_training: {local_steps: 30, lr: 0.1, fedprox_mu: 0.01, samples_per_client: 64}
+heldout_samples_per_client: 256
+aggregation: svd
+client_weights: num_examples   # equal here (64 each)
+clustering: {k: 2, recluster_after_round: 2, recluster_every: null, min_cluster_size: 2, min_separation: 0.1, kmeans_seed: 0}
+scenarios:
+  correct_labels: []                       # warm start = true groups
+  one_mislabelled: [cluster-sci/client-2]  # warm start puts this client in cluster-web

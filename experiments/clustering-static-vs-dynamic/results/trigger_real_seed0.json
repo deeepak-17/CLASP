@@ -1,0 +1,242 @@
+{
+  "label": "REAL saved seed-0 updates; trigger validation only (no training, no quality metric)",
+  "utc": "2026-12-10T14:57:45Z",
+  "python": "3.11.9",
+  "warm_start": {
+    "web/client-flask": "web",
+    "web/client-requests": "web",
+    "web/client-werkzeug": "web"
+  },
+  "cluster_ids": [
+    "scientific",
+    "web"
+  ],
+  "k": 2,
+  "missing_resources": [
+    "scientific clients (numpy, pandas, scikit-learn): no adapter weights and no materialized dataset on this machine"
+  ],
+  "sets": {
+    "round1": {
+      "path": "services\\edge\\artifacts\\round1",
+      "load_s": 0.2,
+      "experiment_rule": {
+        "min_cluster_size": 2,
+        "min_separation": 0.1,
+        "decision": {
+          "status": "fallback",
+          "method": "static_fallback",
+          "reason": "degenerate clustering (cluster sizes [2, 1] < min 2)",
+          "trigger_round": 1,
+          "applies_from_round": 2,
+          "previous_assignment": {
+            "web/client-flask": "web",
+            "web/client-requests": "web",
+            "web/client-werkzeug": "web"
+          },
+          "assignment": {
+            "web/client-flask": "web",
+            "web/client-requests": "web",
+            "web/client-werkzeug": "web"
+          },
+          "moved": {},
+          "clients_clustered": [
+            "web/client-flask",
+            "web/client-requests",
+            "web/client-werkzeug"
+          ],
+          "excluded": {},
+          "missing": [],
+          "cohesion": 0.07347611477237152,
+          "separation": 0.02950853009964166,
+          "comparison": null,
+          "similarity": [
+            [
+              1.0,
+              0.02885657926628443,
+              0.07347611477237152
+            ],
+            [
+              0.02885657926628443,
+              1.0,
+              0.030160480932998893
+            ],
+            [
+              0.07347611477237152,
+              0.030160480932998893,
+              1.0
+            ]
+          ]
+        },
+        "decision_s": 0.13
+      },
+      "diagnostic_kmeans_only_not_applied": {
+        "status": "accepted",
+        "method": "dynamic",
+        "reason": "k-means on cosine similarity of flattened delta_W updates",
+        "trigger_round": 1,
+        "applies_from_round": 2,
+        "previous_assignment": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web"
+        },
+        "assignment": {
+          "web/client-flask": "web",
+          "web/client-requests": "scientific",
+          "web/client-werkzeug": "web"
+        },
+        "moved": {
+          "web/client-requests": [
+            "web",
+            "scientific"
+          ]
+        },
+        "clients_clustered": [
+          "web/client-flask",
+          "web/client-requests",
+          "web/client-werkzeug"
+        ],
+        "excluded": {},
+        "missing": [],
+        "cohesion": 0.07347611477237152,
+        "separation": 0.02950853009964166,
+        "comparison": {
+          "agreement": 0.6666666666666666,
+          "ari": 0.0,
+          "dynamic_cohesion": 0.07347611477237152,
+          "dynamic_separation": 0.02950853009964166,
+          "warm_start_cohesion": 0.04416439165721828,
+          "warm_start_separation": NaN
+        },
+        "similarity": [
+          [
+            1.0,
+            0.02885657926628443,
+            0.07347611477237152
+          ],
+          [
+            0.02885657926628443,
+            1.0,
+            0.030160480932998893
+          ],
+          [
+            0.07347611477237152,
+            0.030160480932998893,
+            1.0
+          ]
+        ]
+      }
+    },
+    "round2_d3": {
+      "path": "services\\edge\\artifacts\\round2_d3",
+      "load_s": 0.25,
+      "experiment_rule": {
+        "min_cluster_size": 2,
+        "min_separation": 0.1,
+        "decision": {
+          "status": "fallback",
+          "method": "static_fallback",
+          "reason": "degenerate clustering (cluster sizes [2, 1] < min 2)",
+          "trigger_round": 1,
+          "applies_from_round": 2,
+          "previous_assignment": {
+            "web/client-flask": "web",
+            "web/client-requests": "web",
+            "web/client-werkzeug": "web"
+          },
+          "assignment": {
+            "web/client-flask": "web",
+            "web/client-requests": "web",
+            "web/client-werkzeug": "web"
+          },
+          "moved": {},
+          "clients_clustered": [
+            "web/client-flask",
+            "web/client-requests",
+            "web/client-werkzeug"
+          ],
+          "excluded": {},
+          "missing": [],
+          "cohesion": 0.0220622129919925,
+          "separation": -0.002120957707617441,
+          "comparison": null,
+          "similarity": [
+            [
+              1.0,
+              -0.0021087893467184485,
+              0.0220622129919925
+            ],
+            [
+              -0.0021087893467184485,
+              1.0,
+              -0.0021331260685164334
+            ],
+            [
+              0.0220622129919925,
+              -0.0021331260685164334,
+              1.0
+            ]
+          ]
+        },
+        "decision_s": 0.11
+      },
+      "diagnostic_kmeans_only_not_applied": {
+        "status": "accepted",
+        "method": "dynamic",
+        "reason": "k-means on cosine similarity of flattened delta_W updates",
+        "trigger_round": 1,
+        "applies_from_round": 2,
+        "previous_assignment": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web"
+        },
+        "assignment": {
+          "web/client-flask": "web",
+          "web/client-requests": "scientific",
+          "web/client-werkzeug": "web"
+        },
+        "moved": {
+          "web/client-requests": [
+            "web",
+            "scientific"
+          ]
+        },
+        "clients_clustered": [
+          "web/client-flask",
+          "web/client-requests",
+          "web/client-werkzeug"
+        ],
+        "excluded": {},
+        "missing": [],
+        "cohesion": 0.0220622129919925,
+        "separation": -0.002120957707617441,
+        "comparison": {
+          "agreement": 0.6666666666666666,
+          "ari": 0.0,
+          "dynamic_cohesion": 0.0220622129919925,
+          "dynamic_separation": -0.002120957707617441,
+          "warm_start_cohesion": 0.0059400991922525384,
+          "warm_start_separation": NaN
+        },
+        "similarity": [
+          [
+            1.0,
+            -0.0021087893467184485,
+            0.0220622129919925
+          ],
+          [
+            -0.0021087893467184485,
+            1.0,
+            -0.0021331260685164334
+          ],
+          [
+            0.0220622129919925,
+            -0.0021331260685164334,
+            1.0
+          ]
+        ]
+      }
+    }
+  }
+}

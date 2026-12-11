@@ -1,0 +1,226 @@
+% CLASP paper bibliography (shared). Each entry has an `annote` saying why it is
+% cited; standard BibTeX styles ignore `annote`, so it never shows in the PDF.
+%
+% P2 (Prasanth): aggregation baselines + clustering, added Wed Nov 25, 2026.
+% Checked against the venue's own page, the arXiv record, and Crossref/DBLP-style
+% listings (sources in each entry's comment). Page ranges are left out where
+% they could not be confirmed; add them from the proceedings page before submission.
+
+% Source: Crossref record for the DOI, Duke Scholars listing, arXiv 2305.05644.
+% The ICASSP version lists 8 authors. arXiv v2 adds Yufan Zhou (9), so cite the
+% ICASSP author list below.
+@inproceedings{zhang2024fedit,
+  author    = {Zhang, Jianyi and Vahidian, Saeed and Kuo, Martin and Li, Chunyuan and
+               Zhang, Ruiyi and Yu, Tong and Wang, Guoyin and Chen, Yiran},
+  title     = {Towards Building the {FederatedGPT}: Federated Instruction Tuning},
+  booktitle = {Proceedings of the IEEE International Conference on Acoustics, Speech and
+               Signal Processing (ICASSP)},
+  pages     = {6915--6919},
+  year      = {2024},
+  doi       = {10.1109/ICASSP48485.2024.10447454},
+  note      = {Extended version: arXiv:2305.05644},
+  annote    = {FedIT: FedAvg over LoRA adapters for federated instruction tuning
+               (LLaMA-7B, Dolly-15k, 100 clients). Averages A and B separately, which
+               is our "naive" aggregation baseline; mean(B) mean(A) != mean(BA).}
+}
+
+% Source: ICLR 2024 proceedings (proceedings.iclr.cc), ICLR virtual poster page,
+% arXiv 2403.12313.
+@inproceedings{sun2024ffalora,
+  author    = {Sun, Youbang and Li, Zitao and Li, Yaliang and Ding, Bolin},
+  title     = {Improving {LoRA} in Privacy-preserving Federated Learning},
+  booktitle = {The Twelfth International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  url       = {https://proceedings.iclr.cc/paper_files/paper/2024/hash/4e243e95c913b367775d71d7182b99d9-Abstract-Conference.html},
+  annote    = {FFA-LoRA: freeze the random A (shared by all clients), train and average
+               only B. Exact aggregation, half the upload, stable under DP. Our FFA
+               baseline; it needs its own frozen-A training run. Also relevant to the
+               DP track (noise enters only through B).}
+}
+
+% Source: NeurIPS 2024 proceedings page (proceedings.neurips.cc, Main Conference
+% Track), mlanthology entry for the DOI, arXiv 2409.05976. Proceedings PDF
+% suggests a start page of 22513; end page not confirmed, so omitted.
+@inproceedings{wang2024flora,
+  author    = {Wang, Ziyao and Shen, Zheyu and He, Yexiao and Sun, Guoheng and
+               Wang, Hongyi and Lyu, Lingjuan and Li, Ang},
+  title     = {{FLoRA}: Federated Fine-Tuning Large Language Models with Heterogeneous
+               Low-Rank Adaptations},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS)},
+  year      = {2024},
+  doi       = {10.52202/079017-0708},
+  annote    = {FLoRA: stack client B's side by side and A's on top of each other; exact
+               weighted sum of updates, supports different client ranks, but output
+               width is the sum of client ranks (K*r). Our zero-error reference; CLASP
+               SVD-exact = FLoRA's stack + best rank-r truncation. Not the same paper
+               as "Flora: Low-Rank Adapters Are Secretly Gradient Compressors" (ICML 2024).}
+}
+
+% Source: ICLR 2025 proceedings (proceedings.iclr.cc), ICLR virtual poster page,
+% arXiv 2410.01463.
+@inproceedings{guo2025fedsalora,
+  author    = {Guo, Pengxin and Zeng, Shuang and Wang, Yanran and Fan, Huijie and
+               Wang, Feifei and Qu, Liangqiong},
+  title     = {Selective Aggregation for Low-Rank Adaptation in Federated Learning},
+  booktitle = {The Thirteenth International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  note      = {arXiv:2410.01463},
+  annote    = {FedSA-LoRA: A learns general knowledge and B client-specific knowledge;
+               train both, share and average only A, keep B personal. Gives one model
+               per client. Possible personalization ablation within a CLASP cluster;
+               not implemented in CLASP.}
+}
+
+% Source: NeurIPS 2020 virtual poster page and proceedings review page, arXiv
+% 2006.04088 ("Preliminary results appeared at NeurIPS 2020"). Page range not
+% confirmed, so omitted. Extended version: IEEE Trans. Inf. Theory 68(12), 2022.
+@inproceedings{ghosh2020ifca,
+  author    = {Ghosh, Avishek and Chung, Jichan and Yin, Dong and Ramchandran, Kannan},
+  title     = {An Efficient Framework for Clustered Federated Learning},
+  booktitle = {Advances in Neural Information Processing Systems 33 (NeurIPS)},
+  year      = {2020},
+  note      = {arXiv:2006.04088},
+  annote    = {IFCA: k cluster models; each client picks the model with the lowest
+               local loss, trains it, and the server averages within each cluster.
+               Needs k and a reasonable initialization. Contrast for CLASP's
+               server-side k-means on update cosine similarity; candidate third arm of
+               the static-vs-dynamic clustering ablation.}
+}
+
+% --- Added Wed Dec 2 for the method section; source checks updated Dec 3.
+% Sources below verify the corresponding paper identity and available metadata.
+% IEEE/ACM pages can be access-limited; do not describe every DOI as newly
+% publisher-verified. This remains a draft bibliography.
+
+% Source: https://arxiv.org/abs/2106.09685 and the ICLR 2022 paper PDF on OpenReview.
+@inproceedings{hu2022lora,
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  title     = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022},
+  url       = {https://openreview.net/forum?id=nZeVKeeFYf9}
+}
+
+% Source: official MLSys 2020 proceedings entry (authors/title/venue/year).
+@inproceedings{li2020fedprox,
+  author    = {Li, Tian and Sahu, Anit Kumar and Zaheer, Manzil and Sanjabi, Maziar and Talwalkar, Ameet and Smith, Virginia},
+  title     = {Federated Optimization in Heterogeneous Networks},
+  booktitle = {Proceedings of Machine Learning and Systems (MLSys)},
+  volume    = {2},
+  pages     = {429--450},
+  year      = {2020},
+  url       = {https://proceedings.mlsys.org/paper/2020/hash/1f5fe83998a09396ebe6477d9475ba0c-Abstract.html}
+}
+
+% Source: Springer article https://link.springer.com/article/10.1007/BF02288367
+% confirms authors/title/year/volume/pages/DOI.
+@article{eckart1936approximation,
+  author  = {Eckart, Carl and Young, Gale},
+  title   = {The Approximation of One Matrix by Another of Lower Rank},
+  journal = {Psychometrika},
+  volume  = {1},
+  number  = {3},
+  pages   = {211--218},
+  year    = {1936},
+  doi     = {10.1007/BF02288367}
+}
+
+% Author preprint: https://arxiv.org/abs/1910.01991 (2019); journal issue is 2021.
+% NLM record https://pubmed.ncbi.nlm.nih.gov/32833654/ confirms journal metadata.
+@article{sattler2021clustered,
+  author  = {Sattler, Felix and M{\"u}ller, Klaus-Robert and Samek, Wojciech},
+  title   = {Clustered Federated Learning: Model-Agnostic Distributed Multitask Optimization Under Privacy Constraints},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  volume  = {32},
+  number  = {8},
+  pages   = {3710--3722},
+  year    = {2021},
+  doi     = {10.1109/TNNLS.2020.3015958}
+}
+
+% Source: IEEE Xplore abstract/document/1056489 (title/year/volume/issue/pages),
+% also the original article hosted in Stanford's EE398A course readings.
+@article{lloyd1982least,
+  author  = {Lloyd, Stuart P.},
+  title   = {Least Squares Quantization in {PCM}},
+  journal = {IEEE Transactions on Information Theory},
+  volume  = {28},
+  number  = {2},
+  pages   = {129--137},
+  year    = {1982},
+  doi     = {10.1109/TIT.1982.1056489}
+}
+
+% Source: https://research.google/pubs/k-means-the-advantages-of-careful-seeding/
+% confirms authors/title/SODA 2007/pages 1027-1035.
+@inproceedings{arthur2007kmeanspp,
+  author    = {Arthur, David and Vassilvitskii, Sergei},
+  title     = {k-means++: The Advantages of Careful Seeding},
+  booktitle = {Proceedings of the 18th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA)},
+  pages     = {1027--1035},
+  year      = {2007},
+  url       = {https://research.google/pubs/k-means-the-advantages-of-careful-seeding/}
+}
+
+% Source: https://www.cs.utexas.edu/~dml/dml_publications_by_topic.html
+% confirms authors/title/KDD 2004/pages 551-556; original six-page paper checked.
+@inproceedings{dhillon2004kernel,
+  author    = {Dhillon, Inderjit S. and Guan, Yuqiang and Kulis, Brian},
+  title     = {Kernel k-means: Spectral Clustering and Normalized Cuts},
+  booktitle = {Proceedings of the 10th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD)},
+  pages     = {551--556},
+  year      = {2004},
+  doi       = {10.1145/1014052.1014118}
+}
+
+% --- Added Tue Dec 8 (P2) for the introduction and related work. Each entry was
+% checked on the arXiv abstract page and, where listed, the venue page. Page
+% ranges are omitted because they were not confirmed.
+
+% Source: arXiv 2402.11505 (authors, Sec. 3.2 aggregation: W_g = sum n_i s B_i A_i /
+% sum n_i, SVD truncated to each client's rank r_i); NeurIPS 2024 virtual poster 94124
+% and proceedings.neurips.cc paper file 1a134b50202088aa8c595cc99b310e5a.
+@inproceedings{bai2024flexlora,
+  author    = {Bai, Jiamu and Chen, Daoyuan and Qian, Bingchen and Yao, Liuyi and Li, Yaliang},
+  title     = {Federated Fine-tuning of Large Language Models under Heterogeneous Tasks and Client Resources},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS)},
+  year      = {2024},
+  note      = {arXiv:2402.11505},
+  annote    = {FlexLoRA: server forms the full-size weighted sum of client LoRA products
+               and redistributes it by truncated SVD at each client's rank. CLASP's SVD
+               aggregation is this rule at one shared rank; do not claim it as new.}
+}
+
+% Source: arXiv 2403.19211 (authors, v2 2 Dec 2024); NeurIPS 2024 virtual poster 93668.
+@inproceedings{yang2024feddpa,
+  author    = {Yang, Yiyuan and Long, Guodong and Shen, Tao and Jiang, Jing and Blumenstein, Michael},
+  title     = {Dual-Personalizing Adapter for Federated Foundation Models},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS)},
+  year      = {2024},
+  note      = {arXiv:2403.19211},
+  annote    = {FedDPA: global adapter + local adapter per client, combined at test time.
+               Prior work for CLASP's cluster + client composition.}
+}
+
+% Source: arXiv 2603.02785, comments field: "Accepted to the IEEE/CVF Conference on
+% Computer Vision and Pattern Recognition (CVPR) 2026"; CVPR 2026 virtual poster 38943.
+@inproceedings{peng2026hilora,
+  author    = {Peng, Zihao and Zou, Nan and Zeng, Jiandian and Li, Guo and Chen, Ke and Li, Boyuan and Wang, Tian},
+  title     = {{HiLoRA}: Hierarchical Low-Rank Adaptation for Personalized Federated Learning},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026},
+  note      = {arXiv:2603.02785},
+  annote    = {Root/cluster/leaf LoRA tiers (global, subgroup, client knowledge) for ViTs.
+               Close prior work for cluster-level adapters.}
+}
+
+% Source: arXiv 2609.36986 (submitted 29 Sep 2026, cs.AI; no venue stated). Cite as a preprint.
+@misc{yi2026cflora,
+  author       = {Yi, Mengjun and Yang, Langxing and Guo, Suhan and Shen, Furao and Zhao, Jian},
+  title        = {{CF-LoRA}: Decoupled Factor Aggregation and Adaptation-Aware Client Clustering for Federated {LoRA} Fine-Tuning},
+  howpublished = {arXiv preprint arXiv:2609.36986},
+  year         = {2026},
+  annote       = {Shared global A, clients clustered by cosine of learned B factors,
+                  intra-cluster B aggregation. Closest prior work to CLASP's clustering.
+                  Not the same paper as CFLoRA (arXiv 2609.33147).}
+}

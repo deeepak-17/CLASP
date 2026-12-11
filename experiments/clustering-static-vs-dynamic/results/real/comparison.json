@@ -1,0 +1,210 @@
+{
+  "static": {
+    "complete": false,
+    "decisions": {
+      "1": {
+        "decision": "static_mode",
+        "reason": "static arm: membership never re-evaluated",
+        "due": false,
+        "moved": {},
+        "assignment_before": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "assignment_after": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "similarity": null,
+        "clients_clustered": null,
+        "cluster_seconds": 0.0
+      },
+      "2": {
+        "decision": "static_mode",
+        "reason": "static arm: membership never re-evaluated",
+        "due": false,
+        "moved": {},
+        "assignment_before": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "assignment_after": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "similarity": null,
+        "clients_clustered": null,
+        "cluster_seconds": 0.0
+      }
+    },
+    "aggregates": {
+      "1": {
+        "scientific": {
+          "contributors": [
+            "scientific/client-numpy",
+            "scientific/client-pandas",
+            "scientific/client-scikit-learn"
+          ],
+          "weights_normalized": [
+            0.275531,
+            0.361201,
+            0.363268
+          ],
+          "reconstruction_error_mean": 0.011724,
+          "reconstruction_error_max": 0.028119,
+          "sha256": "ebe50968d16d8bcf4a328b709be9593b563ab6389b3d3f4e9c1f3ae1f72bdaea",
+          "aggregate_seconds": 13.12,
+          "kept_previous": false
+        },
+        "web": {
+          "contributors": [
+            "web/client-flask",
+            "web/client-requests",
+            "web/client-werkzeug"
+          ],
+          "weights_normalized": [
+            0.266211,
+            0.172847,
+            0.560942
+          ],
+          "reconstruction_error_mean": 0.017953,
+          "reconstruction_error_max": 0.051746,
+          "sha256": "258a971bdccf8d016bc0b3509c539a903cc327a520fc81f8ce07fd40a744ab45",
+          "aggregate_seconds": 13.1,
+          "kept_previous": false
+        }
+      },
+      "2": {
+        "scientific": {
+          "contributors": [
+            "scientific/client-numpy",
+            "scientific/client-pandas",
+            "scientific/client-scikit-learn"
+          ],
+          "weights_normalized": [
+            0.27553109904593687,
+            0.36120108419306063,
+            0.3632678167610025
+          ],
+          "reconstruction_error_mean": 0.336037,
+          "reconstruction_error_max": 0.525485,
+          "sha256": "f026c7c4c0ed3929c28892453051d081a2d88a00b3c072e5f44b939fb3c988b6",
+          "aggregate_seconds": 3.86,
+          "kept_previous": false
+        },
+        "web": {
+          "contributors": [
+            "web/client-flask",
+            "web/client-requests",
+            "web/client-werkzeug"
+          ],
+          "weights_normalized": [
+            0.26621134070344005,
+            0.1728470091901243,
+            0.5609416501064357
+          ],
+          "reconstruction_error_mean": 0.301014,
+          "reconstruction_error_max": 0.472765,
+          "sha256": "e297baab560c246bca634df9ebb50874d99b960cbe9cdcdc98f01012aaecf99a",
+          "aggregate_seconds": 3.83,
+          "kept_previous": false
+        }
+      }
+    },
+    "rounds_done": 2,
+    "config": {
+      "experiment": "clustering-static-vs-dynamic",
+      "owner": "P2 Prasanth",
+      "seed": 0,
+      "rounds": 5,
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-base",
+      "quantization": {
+        "load_in_4bit": true,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_compute_dtype": "bfloat16"
+      },
+      "lora": {
+        "r": 16,
+        "alpha": 16,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "dropout": 0.0
+      },
+      "local_training": {
+        "max_steps": 200,
+        "seq_len": 1024,
+        "fedprox_mu": 0.01,
+        "lr": 0.0002,
+        "seed": 0
+      },
+      "aggregation": "svd",
+      "client_weights": "training_tokens",
+      "clients": {
+        "web/client-flask": "web",
+        "web/client-requests": "web",
+        "web/client-werkzeug": "web",
+        "scientific/client-numpy": "scientific",
+        "scientific/client-pandas": "scientific",
+        "scientific/client-scikit-learn": "scientific"
+      },
+      "cluster_ids": [
+        "scientific",
+        "web"
+      ],
+      "clustering": {
+        "k": 2,
+        "recluster_after_round": 2,
+        "recluster_every": null,
+        "min_cluster_size": 2,
+        "min_separation": 0.1,
+        "kmeans_seed": 0,
+        "update_definition": "delta_W(adapter returned) - delta_W(adapter the client started from)",
+        "mode": "static"
+      },
+      "evaluation": {
+        "primary": "held-out code completion (edge.completion_eval) on each client's held_out split",
+        "secondary": "held-out perplexity of the composite the client is served",
+        "per_round": true,
+        "per_client": true,
+        "training_data_metrics": "logged separately, never used for quality claims"
+      },
+      "composition": {
+        "rule": "C_t[c] = SVD_r(sum_k w_k (C_{t-1}[c] + d_k)), sum_k w_k = 1; C_0 = 0",
+        "client_trains": "fresh rank-r residual d_k on frozen base + 1.0 * C_{t-1}[c] (D3, alpha 1)",
+        "cluster_alpha": 1.0,
+        "local_seed": "local_training.seed + round - 1 (same for every client in a round)"
+      },
+      "eval_settings": {
+        "max_examples": 60,
+        "stride": 7,
+        "prompt_tokens": 512,
+        "max_new_tokens": 48,
+        "batch_size": 4,
+        "seq_len": 1024,
+        "seed": 0,
+        "base_model": "deepseek-ai/deepseek-coder-1.3b-base"
+      }
+    },
+    "matched_config_sha256": "7572ac34437658105adf4f62ba1a496c2ffbe40c3ca0c43b98ee0fd5e1af9e92"
+  }
+}

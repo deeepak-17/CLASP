@@ -1,0 +1,95 @@
+% Introduction and contributions (P2, Tue Dec 8, 2026; integrated Thu Dec 10).
+% Research questions follow paper/research_questions.md, "Recommended set for the paper".
+% Rule for this section: a sentence that states a finding must point to a measured
+% result; capabilities that exist only as code are called "implemented", and
+% planned measurements are called "planned". Revise the status paragraph as results land.
+
+Code language models complete code best when they are fine-tuned on the code they
+will be used on. For many organisations that code is proprietary: it cannot be sent
+to a cloud assistant, and different teams' code cannot be pooled into one training
+set. Federated fine-tuning offers a way out. Each team trains a small low-rank
+adapter (LoRA)~\cite{hu2022lora} on its own machine, and only the adapter leaves the
+machine. Prior work on federated adapters has studied natural-language tasks and
+data split at random from one dataset~\cite{zhang2024fedit,sun2024ffalora,wang2024flora,bai2024flexlora}.
+Code from different projects is far less uniform. A web framework and a numerical
+library share Python's syntax but few of their APIs and idioms, so one shared adapter
+may serve neither well, and a team rarely knows in advance whose code would help its
+own.
+
+This raises three problems that a federated code assistant has to solve together.
+First, \emph{merging}: when clients train both LoRA factors, averaging the factors
+separately introduces cross terms that no client learned, while the exact
+alternatives either widen the merged adapter with every client~\cite{wang2024flora}
+or restrict what each client can learn~\cite{sun2024ffalora}. Second,
+\emph{grouping}: collaboration may help only between similar codebases, which calls
+for clusters, but the right grouping is not known before training. Third,
+\emph{personalization}: a developer needs both what a domain shares and what is
+specific to one project.
+
+CLASP addresses these problems with existing building blocks, combined for code. A
+cluster server keeps one adapter per cluster of clients. Within a cluster it forms
+the exact weighted sum of the clients' updates and truncates it to the adapter rank
+with a singular value decomposition, the aggregation rule of
+FlexLoRA~\cite{bai2024flexlora} at a single shared rank. Clients start in clusters
+given by their project type; with dynamic membership the server regroups them by
+$k$-means over the cosine similarity of their round updates, in the spirit of
+clustered federated learning~\cite{sattler2021clustered}, and keeps the current
+grouping unless the new one passes explicit checks. On each developer machine the
+cluster adapter is composed with a personal adapter. None of these ingredients is
+new on its own: SVD redistribution~\cite{bai2024flexlora}, stacking~\cite{wang2024flora},
+update-similarity clustering of LoRA clients~\cite{yi2026cflora}, cluster-level
+adapters~\cite{peng2026hilora} and global-plus-local adapters~\cite{yang2024feddpa}
+all exist. The open questions are whether they help \emph{code generation} on
+\emph{project-level} data, and at what cost.
+
+We study four research questions, each answered on held-out files of each client's
+project:
+\begin{itemize}
+  \item \textbf{RQ1} Can a code LLM learn a project's code without that code leaving
+        the project, and how close does it get to training on the pooled code?
+  \item \textbf{RQ2} Does collaboration help code generation only between similar
+        codebases, and can the system find similar codebases from the updates alone?
+        As a sub-question, how should several projects' adapters be merged?
+  \item \textbf{RQ3} How should shared and personal code knowledge be combined?
+  \item \textbf{RQ4} Does a shared adapter leak the code it was trained on, and what
+        does preventing that leak cost in completion quality?
+\end{itemize}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \emph{A system (implemented).} CLASP, an on-premise federated fine-tuning
+        pipeline for a 1.3B-parameter code model with 4-bit weights that runs on
+        6\,GB laptop GPUs. It combines per-cluster aggregation, client clustering,
+        composition of cluster and personal adapters, and a promotion gate.
+  \item \emph{CLASP-specific adaptations (implemented).} (i) The SVD rule is applied
+        per cluster through a factored computation that never forms the full update
+        matrix, and in a residual form for clients that train on top of the current
+        cluster model (Section~\ref{sec:method-svd}). (ii) Clients are compared by the
+        change of the full product $B_iA_i$ in a round, measured from the adapter each
+        client started from and computed from the factors; a grouping replaces the
+        current one only if it passes size and separation checks, and every decision
+        is logged (Section~\ref{sec:method-clustering}).
+  \item \emph{A controlled comparison of merging rules (in progress).} Naive factor
+        averaging, FFA-LoRA, FLoRA and SVD truncation on the same client updates,
+        measured separately for reconstruction error and for held-out quality.
+  \item \emph{An evaluation protocol for code without benchmarks (in progress).}
+        Per-client held-out completion and perplexity, with clustering, merging and
+        composition ablations as evidence for the research questions.
+\end{enumerate}
+
+\paragraph{Scope of the evidence in this draft.}
+% STATUS PARAGRAPH: remove or rewrite once the held-out evaluations exist.
+The measurements available so far are limited, and we state them as such. On real
+adapters (one trained round, seed~0, the three web clients), SVD truncation to rank
+16 leaves a mean relative reconstruction error of 17.2\% over 96 modules, against
+33.0\% for naive factor averaging, while FLoRA is exact at a factor width of 48
+(Fig.~\ref{fig:agg-error}). Reconstruction error is not completion quality: no merged
+real adapter has yet been scored on held-out code. In a synthetic simulation a
+lower reconstruction error did not imply a lower training error. The real
+static-versus-dynamic comparison on the code model is running
+(Section~\ref{sec:results-clustering}): with fixed membership, held-out perplexity of
+the served cluster model fell for all six clients over the first two rounds, while
+exact match moved by at most two of 60 problems, so we do not yet claim better
+completion. On the real round-2 updates the re-clustering rule finds no separation
+between the two domains and keeps the initial grouping. All results here come from a
+single seed.

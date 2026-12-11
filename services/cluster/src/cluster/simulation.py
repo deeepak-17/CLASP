@@ -22,7 +22,9 @@ from cluster.adapter_format import (
     LoRAAdapter,
     random_adapter,
 )
-from cluster.aggregation import aggregate_naive, aggregate_svd
+import numpy as np
+
+from cluster.aggregation import aggregate_ffa, aggregate_flora, aggregate_naive, aggregate_svd
 from cluster.client import DummyClient, LoRAClient, ToyLoRAModel
 
 
@@ -53,6 +55,8 @@ def make_real_clients(
     local_steps: int = 20,
     samples_per_client: int = 64,
     seed: int = 0,
+    freeze_a: bool = False,
+    lr: float = 1e-2,
 ) -> list[LoRAClient]:
     """Week 3: n clients, each with its own synthetic regression partition.
 
@@ -69,7 +73,9 @@ def make_real_clients(
     base_true = torch.randn(dim, dim, generator=gen) / dim**0.5
     clients: list[LoRAClient] = []
     for i in range(n):
-        model = ToyLoRAModel(dim=dim, rank=rank, target_modules=TARGET_MODULES, seed=seed)
+        model = ToyLoRAModel(
+            dim=dim, rank=rank, target_modules=TARGET_MODULES, seed=seed, freeze_a=freeze_a
+        )
         x = torch.randn(samples_per_client, dim, generator=gen)
         client_shift = 0.1 * torch.randn(dim, dim, generator=gen) / dim**0.5
         y = x @ (base_true + client_shift).T
@@ -79,6 +85,7 @@ def make_real_clients(
                 model=model,
                 data=(x, y),
                 mu=mu,
+                lr=lr,
                 local_steps=local_steps,
             )
         )
@@ -116,11 +123,37 @@ def run_round(
         merged = aggregate_svd(iter(updates), weights, rank=global_adapter.rank)
     elif aggregation == "naive":
         merged = aggregate_naive(iter(updates), weights)
+    elif aggregation == "ffa":
+        # FFA-LoRA: clients trained B only, against the broadcast A0. aggregate_ffa
+        # rejects clients whose A differ; on top of that, A0 itself must survive
+        # the round untouched, or the next round would start from a different A.
+        merged = aggregate_ffa(updates, weights)
+        _check_a_unchanged(global_adapter, merged)
+    elif aggregation == "flora":
+        # A FLoRA round does not fit this signature: the stacked output is k*r wide,
+        # every client starts from its own fresh width-r adapter, and the correction
+        # is merged into the base. run_flora_round / run_federated handle that.
+        raise ValueError(
+            "aggregation='flora' needs the merge-and-reinit loop: use "
+            "run_federated(..., aggregation='flora') or run_flora_round()"
+        )
     else:
         raise ValueError(f"unknown aggregation {aggregation!r}")
     return RoundResult(
         round_id=round_id, adapter=merged, num_clients=len(clients), client_losses=losses
     )
+
+
+def _check_a_unchanged(before: LoRAAdapter, after: LoRAAdapter) -> None:
+    for layer in before.layer_indices:
+        for module in before.target_modules:
+            if not np.array_equal(
+                before.modules[layer][module]["lora_A"], after.modules[layer][module]["lora_A"]
+            ):
+                raise RuntimeError(
+                    f"FFA round changed the shared A0 (layer {layer} {module}); "
+                    f"A must be identical before and after aggregation"
+                )
 
 
 def run_federated(
@@ -132,11 +165,173 @@ def run_federated(
     seed: int = 0,
 ) -> list[RoundResult]:
     """Multi-round loop; returns per-round results (adapter + metrics)."""
+    if aggregation == "flora":
+        return run_flora(clients, num_rounds=num_rounds, seed=seed, initial_adapter=initial_adapter)
     adapter = initial_adapter or random_adapter(dim, dim, seed=seed)
     results: list[RoundResult] = []
     for r in range(num_rounds):
         result = run_round(clients, adapter, round_id=r, aggregation=aggregation)
         adapter = result.adapter
+        results.append(result)
+    return results
+
+
+# --- FLoRA (Wang et al., NeurIPS 2024): stack, merge into the base, re-init -------
+#
+# Each round every client trains a FRESH width-r adapter (A and B both trainable)
+# on top of the shared effective model W = W0 + sum of earlier corrections. The
+# server stacks the client factors (aggregate_flora: B = [c_1 B_1 | ...],
+# A = [A_1; ...], c normalized and applied once, to B). The stack is k*r wide and
+# reproduces sum_k c_k s B_k A_k exactly. That correction is merged into W, and
+# the next round starts from new width-r adapters with B = 0, so the merged
+# correction is carried by W alone and counted exactly once.
+
+
+@dataclass
+class FloraRoundResult(RoundResult):
+    """``adapter`` is this round's stacked (k*r wide) server output."""
+
+    base: dict[str, np.ndarray] = field(default_factory=dict)  # effective model after merge
+    correction: dict[str, np.ndarray] = field(default_factory=dict)  # s * B_stack @ A_stack
+    weights: list[float] = field(default_factory=list)  # normalized, sum to 1
+    local_width: int = 0
+    output_width: int = 0  # factor width k*r, not necessarily matrix rank
+    reconstruction_rel_err: float = 0.0  # vs sum_k c_k s B_k A_k, computed separately
+    post_merge_loss: float | None = None  # merged model on every client's data (mean)
+    a_change: dict[str, float] = field(default_factory=dict)
+    b_change: dict[str, float] = field(default_factory=dict)
+    updates: list[LoRAAdapter] = field(default_factory=list)  # the width-r client adapters
+
+
+def normalized_weights(clients: list[LoRAClient], declared: dict[str, float] | None) -> list[float]:
+    """Declared per-client weights (default: num_examples), normalized to sum to one."""
+    raw = [
+        float(declared[c.client_id]) if declared is not None else float(len(c.x))
+        for c in clients
+    ]
+    if any(not np.isfinite(w) or w <= 0 for w in raw):
+        raise ValueError(f"client weights must be positive and finite, got {raw}")
+    total = sum(raw)
+    return [w / total for w in raw]
+
+
+def shared_base(clients: list[LoRAClient]) -> dict[str, np.ndarray]:
+    """The common starting W0; refuses clients whose frozen bases disagree."""
+    base = clients[0].model.get_base()
+    for c in clients[1:]:
+        for name, w in c.model.get_base().items():
+            if not np.array_equal(w, base[name]):
+                raise ValueError(f"{c.client_id}: base {name} differs from {clients[0].client_id}")
+    return base
+
+
+def fresh_local_adapter(client: LoRAClient, round_id: int, index: int, seed: int) -> LoRAAdapter:
+    """New width-r adapter for one client and round: A ~ N(0, 0.02), B = 0."""
+    m = client.model
+    return random_adapter(
+        m.dim, m.dim, rank=m.rank, alpha=m.alpha, target_modules=m.target_modules,
+        seed=np.random.SeedSequence([seed, round_id, index]),
+    )
+
+
+def run_flora_round(
+    clients: list[LoRAClient],
+    base: dict[str, np.ndarray],
+    round_id: int = 0,
+    seed: int = 0,
+    client_weights: dict[str, float] | None = None,
+    start: LoRAAdapter | None = None,
+) -> FloraRoundResult:
+    """One FLoRA round from the shared effective model ``base``; returns the merged one.
+
+    ``start``: every client begins from this adapter instead of its own fresh one.
+    Used for round 1 of a controlled comparison, so FLoRA starts from the same
+    adapter as the other methods. Its B must be zero, or its product would be
+    counted twice (once here, and again if it was folded into ``base``).
+    """
+    if start is not None and any(
+        start.modules[0][m]["lora_B"].any() for m in start.target_modules
+    ):
+        raise ValueError("a FLoRA start adapter must have B = 0")
+    coeffs = normalized_weights(clients, client_weights)
+    updates: list[LoRAAdapter] = []
+    losses: dict[str, float] = {}
+    a_change: dict[str, float] = {}
+    b_change: dict[str, float] = {}
+    for i, client in enumerate(clients):
+        client.model.set_base(base)
+        local = start if start is not None else fresh_local_adapter(client, round_id, i, seed)
+        arrays, _, metrics = client.fit(local.to_ndarrays(), {})
+        m = client.model
+        update = LoRAAdapter.from_ndarrays(
+            arrays, rank=m.rank, alpha=m.alpha, target_modules=m.target_modules
+        )
+        update.validate()  # width must still be the local r
+        updates.append(update)
+        losses[client.client_id] = float(metrics["loss"])
+        a_change[client.client_id] = float(metrics["a_max_abs_change"])
+        b_change[client.client_id] = float(metrics["b_max_abs_change"])
+
+    merged = aggregate_flora(updates, coeffs)  # weights applied once, to B
+    local_width = updates[0].rank
+    if merged.rank != local_width * len(updates) or not np.isclose(merged.scaling, updates[0].scaling):
+        raise RuntimeError(
+            f"FLoRA output width {merged.rank} / scaling {merged.scaling} does not match "
+            f"{len(updates)} x {local_width} / {updates[0].scaling}"
+        )
+
+    correction: dict[str, np.ndarray] = {}
+    new_base: dict[str, np.ndarray] = {}
+    worst = 0.0
+    for name in merged.target_modules:
+        pair = merged.modules[0][name]
+        corr = merged.scaling * (
+            pair["lora_B"].astype(np.float64) @ pair["lora_A"].astype(np.float64)
+        )
+        exact = sum(
+            c * u.scaling * (
+                u.modules[0][name]["lora_B"].astype(np.float64)
+                @ u.modules[0][name]["lora_A"].astype(np.float64)
+            )
+            for c, u in zip(coeffs, updates)
+        )
+        denom = float(np.linalg.norm(exact))
+        worst = max(worst, float(np.linalg.norm(corr - exact) / denom) if denom else 0.0)
+        correction[name] = corr
+        new_base[name] = np.asarray(base[name], dtype=np.float64) + corr
+
+    # Post-merge quality: the merged model with an all-zero adapter, on every client's data.
+    zero = [np.zeros_like(a) for a in updates[0].to_ndarrays()]
+    eval_losses = []
+    for client in clients:
+        client.model.set_base(new_base)
+        eval_losses.append(client.evaluate([z.copy() for z in zero], {})[0])
+
+    return FloraRoundResult(
+        round_id=round_id, adapter=merged, num_clients=len(clients), client_losses=losses,
+        base=new_base, correction=correction, weights=coeffs, local_width=local_width,
+        output_width=merged.rank, reconstruction_rel_err=worst,
+        post_merge_loss=float(np.mean(eval_losses)), a_change=a_change, b_change=b_change,
+        updates=updates,
+    )
+
+
+def run_flora(
+    clients: list[LoRAClient],
+    num_rounds: int = 3,
+    seed: int = 0,
+    client_weights: dict[str, float] | None = None,
+    initial_adapter: LoRAAdapter | None = None,
+) -> list[FloraRoundResult]:
+    """Multi-round FLoRA. An ``initial_adapter`` is folded into the base once, up front."""
+    base = shared_base(clients)
+    if initial_adapter is not None:
+        for name in initial_adapter.target_modules:
+            base[name] = base[name] + initial_adapter.scaling * initial_adapter.delta_w(name).astype(np.float64)
+    results: list[FloraRoundResult] = []
+    for r in range(num_rounds):
+        result = run_flora_round(clients, base, round_id=r, seed=seed, client_weights=client_weights)
+        base = result.base
         results.append(result)
     return results
 
@@ -152,6 +347,8 @@ def make_clustered_clients(
     group_shift: float = 1.5,
     client_shift: float = 0.05,
     seed: int = 0,
+    freeze_a: bool = False,
+    heldout_samples: int = 0,
 ) -> tuple[dict[str, LoRAClient], dict[str, str]]:
     """Week 8/10: real FedProx clients organized into project groups.
 
@@ -168,6 +365,11 @@ def make_clustered_clients(
     clusters' update directions separable (8/8 seeds recover a wrong warm-start
     label at lr=0.1, 4/8 at the old lr — measured in the Week 6 review).
 
+    ``heldout_samples > 0`` also gives every client a held-out split
+    (``client.heldout = (x, y)``) from the same target map. Its inputs come
+    from a separate generator, so the training data are bit-identical to a
+    call without it.
+
     Returns ``(clients, warm_start)``: client_id -> client, and client_id ->
     group id (the warm-start assignment).
     """
@@ -175,6 +377,7 @@ def make_clustered_clients(
 
     groups = groups or {"cluster-web": 3, "cluster-sci": 3}
     gen = torch.Generator().manual_seed(seed)
+    held_gen = torch.Generator().manual_seed(seed + 1_000_003)  # held-out inputs only
     base_true = torch.randn(dim, dim, generator=gen) / dim**0.5
     clients: dict[str, LoRAClient] = {}
     warm_start: dict[str, str] = {}
@@ -182,10 +385,13 @@ def make_clustered_clients(
         shift_g = group_shift * torch.randn(dim, dim, generator=gen) / dim**0.5
         for i in range(count):
             client_id = f"{group_id}/client-{i}"
-            model = ToyLoRAModel(dim=dim, rank=rank, target_modules=TARGET_MODULES, seed=seed)
+            model = ToyLoRAModel(
+                dim=dim, rank=rank, target_modules=TARGET_MODULES, seed=seed, freeze_a=freeze_a
+            )
             x = torch.randn(samples_per_client, dim, generator=gen)
             shift_c = client_shift * torch.randn(dim, dim, generator=gen) / dim**0.5
-            y = x @ (base_true + shift_g + shift_c).T
+            target = base_true + shift_g + shift_c
+            y = x @ target.T
             clients[client_id] = LoRAClient(
                 client_id=client_id,
                 model=model,
@@ -194,5 +400,8 @@ def make_clustered_clients(
                 lr=lr,
                 local_steps=local_steps,
             )
+            if heldout_samples > 0:
+                x_h = torch.randn(heldout_samples, dim, generator=held_gen)
+                clients[client_id].heldout = (x_h, x_h @ target.T)
             warm_start[client_id] = group_id
     return clients, warm_start

@@ -1,0 +1,9 @@
+panel,method,status,mean_pct,max_pct,output_width,modules,round
+a_real,naive,measured,32.9906,39.224599999999995,16,96,
+a_real,ffa,not applicable,,,,,
+a_real,flora,measured,0.0,0.0,48,96,
+a_real,svd,measured,17.192,22.798,16,96,
+b_sim,naive,measured,0.376,0.7572,16,4,8
+b_sim,ffa,measured,0.0,0.0,16,4,8
+b_sim,flora,measured,0.0,0.0,96,4,8
+b_sim,svd,measured,0.2863,0.6242,16,4,8

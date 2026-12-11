@@ -1,0 +1,121 @@
+{
+  "utc": "2026-12-10T15:37:22Z",
+  "status": "READY",
+  "checks": [
+    {
+      "check": "arms matched",
+      "ok": true,
+      "detail": "fields that differ: ['clustering.mode']",
+      "blocking": true
+    },
+    {
+      "check": "CUDA GPU",
+      "ok": true,
+      "detail": "NVIDIA GeForce RTX 3050 6GB Laptop GPU, 6.0 GiB",
+      "blocking": true
+    },
+    {
+      "check": "package transformers",
+      "ok": true,
+      "detail": "5.19.0",
+      "blocking": true
+    },
+    {
+      "check": "package peft",
+      "ok": true,
+      "detail": "0.21.2",
+      "blocking": true
+    },
+    {
+      "check": "package bitsandbytes",
+      "ok": true,
+      "detail": "0.50.2",
+      "blocking": true
+    },
+    {
+      "check": "package safetensors",
+      "ok": true,
+      "detail": "0.8.0",
+      "blocking": true
+    },
+    {
+      "check": "base model cached",
+      "ok": true,
+      "detail": "C:\\Users\\pras2\\.cache\\huggingface\\hub\\models--deepseek-ai--deepseek-coder-1.3b-base",
+      "blocking": true
+    },
+    {
+      "check": "data web/client-flask",
+      "ok": true,
+      "detail": "datasets\\materialized\\web\\client-flask: repo=yes, held_out .py files=2",
+      "blocking": true
+    },
+    {
+      "check": "data web/client-requests",
+      "ok": true,
+      "detail": "datasets\\materialized\\web\\client-requests: repo=yes, held_out .py files=2",
+      "blocking": true
+    },
+    {
+      "check": "data web/client-werkzeug",
+      "ok": true,
+      "detail": "datasets\\materialized\\web\\client-werkzeug: repo=yes, held_out .py files=5",
+      "blocking": true
+    },
+    {
+      "check": "data scientific/client-numpy",
+      "ok": true,
+      "detail": "datasets\\materialized\\scientific\\client-numpy: repo=yes, held_out .py files=22",
+      "blocking": true
+    },
+    {
+      "check": "data scientific/client-pandas",
+      "ok": true,
+      "detail": "datasets\\materialized\\scientific\\client-pandas: repo=yes, held_out .py files=26",
+      "blocking": true
+    },
+    {
+      "check": "data scientific/client-scikit-learn",
+      "ok": true,
+      "detail": "datasets\\materialized\\scientific\\client-scikit-learn: repo=yes, held_out .py files=25",
+      "blocking": true
+    },
+    {
+      "check": "held-out completion evaluator",
+      "ok": true,
+      "detail": "services\\edge\\src\\edge\\completion_eval.py",
+      "blocking": true
+    },
+    {
+      "check": "multi-round real driver (edge training + per-cluster SVD + ClusterAssigner)",
+      "ok": true,
+      "detail": "experiments\\clustering-static-vs-dynamic\\run_real.py + experiments\\clustering-static-vs-dynamic\\real_driver.py present; composition rule: C_t[c] = SVD_r(sum_k w_k (C_{t-1}[c] + d_k)), sum_k w_k = 1; C_0 = 0",
+      "blocking": true
+    },
+    {
+      "check": "composition rule configured",
+      "ok": true,
+      "detail": "{'rule': 'C_t[c] = SVD_r(sum_k w_k (C_{t-1}[c] + d_k)), sum_k w_k = 1; C_0 = 0', 'client_trains': 'fresh rank-r residual d_k on frozen base + 1.0 * C_{t-1}[c] (D3, alpha 1)', 'cluster_alpha': 1.0, 'local_seed': 'local_training.seed + round - 1 (same for every client in a round)'}",
+      "blocking": true
+    },
+    {
+      "check": "data audit (fingerprints, split leakage)",
+      "ok": true,
+      "detail": "PASS at 2026-12-10T15:25:34Z (data_audit.py)",
+      "blocking": true
+    },
+    {
+      "check": "disk space",
+      "ok": true,
+      "detail": "14 GiB free",
+      "blocking": false
+    },
+    {
+      "check": "GPU time estimate",
+      "ok": true,
+      "detail": "~7.9 h training for both arms (2.38 s/step measured Nov 20 on RTX 3050), plus held-out evaluation",
+      "blocking": false
+    }
+  ],
+  "missing": []
+}

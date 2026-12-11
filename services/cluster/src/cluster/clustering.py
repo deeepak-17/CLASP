@@ -40,7 +40,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from cluster.adapter_format import LoRAAdapter
+from cluster.adapter_format import AdapterFormatError, LoRAAdapter
 
 _MAX_LABEL_PERMUTATION_K = 8
 
@@ -361,7 +361,14 @@ def align_labels(
 
 @dataclass
 class AssignmentRecord:
-    """One (re-)assignment decision, kept for logs / the Phase-II report."""
+    """One (re-)assignment decision, kept for logs / the Phase-II report.
+
+    Timing convention (rounds counted from 1): a decision taken with
+    ``completed_rounds = t`` clustered the updates clients produced in round
+    ``t`` (``trigger_round``). Round ``t`` itself was already aggregated under
+    ``previous_assignment``; ``assignment`` governs training from round
+    ``t + 1`` (``applies_from_round``) onward.
+    """
 
     completed_rounds: int
     method: str  # "warm_start" | "dynamic" | "static_fallback" | "static"
@@ -373,6 +380,47 @@ class AssignmentRecord:
     cohesion: float | None = None
     separation: float | None = None
     comparison: dict[str, float] | None = None  # dynamic vs warm-start
+    previous_assignment: dict[str, str] = field(default_factory=dict)
+    # client -> why its update was left out of the clustering (it keeps its cluster)
+    excluded: dict[str, str] = field(default_factory=dict)
+    # assigned clients that sent no update this round (dropouts; they keep their cluster)
+    missing: list[str] = field(default_factory=list)
+
+    @property
+    def status(self) -> str:
+        """``initial`` (warm start), ``accepted`` (dynamic result applied) or
+        ``fallback`` (dynamic result rejected; previous assignment kept)."""
+        if self.method == "warm_start":
+            return "initial"
+        return "accepted" if self.method == "dynamic" else "fallback"
+
+    @property
+    def trigger_round(self) -> int:
+        return self.completed_rounds
+
+    @property
+    def applies_from_round(self) -> int:
+        return self.completed_rounds + 1
+
+    def to_dict(self) -> dict[str, object]:
+        """JSON-ready summary (the cosine matrix is included when present)."""
+        return {
+            "status": self.status,
+            "method": self.method,
+            "reason": self.reason,
+            "trigger_round": self.trigger_round,
+            "applies_from_round": self.applies_from_round,
+            "previous_assignment": dict(sorted(self.previous_assignment.items())),
+            "assignment": dict(sorted(self.assignment.items())),
+            "moved": {c: list(v) for c, v in sorted(self.moved.items())},
+            "clients_clustered": list(self.clients_clustered),
+            "excluded": dict(sorted(self.excluded.items())),
+            "missing": list(self.missing),
+            "cohesion": self.cohesion,
+            "separation": self.separation,
+            "comparison": self.comparison,
+            "similarity": self.similarity,
+        }
 
 
 class ClusterAssigner:
@@ -401,6 +449,10 @@ class ClusterAssigner:
     ) -> None:
         if mode not in ("dynamic", "static"):
             raise ValueError(f"unknown mode {mode!r}")
+        if recluster_after_round < 1:
+            raise ValueError("recluster_after_round must be >= 1: a round's updates must exist first")
+        if recluster_every is not None and recluster_every < 0:
+            raise ValueError("recluster_every must be >= 0 (0 or None = only once)")
         self.cluster_ids: tuple[str, ...] = tuple(
             cluster_ids if cluster_ids is not None else sorted(set(warm_start.values()))
         )
@@ -435,6 +487,16 @@ class ClusterAssigner:
             return (completed_rounds - self.recluster_after_round) % self.recluster_every == 0
         return False
 
+    def schedule(self, num_rounds: int) -> list[int]:
+        """The rounds (1-based) whose updates are clustered in a ``num_rounds`` run.
+
+        With the defaults (``recluster_after_round=2``, no repeat) this is
+        ``[2]``: rounds 1-2 train under the warm start, round 2's updates are
+        clustered after round 2 is aggregated, and the result governs round 3
+        onward. Static mode returns ``[]``.
+        """
+        return [t for t in range(1, num_rounds + 1) if self.due(t)]
+
     # ---- re-clustering --------------------------------------------------
 
     def maybe_recluster(
@@ -458,8 +520,12 @@ class ClusterAssigner:
         starts: Mapping[str, LoRAAdapter | None] | None = None,
     ) -> AssignmentRecord:
         starts = starts or {}
-        present = sorted(c for c in updates if c in self.assignment)
+        previous = dict(self.assignment)
+        candidates = sorted(c for c in updates if c in self.assignment)
         unknown = sorted(set(updates) - set(self.assignment))
+        missing = sorted(set(self.assignment) - set(updates))
+        excluded: dict[str, str] = {}
+        present: list[str] = list(candidates)
 
         def fallback(reason: str, **extra) -> AssignmentRecord:
             rec = AssignmentRecord(
@@ -467,7 +533,10 @@ class ClusterAssigner:
                 "static_fallback",
                 dict(self.assignment),
                 reason,
-                clients_clustered=present,
+                clients_clustered=list(present),
+                previous_assignment=previous,
+                excluded=dict(excluded),
+                missing=missing,
                 **extra,
             )
             self.history.append(rec)
@@ -475,11 +544,45 @@ class ClusterAssigner:
 
         if unknown:
             return fallback(f"updates from unassigned client(s) {unknown}; refusing to guess")
+
+        # Screen each client's update on its own: one bad update must not decide
+        # the grouping of everyone else. A screened-out client keeps its cluster.
+        valid: list[str] = []
+        for c in candidates:
+            try:
+                updates[c].validate()
+                start = starts.get(c)
+                if start is not None:
+                    start.validate()
+            except AdapterFormatError as exc:
+                text = str(exc)
+                excluded[c] = ("non-finite values in update" if "non-finite" in text
+                               else f"invalid update: {text}")
+                continue
+            valid.append(c)
+        present = valid
         if len(present) < self.k:
-            return fallback(f"only {len(present)} client update(s) present for k={self.k}")
+            return fallback(f"only {len(present)} client update(s) present for k={self.k}"
+                            + (f" ({len(excluded)} excluded)" if excluded else ""))
         try:
-            adapters = [updates[c] for c in present]
-            sim = cosine_similarity_matrix(adapters, [starts.get(c) for c in present])
+            gram = update_gram([updates[c] for c in present], [starts.get(c) for c in present])
+        except Exception as exc:  # noqa: BLE001 - any failure => safe static assignment
+            return fallback(f"clustering failed: {type(exc).__name__}: {exc}")
+        sq = np.clip(np.diag(gram), 0.0, None)
+        tiny = max(1e-24, 1e-12 * float(sq.max(initial=0.0)))
+        keep = [i for i, v in enumerate(sq) if v > tiny]
+        for i, c in enumerate(present):
+            if i not in keep:
+                excluded[c] = "zero update (no direction to cluster)"
+        present = [present[i] for i in keep]
+        if len(present) < self.k:
+            return fallback(f"only {len(present)} client update(s) present for k={self.k}"
+                            + (f" ({len(excluded)} excluded)" if excluded else ""))
+        try:
+            sub = gram[np.ix_(keep, keep)]
+            norms = np.sqrt(sq[keep])
+            sim = np.clip(sub / np.outer(norms, norms), -1.0, 1.0)
+            np.fill_diagonal(sim, 1.0)
             labels, _ = kmeans_on_similarity(sim, self.k, seed=self.seed)
         except Exception as exc:  # noqa: BLE001 - any failure => safe static assignment
             return fallback(f"clustering failed: {type(exc).__name__}: {exc}")
@@ -534,6 +637,9 @@ class ClusterAssigner:
             cohesion=None if np.isnan(within) else within,
             separation=None if np.isnan(between) else between,
             comparison=comparison,
+            previous_assignment=previous,
+            excluded=dict(excluded),
+            missing=missing,
         )
         self.assignment = new_assignment
         self.history.append(rec)

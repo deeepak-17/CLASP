@@ -1,0 +1,5 @@
+method,status,clients,modules,client_weights,local_width,output_width,recon_mean_pct,recon_max_pct,aggregate_plus_scoring_s,heldout_loss,heldout_perplexity,code_completion_metric,note
+naive,measured (reconstruction only),3,96,client-flask=82788;client-requests=53753;client-werkzeug=174445,16,16,32.9906,39.2246,12.22,,,,held-out loss / perplexity / code-completion of the aggregated adapter: NOT MEASURED
+ffa,not applicable,3,,client-flask=82788;client-requests=53753;client-werkzeug=174445,16,,,,,,,,FFA-LoRA needs one frozen A shared by every client; layer 0 q_proj lora_A differs between clients
+flora,measured (reconstruction only),3,96,client-flask=82788;client-requests=53753;client-werkzeug=174445,16,48,0.0,0.0,10.79,,,,held-out loss / perplexity / code-completion of the aggregated adapter: NOT MEASURED
+svd,measured (reconstruction only),3,96,client-flask=82788;client-requests=53753;client-werkzeug=174445,16,16,17.192,22.798,13.07,,,,held-out loss / perplexity / code-completion of the aggregated adapter: NOT MEASURED

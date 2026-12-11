@@ -1,0 +1,326 @@
+% Method: how CLASP aggregates adapters and assigns clients to clusters (P2, Wed Dec 2, 2026).
+% Every equation was checked against the code; the matching function is named in a
+% comment next to it. Paths are relative to services/cluster/src/cluster/.
+% Implemented behaviour and proposed changes are kept apart: the only proposed item
+% (an automatic re-clustering trigger on the live server) is labelled as such.
+% Dec 10: SVD rule attributed to FlexLoRA; clustering screening and timing updated
+% to match clustering.ClusterAssigner after the Dec 5 changes.
+
+\subsection{System and notation}
+\label{sec:method-notation}
+
+CLASP has three roles. A \emph{client} is one development team's machine. It holds
+a private code repository, fine-tunes a LoRA adapter on it locally, and uploads only
+the adapter and training metadata. A \emph{cluster server} keeps one shared adapter per \emph{cluster},
+a group of clients whose code is expected to benefit from a common adapter. In each
+round it aggregates the adapters uploaded by a cluster's members into a new
+\emph{cluster model} and sends that model back to the members. Raw code never leaves
+a client.
+
+Each adapted module (the query, key, value and output projections of every
+attention layer) has a frozen base weight $W_0 \in \mathbb{R}^{d_{\text{out}}\times
+d_{\text{in}}}$. Client $k$ trains two LoRA factors~\cite{hu2022lora},
+$B_k \in \mathbb{R}^{d_{\text{out}}\times r}$ and $A_k \in \mathbb{R}^{r\times
+d_{\text{in}}}$, with factor width $r$ and scaling $s = \alpha_{\text{LoRA}}/r$.
+The product $B_k A_k$ has rank at most $r$; its actual rank may be smaller. The module
+the client runs is $W_0 + \Delta W_k$, where the client's update is
+\begin{equation}
+  \Delta W_k = s\,B_k A_k .
+  \label{eq:client-update}
+\end{equation}
+All clients in a cluster use the same $r$ and $\alpha_{\text{LoRA}}$, and therefore
+the same $s$; the server rejects an upload that does not
+(\texttt{aggregation.ensure\_compatible}). In our runs $r = 16$ and
+$\alpha_{\text{LoRA}} = 16$, so $s = 1$. Everything below is applied to each adapted
+module separately.
+
+On a developer's machine the cluster model is combined with a personal adapter,
+$W = W_0 + \alpha\,\Delta W_{\text{cluster}} + \beta\,\Delta W_{\text{client}}$,
+where $\alpha$ and $\beta$ are composition weights (distinct from
+$\alpha_{\text{LoRA}}$). This section is about how $\Delta W_{\text{cluster}}$ is
+built.
+
+Client $k$ is weighted in proportion to its amount of training data,
+\begin{equation}
+  p_k = \frac{n_k}{\sum_{i} n_i}, \qquad \sum_k p_k = 1 ,
+  \label{eq:weights}
+\end{equation}
+where the sum runs over the clients whose uploads the round accepts. What $n_k$
+counts depends on the experiment. On the live system it is the number of
+training chunks the client trained on (normally 1024 tokens; the configured block
+length can differ), read from the client's training
+manifest. In the aggregation harness on real adapters it is the number of training
+tokens. In the simulation it is the number of training examples, which is equal for
+all clients there, so $p_k = 1/K$. The server can also be set to uniform weights,
+$p_k = 1/K$, for a $K$-client round.
+
+\subsection{SVD aggregation}
+\label{sec:method-svd}
+
+At the end of a round each accepted client uploads its factors $(A_k, B_k)$ for every
+adapted module, together with $n_k$. Uploads that fail integrity checks or arrive
+after the straggler deadline are excluded before aggregation, and the weights
+$p_k$ are computed over the uploads that remain.
+
+\paragraph{Exact weighted update.}
+The server first forms the exact weighted average of the client updates,
+\begin{equation}
+  D = \sum_k p_k\,\Delta W_k = s \sum_k p_k\,B_k A_k
+  \;\in \mathbb{R}^{d_{\text{out}}\times d_{\text{in}}} .
+  \label{eq:exact-average}
+\end{equation}
+This step loses nothing: $D$ is exactly the average of what the clients learned.
+By contrast, averaging the factors separately, as FedAvg applied to LoRA does,
+gives $s\,(\sum_k p_k B_k)(\sum_k p_k A_k)$, which differs from $D$ by cross terms
+$p_i p_j B_i A_j$ that no client produced.
+
+\paragraph{Rank truncation.}
+Forming the full-size weighted update and redistributing its truncated SVD is the
+aggregation rule of FlexLoRA~\cite{bai2024flexlora}, which truncates to each
+client's own rank; with one shared rank $r$, as in our runs, the server step below
+is that rule. What CLASP adds is where and how it is applied: per cluster, through
+the factored computation below, and in the residual form of
+Eq.~\eqref{eq:residual}.
+$D$ can have rank up to $\min(Kr, d_{\text{out}}, d_{\text{in}})$, more than $r$,
+so it does not fit in a rank-$r$ adapter. Let $D = U\Sigma V^{\top}$ be its
+singular value decomposition, with singular values
+$\sigma_1 \ge \sigma_2 \ge \dots \ge 0$ on the diagonal of $\Sigma$. The server
+keeps the $r$ largest,
+\begin{equation}
+  D_r = U_r \Sigma_r V_r^{\top},
+  \label{eq:truncation}
+\end{equation}
+where $U_r$ and $V_r$ hold the first $r$ columns of $U$ and $V$ and
+$\Sigma_r = \operatorname{diag}(\sigma_1,\dots,\sigma_r)$. By the Eckart--Young
+theorem~\cite{eckart1936approximation}, $D_r$ is the closest matrix of rank at most
+$r$ to $D$ in Frobenius norm. The relative error of this step,
+\begin{equation}
+  \varepsilon = \frac{\lVert D - D_r \rVert_F}{\lVert D \rVert_F}
+             = \sqrt{\frac{\sum_{j>r} \sigma_j^2}{\sum_{j} \sigma_j^2}} ,
+  \label{eq:truncation-error}
+\end{equation}
+is computed from the singular values and recorded in the round manifest. When
+$D=0$, the implementation records zero error. Stored factors are cast to their
+original dtype, so their measured reconstruction can also include rounding error.
+
+\paragraph{New LoRA factors.}
+The cluster model must again be a rank-$r$ adapter with scaling $s$, so its factors
+$(A', B')$ must satisfy $s\,B'A' = D_r$. The server splits the singular values
+evenly between the two factors,
+\begin{equation}
+  B' = \frac{1}{\sqrt{s}}\,U_r \Sigma_r^{1/2}, \qquad
+  A' = \frac{1}{\sqrt{s}}\,\Sigma_r^{1/2} V_r^{\top},
+  \label{eq:refactor}
+\end{equation}
+which keeps $A'$ and $B'$ on comparable scales for the next round of training.
+In the implementation the decomposition is taken of $D/s = \sum_k p_k B_k A_k$
+and $\alpha_{\text{LoRA}}$ is carried over unchanged. Because $s > 0$, this has the
+same singular vectors as $D$ and singular values scaled by $1/s$, so it gives exactly
+the factors of Eq.~\eqref{eq:refactor}
+(\texttt{aggregation.truncated\_svd\_refactor}). With $s = 1$ the two forms are
+identical.
+
+\paragraph{Computing it without the dense matrix.}
+For the 2048-wide modules of the real model, forming $D$ for every module and
+decomposing it directly is too slow and too memory-hungry for a round. The server
+therefore uses the fact that $D/s = \hat{B}\hat{A}$ with
+$\hat{B} = [\,p_1 B_1 \,|\, \cdots \,|\, p_K B_K\,]$ (width $Kr$) and
+$\hat{A} = [\,A_1; \cdots; A_K\,]$. QR decompositions $\hat{B} = Q_B R_B$ and
+$\hat{A}^{\top} = Q_A R_A$ reduce the problem to the SVD of the small
+$\min(d_{\text{out}},Kr) \times \min(d_{\text{in}},Kr)$ matrix
+$R_B R_A^{\top} = U_c \Sigma V_c^{\top}$, from which
+$U = Q_B U_c$ and $V = Q_A V_c$. This is the same decomposition, not an
+approximation; a test checks that both routes produce the same adapter
+(\texttt{aggregation.aggregate\_svd\_lowrank}).
+
+\paragraph{Later rounds on the live system.}
+From the second round onward, a live client does not retrain the cluster adapter
+itself. It trains a new residual adapter $R_k$ on top of the base model with the
+current cluster model $\Delta W_{\text{start}}$ merged in at composition weight
+$\alpha>0$ (Section~\ref{sec:method-notation}). Averaging these effective client
+models and expressing the result in cluster-adapter coordinates gives
+\begin{equation}
+  \Delta W_{\text{new}} = \Delta W_{\text{start}}
+     + \frac{1}{\alpha}\sum_k p_k\,\Delta W(R_k),
+  \label{eq:residual}
+\end{equation}
+and the server truncates $\Delta W_{\text{new}}$ to rank $r$ in the same way
+(\texttt{aggregation.accumulate\_svd\_lowrank}). Every client update is still
+counted exactly once. The factor $1/\alpha$ follows from CLASP's composition rule;
+it is not a separate rule introduced by FedProx. FedProx~\cite{li2020fedprox}
+provides the proximal local-training objective used by the simulation and by the
+code-model experiment.
+
+In the code-model clustering experiment (Section~\ref{sec:results-clustering}) every
+cluster starts from $\Delta W_{\text{start}}=0$, clients train their residual on the
+frozen base plus the full cluster model ($\alpha=1$), and Eq.~\eqref{eq:residual}
+becomes $\Delta W_{\text{new}} = \sum_k p_k(\Delta W_{\text{start}}+\Delta W(R_k))$
+with $\sum_k p_k=1$: the cluster model each client returns is averaged, as in
+\texttt{MultiClusterFederation}, so the previous cluster model is counted once and
+each residual once. All clients of a round draw the same residual initialisation,
+and a new one each round, so the sum of a cluster model and a round's residuals
+can have rank up to $2r$ before truncation; the truncation error of every round is
+recorded.
+
+\paragraph{Where error enters.}
+The weighted average (Eq.~\eqref{eq:exact-average}, and its residual form
+Eq.~\eqref{eq:residual}) is exact in real arithmetic. Compression uses rank-$r$
+truncation (Eq.~\eqref{eq:truncation}), whose error is Eq.~\eqref{eq:truncation-error}.
+It is zero when $D$ has rank at most $r$; otherwise it depends on the energy of
+the discarded singular values. A small truncation error does not by itself show that the cluster
+model predicts better, so our evaluation measures the two separately.
+
+\begin{algorithm}[t]
+\caption{SVD aggregation for one cluster (per adapted module)}
+\label{alg:svd}
+\begin{algorithmic}[1]
+\Require accepted uploads $\{(A_k, B_k, n_k)\}_{k=1}^{K}$, rank $r$, scaling $s$
+\State $p_k \gets n_k / \sum_i n_i$ for every $k$
+\State $\hat{B} \gets [\,p_1 B_1 \mid \cdots \mid p_K B_K\,]$, \;
+       $\hat{A} \gets [\,A_1; \cdots; A_K\,]$ \Comment{$\hat{B}\hat{A} = D/s$}
+\State $Q_B R_B \gets \mathrm{QR}(\hat{B})$, \; $Q_A R_A \gets \mathrm{QR}(\hat{A}^{\top})$
+\State $U_c\,\Sigma\,V_c^{\top} \gets \mathrm{SVD}(R_B R_A^{\top})$
+\State $U \gets Q_B U_c$, \; $V \gets Q_A V_c$
+\State $B' \gets U_{:,1:r}\,\Sigma_{1:r}^{1/2}$, \;
+       $A' \gets \Sigma_{1:r}^{1/2}\,V_{:,1:r}^{\top}$ \Comment{$s\,B'A' = D_r$}
+\State $\varepsilon \gets \sqrt{\sum_{j>r}\sigma_j^2 / \sum_j \sigma_j^2}$ (zero if denominator is zero)
+\State \Return $(A', B')$ with scaling $s$, and $\varepsilon$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Client clustering}
+\label{sec:method-clustering}
+
+One shared model fits clients poorly when their code differs, for example a web
+framework and a numerical library. CLASP therefore keeps one model per cluster and
+assigns clients to clusters by the \emph{direction} of their updates, following the
+idea of clustered federated learning~\cite{sattler2021clustered}.
+
+\paragraph{Update representation.}
+The update used for clustering is what client $i$ changed in the round: its adapter
+product minus that of the adapter it started from,
+\begin{equation}
+  \delta_i = B_i A_i - B_i^{\text{start}} A_i^{\text{start}},
+  \label{eq:cluster-update}
+\end{equation}
+taken for every adapted module. When the client starts from a zero adapter
+($B^{\text{start}} = 0$, as in the first round), the second term is zero. The
+vector $u_i$ is the concatenation of $\operatorname{vec}(\delta_i)$ over all adapted
+modules of all layers (\texttt{clustering.flatten\_update}). The scaling $s$ is
+omitted because it is shared by all clients and cancels in the cosine below.
+
+\paragraph{Similarity.}
+Two clients are compared by the cosine of the angle between their updates,
+\begin{equation}
+  \operatorname{sim}(u_i, u_j) = \frac{u_i^{\top} u_j}{\lVert u_i\rVert\,\lVert u_j\rVert}
+  \in [-1, 1] .
+  \label{eq:cosine}
+\end{equation}
+It is $1$ when two clients move the model in the same direction, $0$ when their
+updates are orthogonal, and negative when they pull in opposite directions; the size
+of an update does not affect it. For the real model $u_i$ has about $10^8$ entries,
+so the server never forms it. It computes each inner product from the LoRA factors,
+using $\langle BA, B'A'\rangle_F = \sum (B^{\top}B') \odot (AA'^{\top})$, which costs
+small $r \times r$ cross-factor matrices per module, with work depending also on
+$d_{\text{out}}$ and $d_{\text{in}}$
+(\texttt{clustering.update\_gram}). An update with no direction cannot be placed
+by its direction: before clustering, the server leaves out a client whose upload or
+start adapter contains non-finite values, and a client whose squared update norm is
+at most $10^{-12}$ times the largest one in the round. Such a client, like a client
+that sent no update, keeps its current cluster, and the decision record lists it
+with the reason.
+
+\paragraph{Grouping by update direction.}
+Clients are split into $k$ clusters (k = 2 in our experiments) by $k$-means on the
+unit vectors $\hat{u}_i = u_i/\lVert u_i\rVert$. For unit vectors
+$\lVert \hat{u}_i - \hat{u}_j\rVert^2 = 2 - 2\operatorname{sim}(u_i,u_j)$, so the
+distance of a point to a cluster centroid can be computed from the similarity matrix
+alone, and Lloyd's algorithm~\cite{lloyd1982least} runs on that matrix without the
+vectors (the kernel form of $k$-means~\cite{dhillon2004kernel}). The server seeds
+with $k$-means++~\cite{arthur2007kmeanspp}, keeps the best of 10 restarts, and
+uses a fixed random seed so the result is reproducible
+(\texttt{clustering.kmeans\_on\_similarity}).
+
+The result is accepted only if it can be trusted. The server keeps the current
+assignment instead when fewer clients than clusters remain after screening, when a cluster would
+be smaller than the minimum size, or when the mean within-cluster similarity exceeds
+the mean between-cluster similarity by less than $0.1$. When accepted, the new
+cluster labels are matched to the existing cluster identifiers so that a cluster
+keeps its model and only the clients that changed group are moved
+(\texttt{clustering.ClusterAssigner.recluster}).
+
+\paragraph{Aggregation and redistribution per cluster.}
+In each round, every cluster aggregates (Algorithm~\ref{alg:svd}) only the uploads of
+clients that trained from that cluster's model in that round. Re-clustering is
+evaluated after aggregation; a client moved to another cluster then receives that
+cluster's model for the next round. A client therefore never contributes to, or
+trains from, a cluster it was not in at the start of the round
+(\texttt{federation.MultiClusterFederation.run\_round}).
+
+\paragraph{Fixed and dynamic membership.}
+Every client starts in a cluster given by its project type (the \emph{warm start}).
+With \emph{fixed} membership the assignment never changes; this is the baseline in
+our clustering comparison. With \emph{dynamic} membership the server re-runs the
+clustering above and reassigns clients. Counting rounds from 1, the first
+re-clustering uses the updates of round~2, after round~2 has been aggregated under
+the warm start; the new assignment governs training from round~3. It can optionally
+repeat every $m$ rounds after that (rounds $2, 2+m, 2+2m, \dots$); our experiments
+re-cluster once. Each decision is recorded with the previous and the new assignment,
+the round whose updates were clustered, whether the result was accepted or the
+previous assignment was kept, and why
+(\texttt{clustering.AssignmentRecord}). This schedule runs automatically in the
+simulation's round driver (\texttt{federation.MultiClusterFederation}) and in the
+driver of the code-model experiment, which trains real clients on the GPU, folds
+their residuals with Eq.~\eqref{eq:residual}, re-clusters, redistributes, checks
+isolation from its saved checkpoints and can resume an interrupted run
+(\texttt{experiments/clustering-static-vs-dynamic/real\_driver.py}). On the live system re-clustering
+currently runs only when an operator requests it (\texttt{POST /recluster}).
+\emph{Proposed (not yet implemented):} an automatic trigger on the live server,
+using the same schedule.
+
+\begin{algorithm}[t]
+\caption{Re-clustering clients by update direction}
+\label{alg:cluster}
+\begin{algorithmic}[1]
+\Require uploads $(A_i, B_i)$ and start adapters $(A_i^{\text{start}}, B_i^{\text{start}})$
+         of $N$ clients, current assignment $c$, number of clusters $k$
+\State drop clients with non-finite uploads \Comment{they keep their cluster}
+\State $G_{ij} \gets \langle \delta_i, \delta_j\rangle_F$ from the factors, summed over modules
+\State drop clients with $G_{ii} \le 10^{-12}\max_j G_{jj}$ \Comment{zero update}
+\If{fewer than $k$ clients remain} \Return $c$ \Comment{too few clients}
+\EndIf
+\State $S_{ij} \gets G_{ij} / \sqrt{G_{ii}G_{jj}}$
+\State $\ell \gets$ best of 10 runs of $k$-means on $\{\hat{u}_i\}$ using $\lVert\hat{u}_i-\hat{u}_j\rVert^2 = 2-2S_{ij}$
+\If{a cluster is below the minimum size \textbf{or} mean within $-$ mean between $< 0.1$}
+  \State \Return $c$ \Comment{keep the current assignment}
+\EndIf
+\State match labels $\ell$ to the existing cluster ids
+\State \Return new assignment; moved clients receive their new cluster's model
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=4mm and 6mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
+              minimum height=7mm, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+  \node[box] (clients) {Clients upload factors and counts\\$(A_i,B_i),\ n_i$};
+  \node[box, below=of clients] (agg)
+       {Aggregate within current clusters\\exact weighted update $D$; truncate to $D_r$};
+  \node[box, below=of agg] (cl)
+       {If re-clustering is requested or due\\cosine of $\delta_i$; $k$-means; acceptance checks};
+  \node[box, below=of cl] (send)
+       {Next round: clients receive the model\\of their assigned cluster};
+  \draw[arr] (clients) -- (agg);
+  \draw[arr] (agg) -- (cl);
+  \draw[arr] (cl) -- (send);
+\end{tikzpicture}
+\caption{CLASP's server side. Clients upload LoRA factors and data counts. Each
+cluster is aggregated with the exact weighted average and rank-$r$ truncation, and
+its model is returned to its members. Clients are grouped by the direction of their
+updates. Within a round, aggregation uses the assignment from the start of the round,
+and any re-clustering takes effect from the next round.}
+\label{fig:pipeline}
+\end{figure}

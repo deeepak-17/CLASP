@@ -1,0 +1,463 @@
+{
+  "experiment": "four-method-comparison-seed0",
+  "label": "SYNTHETIC; training-data MSE; one seed (no variability estimate)",
+  "utc": "2026-12-03T07:44:10Z",
+  "command": "cd services\\cluster; ..\\..\\.venv\\Scripts\\python.exe ..\\..\\experiments\\aggregation-baselines\\run_compare_seed0.py",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "config": {
+    "data": "synthetic toy regression (non-IID); MSE is on TRAINING data, no held-out split",
+    "seed": 0,
+    "clients": 6,
+    "dim": 64,
+    "local_width": 16,
+    "alpha": 16.0,
+    "rounds": 8,
+    "local_steps": 20,
+    "fedprox_mu": 0.01,
+    "samples_per_client": 64,
+    "client_weights": "num_examples, normalized to sum to 1 (equal here: 64 each)",
+    "start_adapter": "random_adapter(seed=0): A ~ N(0, 0.02), B = 0; shared by all methods",
+    "lr_policy": "per method: argmin over LR_GRID of mean final training MSE on seeds 1,2",
+    "lr_grid": [
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0,
+      50.0,
+      100.0
+    ],
+    "tune_seeds": [
+      1,
+      2
+    ]
+  },
+  "lr_tuning": {
+    "naive": {
+      "chosen_lr": 2.0,
+      "final_mse_by_lr": {
+        "0.5": 0.3058188632130623,
+        "1.0": 0.17256799588600796,
+        "2.0": 0.1086246476819118,
+        "5.0": null,
+        "10.0": null,
+        "20.0": null,
+        "50.0": null,
+        "100.0": null
+      }
+    },
+    "ffa": {
+      "chosen_lr": 50.0,
+      "final_mse_by_lr": {
+        "0.5": 1.5418825546900432,
+        "1.0": 1.3140408198038735,
+        "2.0": 1.0877148509025574,
+        "5.0": 0.84957554936409,
+        "10.0": 0.7481086899836858,
+        "20.0": 0.7138108809789021,
+        "50.0": 0.7128017693758011,
+        "100.0": null
+      }
+    },
+    "flora": {
+      "chosen_lr": 2.0,
+      "final_mse_by_lr": {
+        "0.5": 1.0439630846182504,
+        "1.0": 0.6599337955315907,
+        "2.0": 0.37724448988835013,
+        "5.0": null,
+        "10.0": null,
+        "20.0": null,
+        "50.0": null,
+        "100.0": null
+      }
+    },
+    "svd": {
+      "chosen_lr": 2.0,
+      "final_mse_by_lr": {
+        "0.5": 0.27081044514973956,
+        "1.0": 0.15369195987780887,
+        "2.0": 0.09938458104928335,
+        "5.0": null,
+        "10.0": null,
+        "20.0": null,
+        "50.0": null,
+        "100.0": null
+      }
+    }
+  },
+  "tuning_wall_seconds": 0.0,
+  "comparison_wall_seconds": 11.0,
+  "timing_definitions": {
+    "aggregate_seconds": "server aggregation call alone (FLoRA: the stacking call re-run on the same inputs)",
+    "round_seconds": "whole round: all clients' local training + aggregation + evaluation"
+  },
+  "runs": [
+    {
+      "method": "naive",
+      "seed": 0,
+      "lr": 2.0,
+      "rounds": [
+        {
+          "round": 0,
+          "training_mse": 1.9619556069374084
+        },
+        {
+          "round": 1,
+          "training_mse": 0.8017921249071757,
+          "recon_mean_rel_err": 0.255503,
+          "recon_max_rel_err": 0.392479,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.011555599980056286,
+          "round_seconds": 4.0588123998604715
+        },
+        {
+          "round": 2,
+          "training_mse": 0.3728352189064026,
+          "recon_mean_rel_err": 0.035623,
+          "recon_max_rel_err": 0.04744,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.0018434000667184591,
+          "round_seconds": 0.23526930017396808
+        },
+        {
+          "round": 3,
+          "training_mse": 0.2561783144871394,
+          "recon_mean_rel_err": 0.016155,
+          "recon_max_rel_err": 0.023952,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.0018599999602884054,
+          "round_seconds": 0.2532941000536084
+        },
+        {
+          "round": 4,
+          "training_mse": 0.19390196849902472,
+          "recon_mean_rel_err": 0.009834,
+          "recon_max_rel_err": 0.016257,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.0018539999146014452,
+          "round_seconds": 0.23172109993174672
+        },
+        {
+          "round": 5,
+          "training_mse": 0.15897387017806372,
+          "recon_mean_rel_err": 0.006889,
+          "recon_max_rel_err": 0.012332,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.0018439998384565115,
+          "round_seconds": 0.21851209993474185
+        },
+        {
+          "round": 6,
+          "training_mse": 0.1353271653254827,
+          "recon_mean_rel_err": 0.005293,
+          "recon_max_rel_err": 0.010075,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.00184119981713593,
+          "round_seconds": 0.2150737999472767
+        },
+        {
+          "round": 7,
+          "training_mse": 0.11910375207662582,
+          "recon_mean_rel_err": 0.004379,
+          "recon_max_rel_err": 0.008683,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.0018188999965786934,
+          "round_seconds": 0.2473787001799792
+        },
+        {
+          "round": 8,
+          "training_mse": 0.1061845322450002,
+          "recon_mean_rel_err": 0.00376,
+          "recon_max_rel_err": 0.007572,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.001543200109153986,
+          "round_seconds": 0.23803650005720556
+        }
+      ]
+    },
+    {
+      "method": "ffa",
+      "seed": 0,
+      "lr": 50.0,
+      "rounds": [
+        {
+          "round": 0,
+          "training_mse": 1.9619556069374084
+        },
+        {
+          "round": 1,
+          "training_mse": 1.4417272607485454,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.0019303001463413239,
+          "round_seconds": 0.1714290000963956
+        },
+        {
+          "round": 2,
+          "training_mse": 1.1766284306844075,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.0023370999842882156,
+          "round_seconds": 0.167200299911201
+        },
+        {
+          "round": 3,
+          "training_mse": 1.0131851236025493,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.0017633000388741493,
+          "round_seconds": 0.1599924999754876
+        },
+        {
+          "round": 4,
+          "training_mse": 0.9007185300191244,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.0026064999401569366,
+          "round_seconds": 0.17378519987687469
+        },
+        {
+          "round": 5,
+          "training_mse": 0.8176486392815908,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.0020554999355226755,
+          "round_seconds": 0.17307700007222593
+        },
+        {
+          "round": 6,
+          "training_mse": 0.7533780137697855,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.0017844999674707651,
+          "round_seconds": 0.1839264000300318
+        },
+        {
+          "round": 7,
+          "training_mse": 0.7020945250988007,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.0022384999319911003,
+          "round_seconds": 0.17977970000356436
+        },
+        {
+          "round": 8,
+          "training_mse": 0.6602095166842142,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.002465900033712387,
+          "round_seconds": 0.19054880016483366
+        }
+      ]
+    },
+    {
+      "method": "flora",
+      "seed": 0,
+      "lr": 2.0,
+      "rounds": [
+        {
+          "round": 0,
+          "training_mse": 1.9619556069374084
+        },
+        {
+          "round": 1,
+          "training_mse": 0.6273885567982992,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 96,
+          "local_width": 16,
+          "aggregate_seconds": 0.0005064001306891441,
+          "round_seconds": 0.21360820019617677
+        },
+        {
+          "round": 2,
+          "training_mse": 0.5185210208098093,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 96,
+          "local_width": 16,
+          "aggregate_seconds": 0.00068320007994771,
+          "round_seconds": 0.23576229996979237
+        },
+        {
+          "round": 3,
+          "training_mse": 0.46416392425696057,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 96,
+          "local_width": 16,
+          "aggregate_seconds": 0.0006778000388294458,
+          "round_seconds": 0.21664149989373982
+        },
+        {
+          "round": 4,
+          "training_mse": 0.42612061897913617,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 96,
+          "local_width": 16,
+          "aggregate_seconds": 0.0007087001577019691,
+          "round_seconds": 0.21699769981205463
+        },
+        {
+          "round": 5,
+          "training_mse": 0.3977536012729009,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 96,
+          "local_width": 16,
+          "aggregate_seconds": 0.0004702999722212553,
+          "round_seconds": 0.2377820999827236
+        },
+        {
+          "round": 6,
+          "training_mse": 0.37534916897614795,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 96,
+          "local_width": 16,
+          "aggregate_seconds": 0.0006852999795228243,
+          "round_seconds": 0.20205289986915886
+        },
+        {
+          "round": 7,
+          "training_mse": 0.35743755598862964,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 96,
+          "local_width": 16,
+          "aggregate_seconds": 0.0004797999281436205,
+          "round_seconds": 0.22201579995453358
+        },
+        {
+          "round": 8,
+          "training_mse": 0.34185469150543213,
+          "recon_mean_rel_err": 0.0,
+          "recon_max_rel_err": 0.0,
+          "output_width": 96,
+          "local_width": 16,
+          "aggregate_seconds": 0.000636399956420064,
+          "round_seconds": 0.23078740015625954
+        }
+      ]
+    },
+    {
+      "method": "svd",
+      "seed": 0,
+      "lr": 2.0,
+      "rounds": [
+        {
+          "round": 0,
+          "training_mse": 1.9619556069374084
+        },
+        {
+          "round": 1,
+          "training_mse": 0.6385142803192139,
+          "recon_mean_rel_err": 0.047814,
+          "recon_max_rel_err": 0.059963,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.031188900116831064,
+          "round_seconds": 0.27782930014654994
+        },
+        {
+          "round": 2,
+          "training_mse": 0.31067562599976856,
+          "recon_mean_rel_err": 0.017778,
+          "recon_max_rel_err": 0.026204,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.016648299992084503,
+          "round_seconds": 0.25386230018921196
+        },
+        {
+          "round": 3,
+          "training_mse": 0.21319755166769028,
+          "recon_mean_rel_err": 0.009154,
+          "recon_max_rel_err": 0.015564,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.015062900027260184,
+          "round_seconds": 0.25038590002804995
+        },
+        {
+          "round": 4,
+          "training_mse": 0.166859137515227,
+          "recon_mean_rel_err": 0.005994,
+          "recon_max_rel_err": 0.01108,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.016140999970957637,
+          "round_seconds": 0.24242420005612075
+        },
+        {
+          "round": 5,
+          "training_mse": 0.1410806973775228,
+          "recon_mean_rel_err": 0.00456,
+          "recon_max_rel_err": 0.008977,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.014888300094753504,
+          "round_seconds": 0.2503551000263542
+        },
+        {
+          "round": 6,
+          "training_mse": 0.12270079677303632,
+          "recon_mean_rel_err": 0.003774,
+          "recon_max_rel_err": 0.007758,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.015245199901983142,
+          "round_seconds": 0.2518994000274688
+        },
+        {
+          "round": 7,
+          "training_mse": 0.10828340798616409,
+          "recon_mean_rel_err": 0.003259,
+          "recon_max_rel_err": 0.006976,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.015585900051519275,
+          "round_seconds": 0.2575262999162078
+        },
+        {
+          "round": 8,
+          "training_mse": 0.09679156790177028,
+          "recon_mean_rel_err": 0.002863,
+          "recon_max_rel_err": 0.006242,
+          "output_width": 16,
+          "local_width": 16,
+          "aggregate_seconds": 0.016881899908185005,
+          "round_seconds": 0.22926810011267662
+        }
+      ]
+    }
+  ]
+}

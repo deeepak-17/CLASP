@@ -1,0 +1,109 @@
+{
+  "utc": "2026-11-23T07:06:42Z",
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "machine": "Windows-10-10.0.26300-SP0",
+  "metric": "||dW_agg - sum_k w_k B_k A_k||_F / ||sum_k w_k B_k A_k||_F, per (layer, module)",
+  "synthetic_own_A": {
+    "naive": {
+      "status": "ok",
+      "rank_out": 16,
+      "max_rel_err": 0.876071,
+      "mean_rel_err": 0.861573,
+      "n_modules": 4,
+      "seconds": 0.0
+    },
+    "ffa": {
+      "status": "not applicable",
+      "reason": "FFA-LoRA needs one frozen A shared by every client; layer 0 q_proj lora_A differs between clients"
+    },
+    "flora": {
+      "status": "ok",
+      "rank_out": 96,
+      "max_rel_err": 0.0,
+      "mean_rel_err": 0.0,
+      "n_modules": 4,
+      "seconds": 0.0
+    },
+    "svd": {
+      "status": "ok",
+      "rank_out": 16,
+      "max_rel_err": 0.488249,
+      "mean_rel_err": 0.472024,
+      "n_modules": 4,
+      "seconds": 0.01
+    }
+  },
+  "synthetic_shared_A": {
+    "naive": {
+      "status": "ok",
+      "rank_out": 16,
+      "max_rel_err": 0.0,
+      "mean_rel_err": 0.0,
+      "n_modules": 4,
+      "seconds": 0.0
+    },
+    "ffa": {
+      "status": "ok",
+      "rank_out": 16,
+      "max_rel_err": 0.0,
+      "mean_rel_err": 0.0,
+      "n_modules": 4,
+      "seconds": 0.0
+    },
+    "flora": {
+      "status": "ok",
+      "rank_out": 96,
+      "max_rel_err": 0.0,
+      "mean_rel_err": 0.0,
+      "n_modules": 4,
+      "seconds": 0.0
+    },
+    "svd": {
+      "status": "ok",
+      "rank_out": 16,
+      "max_rel_err": 0.0,
+      "mean_rel_err": 0.0,
+      "n_modules": 4,
+      "seconds": 0.01
+    }
+  },
+  "real_web_round1": {
+    "clients": {
+      "client-flask": 82788.0,
+      "client-requests": 53753.0,
+      "client-werkzeug": 174445.0
+    },
+    "source": "services\\edge\\artifacts\\round1",
+    "scores": {
+      "naive": {
+        "status": "ok",
+        "rank_out": 16,
+        "max_rel_err": 0.392246,
+        "mean_rel_err": 0.329906,
+        "n_modules": 96,
+        "seconds": 8.63
+      },
+      "ffa": {
+        "status": "not applicable",
+        "reason": "FFA-LoRA needs one frozen A shared by every client; layer 0 q_proj lora_A differs between clients"
+      },
+      "flora": {
+        "status": "ok",
+        "rank_out": 48,
+        "max_rel_err": 0.0,
+        "mean_rel_err": 0.0,
+        "n_modules": 96,
+        "seconds": 9.55
+      },
+      "svd": {
+        "status": "ok",
+        "rank_out": 16,
+        "max_rel_err": 0.22798,
+        "mean_rel_err": 0.17192,
+        "n_modules": 96,
+        "seconds": 9.48
+      }
+    }
+  }
+}

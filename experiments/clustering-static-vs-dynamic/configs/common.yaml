@@ -1,0 +1,50 @@
+# Static vs dynamic clustering -- settings SHARED by both arms (P2, Dec 7).
+# The two arm files below may differ from this ONLY in `clustering.mode`
+# (checked by preflight.py). Design: experiments/aggregation-baselines/DESIGN.md (Q2, H2).
+experiment: clustering-static-vs-dynamic
+owner: P2 Prasanth
+seed: 0
+rounds: 5
+base_model: deepseek-ai/deepseek-coder-1.3b-base
+quantization: {load_in_4bit: true, bnb_4bit_quant_type: nf4, bnb_4bit_compute_dtype: bfloat16}
+lora: {r: 16, alpha: 16, target_modules: [q_proj, k_proj, v_proj, o_proj], dropout: 0.0}
+local_training: {max_steps: 200, seq_len: 1024, fedprox_mu: 0.01, lr: 2.0e-4, seed: 0}   # edge.train_client DEFAULT_LR
+aggregation: svd          # exact weighted sum of B_k A_k, truncated to rank 16 per cluster
+client_weights: training_tokens   # normalized to sum to 1 within each cluster
+clients:                  # initial membership (project labels, D1 as on disk)
+  web/client-flask: web
+  web/client-requests: web
+  web/client-werkzeug: web
+  scientific/client-numpy: scientific
+  scientific/client-pandas: scientific
+  scientific/client-scikit-learn: scientific
+cluster_ids: [scientific, web]
+clustering:
+  k: 2
+  recluster_after_round: 2   # round 2's updates are clustered; new membership trains from round 3
+  recluster_every: null      # D4: once (no repeat)
+  min_cluster_size: 2
+  min_separation: 0.1
+  kmeans_seed: 0
+  update_definition: "delta_W(adapter returned) - delta_W(adapter the client started from)"
+evaluation:
+  primary: held-out code completion (edge.completion_eval) on each client's held_out split
+  secondary: held-out perplexity of the composite the client is served
+  per_round: true
+  per_client: true
+  training_data_metrics: logged separately, never used for quality claims
+# Added Dec 10 for the real driver (run_real.py). Shared by both arms.
+composition:              # cross-round rule, see real_driver.py
+  rule: "C_t[c] = SVD_r(sum_k w_k (C_{t-1}[c] + d_k)), sum_k w_k = 1; C_0 = 0"
+  client_trains: "fresh rank-r residual d_k on frozen base + 1.0 * C_{t-1}[c] (D3, alpha 1)"
+  cluster_alpha: 1.0
+  local_seed: "local_training.seed + round - 1 (same for every client in a round)"
+eval_settings:            # edge.completion_eval defaults (D5), applied to held_out/ only
+  max_examples: 60
+  stride: 7
+  prompt_tokens: 512
+  max_new_tokens: 48
+  batch_size: 4
+  seq_len: 1024
+  seed: 0
+  base_model: deepseek-ai/deepseek-coder-1.3b-base

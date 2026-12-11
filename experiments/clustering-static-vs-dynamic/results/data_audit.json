@@ -1,0 +1,589 @@
+{
+  "utc": "2026-12-10T15:25:34Z",
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "web/client-flask: files match manifest sha256",
+      "ok": true,
+      "detail": "train 21 / held-out 2 files verified"
+    },
+    {
+      "check": "web/client-flask: real source (not synthetic)",
+      "ok": true,
+      "detail": "https://github.com/pallets/flask.git @ c12a5d874c5a014495eb2db8a73f40037bc813ac"
+    },
+    {
+      "check": "web/client-flask: partition shard file intact",
+      "ok": true,
+      "detail": "datasets/partitions/client-flask.jsonl"
+    },
+    {
+      "check": "web/client-flask: held-out non-empty",
+      "ok": true,
+      "detail": "2 files"
+    },
+    {
+      "check": "web/client-flask: no path in both train and held-out",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "web/client-requests: files match manifest sha256",
+      "ok": true,
+      "detail": "train 16 / held-out 2 files verified"
+    },
+    {
+      "check": "web/client-requests: real source (not synthetic)",
+      "ok": true,
+      "detail": "https://github.com/psf/requests.git @ 0e322af87745eff34caffe4df68456ebc20d9068"
+    },
+    {
+      "check": "web/client-requests: partition shard file intact",
+      "ok": true,
+      "detail": "datasets/partitions/client-requests.jsonl"
+    },
+    {
+      "check": "web/client-requests: held-out non-empty",
+      "ok": true,
+      "detail": "2 files"
+    },
+    {
+      "check": "web/client-requests: no path in both train and held-out",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "web/client-werkzeug: files match manifest sha256",
+      "ok": true,
+      "detail": "train 44 / held-out 5 files verified"
+    },
+    {
+      "check": "web/client-werkzeug: real source (not synthetic)",
+      "ok": true,
+      "detail": "https://github.com/pallets/werkzeug.git @ f9995e967979eb694d6b31536cc65314fd7e9c8c"
+    },
+    {
+      "check": "web/client-werkzeug: partition shard file intact",
+      "ok": true,
+      "detail": "datasets/partitions/client-werkzeug.jsonl"
+    },
+    {
+      "check": "web/client-werkzeug: held-out non-empty",
+      "ok": true,
+      "detail": "5 files"
+    },
+    {
+      "check": "web/client-werkzeug: no path in both train and held-out",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "scientific/client-numpy: files match manifest sha256",
+      "ok": true,
+      "detail": "train 199 / held-out 22 files verified"
+    },
+    {
+      "check": "scientific/client-numpy: real source (not synthetic)",
+      "ok": true,
+      "detail": "https://github.com/numpy/numpy.git @ 98464cc0cbc1f211482a0756ded305bed1599f18"
+    },
+    {
+      "check": "scientific/client-numpy: partition shard file intact",
+      "ok": true,
+      "detail": "datasets/partitions/scientific/client-numpy.jsonl"
+    },
+    {
+      "check": "scientific/client-numpy: held-out non-empty",
+      "ok": true,
+      "detail": "22 files"
+    },
+    {
+      "check": "scientific/client-numpy: no path in both train and held-out",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "scientific/client-pandas: files match manifest sha256",
+      "ok": true,
+      "detail": "train 239 / held-out 26 files verified"
+    },
+    {
+      "check": "scientific/client-pandas: real source (not synthetic)",
+      "ok": true,
+      "detail": "https://github.com/pandas-dev/pandas.git @ 0691c5cf90477d3503834d983f69350f250a6ff7"
+    },
+    {
+      "check": "scientific/client-pandas: partition shard file intact",
+      "ok": true,
+      "detail": "datasets/partitions/scientific/client-pandas.jsonl"
+    },
+    {
+      "check": "scientific/client-pandas: held-out non-empty",
+      "ok": true,
+      "detail": "26 files"
+    },
+    {
+      "check": "scientific/client-pandas: no path in both train and held-out",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "scientific/client-scikit-learn: files match manifest sha256",
+      "ok": true,
+      "detail": "train 222 / held-out 25 files verified"
+    },
+    {
+      "check": "scientific/client-scikit-learn: real source (not synthetic)",
+      "ok": true,
+      "detail": "https://github.com/scikit-learn/scikit-learn.git @ 156ef141f3b270edb06c8ae9af37c55253c0aabe"
+    },
+    {
+      "check": "scientific/client-scikit-learn: partition shard file intact",
+      "ok": true,
+      "detail": "datasets/partitions/scientific/client-scikit-learn.jsonl"
+    },
+    {
+      "check": "scientific/client-scikit-learn: held-out non-empty",
+      "ok": true,
+      "detail": "25 files"
+    },
+    {
+      "check": "scientific/client-scikit-learn: no path in both train and held-out",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no held-out file duplicates any client's training file (exact bytes)",
+      "ok": true,
+      "detail": "0 duplicate(s)"
+    },
+    {
+      "check": "no held-out file duplicates any client's training file (whitespace-normalized)",
+      "ok": true,
+      "detail": "0 duplicate(s)"
+    },
+    {
+      "check": "web/client-flask: train file list equals the Aug 14 round-1 run",
+      "ok": true,
+      "detail": "round1 21 vs materialized 21"
+    },
+    {
+      "check": "web/client-requests: train file list equals the Aug 14 round-1 run",
+      "ok": true,
+      "detail": "round1 16 vs materialized 16"
+    },
+    {
+      "check": "web/client-werkzeug: train file list equals the Aug 14 round-1 run",
+      "ok": true,
+      "detail": "round1 44 vs materialized 44"
+    },
+    {
+      "check": "scientific/client-numpy: train file list equals the Aug 14 round-1 run",
+      "ok": true,
+      "detail": "round1 199 vs materialized 199"
+    },
+    {
+      "check": "scientific/client-pandas: train file list equals the Aug 14 round-1 run",
+      "ok": true,
+      "detail": "round1 239 vs materialized 239"
+    },
+    {
+      "check": "scientific/client-scikit-learn: train file list equals the Aug 14 round-1 run",
+      "ok": true,
+      "detail": "round1 222 vs materialized 222"
+    }
+  ],
+  "clients": {
+    "web/client-flask": {
+      "client": "web/client-flask",
+      "source": {
+        "repo_url": "https://github.com/pallets/flask.git",
+        "ref_resolved_commit": "c12a5d874c5a014495eb2db8a73f40037bc813ac",
+        "license": "BSD-3-Clause",
+        "corpus_manifest": "services/evaluation/datasets/metadata/corpus_manifest.json",
+        "corpus_sha256": "1d2d6f6eae8eb65bb1b4ce0c22cc6f4fa7f86b2782b259025f03e77e3e2f3dac",
+        "corpus_created_at": "2026-08-05T19:49:23Z",
+        "acquisition_mode": "git",
+        "synthetic": false
+      },
+      "partition": {
+        "manifest": "services/evaluation/datasets/partitions/manifest.json",
+        "strategy": "project_level",
+        "seed": 20260616,
+        "shard": "datasets/partitions/client-flask.jsonl",
+        "shard_num_files": 23,
+        "shard_content_sha256_recorded": "5a9dd2edaba67f5c7bb7f50877d70334399b4cb7c07f72d41874fc212e2bf021",
+        "shard_file_sha256_on_disk": "a156b12ac6e2e8e07a706e40f2726f1176d18534bd340cea9316abc8b2a591e5"
+      },
+      "split_rule": {
+        "rule": "materialize_client_repo: deterministic held-out file sample",
+        "seed": 20260616,
+        "held_out_fraction": 0.1,
+        "materialized_at": "2026-08-12T05:35:58Z",
+        "num_kept": 21,
+        "num_held_out": 2,
+        "configs": [
+          "services/evaluation/configs/dataset.yaml",
+          "services/evaluation/configs/partition.yaml",
+          "services/evaluation/configs/materialize_client.yaml"
+        ],
+        "note": null
+      },
+      "problems": [],
+      "splits": {
+        "train": {
+          "dir": "datasets/materialized/web/client-flask/repo",
+          "n_files": 21,
+          "n_bytes": 291829,
+          "fingerprint_sha256": "fd706f99aa7aa212184c191eaee06e82c0997c76b0e14f9bd2942414e98b0a46",
+          "mismatched": [],
+          "absent": [],
+          "extra": [],
+          "ignored_non_python": [
+            ".DS_Store"
+          ]
+        },
+        "held_out": {
+          "dir": "datasets/materialized/web/client-flask/held_out",
+          "n_files": 2,
+          "n_bytes": 37949,
+          "fingerprint_sha256": "f540f32aa6068c3a444f9fcb607c232c5ccf0bf74ed670727273bb8e55865cc4",
+          "mismatched": [],
+          "absent": [],
+          "extra": [],
+          "ignored_non_python": []
+        }
+      }
+    },
+    "web/client-requests": {
+      "client": "web/client-requests",
+      "source": {
+        "repo_url": "https://github.com/psf/requests.git",
+        "ref_resolved_commit": "0e322af87745eff34caffe4df68456ebc20d9068",
+        "license": "Apache-2.0",
+        "corpus_manifest": "services/evaluation/datasets/metadata/corpus_manifest.json",
+        "corpus_sha256": "1d2d6f6eae8eb65bb1b4ce0c22cc6f4fa7f86b2782b259025f03e77e3e2f3dac",
+        "corpus_created_at": "2026-08-05T19:49:23Z",
+        "acquisition_mode": "git",
+        "synthetic": false
+      },
+      "partition": {
+        "manifest": "services/evaluation/datasets/partitions/manifest.json",
+        "strategy": "project_level",
+        "seed": 20260616,
+        "shard": "datasets/partitions/client-requests.jsonl",
+        "shard_num_files": 18,
+        "shard_content_sha256_recorded": "cc15fe04d18148e98f2292990348b89dd850ac4bcad0676e635fee073031d15d",
+        "shard_file_sha256_on_disk": "e1455a72b7f85de66518a9ed75705353ef1494b0bdad13a5c55251ba0100af09"
+      },
+      "split_rule": {
+        "rule": "materialize_client_repo: deterministic held-out file sample",
+        "seed": 20260616,
+        "held_out_fraction": 0.1,
+        "materialized_at": "2026-08-12T05:43:35Z",
+        "num_kept": 16,
+        "num_held_out": 2,
+        "configs": [
+          "services/evaluation/configs/dataset.yaml",
+          "services/evaluation/configs/partition.yaml",
+          "services/evaluation/configs/materialize_client.yaml"
+        ],
+        "note": null
+      },
+      "problems": [],
+      "splits": {
+        "train": {
+          "dir": "datasets/materialized/web/client-requests/repo",
+          "n_files": 16,
+          "n_bytes": 186825,
+          "fingerprint_sha256": "0d1f95ea115d86522dabc9314935bd49ba8290557b3d1574bf8144042f82e0d5",
+          "mismatched": [],
+          "absent": [],
+          "extra": [],
+          "ignored_non_python": []
+        },
+        "held_out": {
+          "dir": "datasets/materialized/web/client-requests/held_out",
+          "n_files": 2,
+          "n_bytes": 1637,
+          "fingerprint_sha256": "fe0cc57719d22516c562cb61e2aa36e8e7e1bcdebaf1bd9c5b04cb014c4549f7",
+          "mismatched": [],
+          "absent": [],
+          "extra": [],
+          "ignored_non_python": []
+        }
+      }
+    },
+    "web/client-werkzeug": {
+      "client": "web/client-werkzeug",
+      "source": {
+        "repo_url": "https://github.com/pallets/werkzeug.git",
+        "ref_resolved_commit": "f9995e967979eb694d6b31536cc65314fd7e9c8c",
+        "license": "BSD-3-Clause",
+        "corpus_manifest": "services/evaluation/datasets/metadata/corpus_manifest.json",
+        "corpus_sha256": "1d2d6f6eae8eb65bb1b4ce0c22cc6f4fa7f86b2782b259025f03e77e3e2f3dac",
+        "corpus_created_at": "2026-08-05T19:49:23Z",
+        "acquisition_mode": "git",
+        "synthetic": false
+      },
+      "partition": {
+        "manifest": "services/evaluation/datasets/partitions/manifest.json",
+        "strategy": "project_level",
+        "seed": 20260616,
+        "shard": "datasets/partitions/client-werkzeug.jsonl",
+        "shard_num_files": 49,
+        "shard_content_sha256_recorded": "a0934d72b22da824948f86916bc96b715ce8ce0c36e1014bf48cc98814c5ddcb",
+        "shard_file_sha256_on_disk": "f1d7c21a31fb1b0c019e43379d35afb5f364a9305e7e91b1638185a29ee0fdda"
+      },
+      "split_rule": {
+        "rule": "materialize_client_repo: deterministic held-out file sample",
+        "seed": 20260616,
+        "held_out_fraction": 0.1,
+        "materialized_at": "2026-08-12T05:43:35Z",
+        "num_kept": 44,
+        "num_held_out": 5,
+        "configs": [
+          "services/evaluation/configs/dataset.yaml",
+          "services/evaluation/configs/partition.yaml",
+          "services/evaluation/configs/materialize_client.yaml"
+        ],
+        "note": null
+      },
+      "problems": [],
+      "splits": {
+        "train": {
+          "dir": "datasets/materialized/web/client-werkzeug/repo",
+          "n_files": 44,
+          "n_bytes": 596176,
+          "fingerprint_sha256": "bbbb358cc1f5325302bf8ffe97956fd9b7655797a776ace91bbcad14b74027af",
+          "mismatched": [],
+          "absent": [],
+          "extra": [],
+          "ignored_non_python": []
+        },
+        "held_out": {
+          "dir": "datasets/materialized/web/client-werkzeug/held_out",
+          "n_files": 5,
+          "n_bytes": 106630,
+          "fingerprint_sha256": "5127f1c4eb7b3e3902f1760e8cf88d0e5c7a8f5a21f42ea19623941a940d60f3",
+          "mismatched": [],
+          "absent": [],
+          "extra": [],
+          "ignored_non_python": []
+        }
+      }
+    },
+    "scientific/client-numpy": {
+      "client": "scientific/client-numpy",
+      "source": {
+        "repo_url": "https://github.com/numpy/numpy.git",
+        "ref_resolved_commit": "98464cc0cbc1f211482a0756ded305bed1599f18",
+        "license": "BSD-3-Clause",
+        "corpus_manifest": "services/evaluation/datasets/metadata/corpus_manifest_scientific.json",
+        "corpus_sha256": "5901ae1ae5c8327f853f707bcd002411bf8b0b5811565cf61b540a0b472333ed",
+        "corpus_created_at": "2026-08-13T17:30:14Z",
+        "acquisition_mode": "git",
+        "synthetic": false
+      },
+      "partition": {
+        "manifest": "services/evaluation/datasets/partitions/scientific/manifest.json",
+        "strategy": "project_level",
+        "seed": 20260616,
+        "shard": "datasets/partitions/scientific/client-numpy.jsonl",
+        "shard_num_files": 221,
+        "shard_content_sha256_recorded": "5e0859f5726edf9514a43b308f3ceedc799001e78625f363d978cd1f27bea1e8",
+        "shard_file_sha256_on_disk": "3832cc1364681f32ed9ed2d7e8a87d11c04afa9ed95760cb9451795615499f75"
+      },
+      "split_rule": {
+        "rule": "materialize_client_repo: deterministic held-out file sample",
+        "seed": 20260616,
+        "held_out_fraction": 0.1,
+        "materialized_at": "2026-12-10T15:25:12Z",
+        "num_kept": 199,
+        "num_held_out": 22,
+        "configs": [
+          "services/evaluation/configs/dataset_scientific.yaml",
+          "services/evaluation/configs/partition_scientific.yaml",
+          "services/evaluation/configs/materialize_client.yaml"
+        ],
+        "note": "the scientific materialize_manifest.json records source_manifest_path='datasets/partitions/manifest.json' (the config default) although it was built with --manifest datasets/partitions/scientific/manifest.json; this audit records the manifest actually used"
+      },
+      "problems": [],
+      "splits": {
+        "train": {
+          "dir": "datasets/materialized/scientific/client-numpy/repo",
+          "n_files": 199,
+          "n_bytes": 4049070,
+          "fingerprint_sha256": "9805497d091944a941952a5014d374902c85e1d09a60e3ebb49d488eef0e5806",
+          "mismatched": [],
+          "absent": [],
+          "extra": [],
+          "ignored_non_python": []
+        },
+        "held_out": {
+          "dir": "datasets/materialized/scientific/client-numpy/held_out",
+          "n_files": 22,
+          "n_bytes": 351596,
+          "fingerprint_sha256": "a679b75bffe22b4974000bd42677f4cff1fed93dd24715d077fce58ba6bdf52e",
+          "mismatched": [],
+          "absent": [],
+          "extra": [],
+          "ignored_non_python": []
+        }
+      }
+    },
+    "scientific/client-pandas": {
+      "client": "scientific/client-pandas",
+      "source": {
+        "repo_url": "https://github.com/pandas-dev/pandas.git",
+        "ref_resolved_commit": "0691c5cf90477d3503834d983f69350f250a6ff7",
+        "license": "BSD-3-Clause",
+        "corpus_manifest": "services/evaluation/datasets/metadata/corpus_manifest_scientific.json",
+        "corpus_sha256": "5901ae1ae5c8327f853f707bcd002411bf8b0b5811565cf61b540a0b472333ed",
+        "corpus_created_at": "2026-08-13T17:30:14Z",
+        "acquisition_mode": "git",
+        "synthetic": false
+      },
+      "partition": {
+        "manifest": "services/evaluation/datasets/partitions/scientific/manifest.json",
+        "strategy": "project_level",
+        "seed": 20260616,
+        "shard": "datasets/partitions/scientific/client-pandas.jsonl",
+        "shard_num_files": 265,
+        "shard_content_sha256_recorded": "505d00e26d1a3e85c387526e0a304355197335c9e4bcc418c5449f9ac6eae2d3",
+        "shard_file_sha256_on_disk": "f39dd0f0c8a4baa9c7a641cfd697f4204fb0a3505e0dcd688cc7cf62d62db1f9"
+      },
+      "split_rule": {
+        "rule": "materialize_client_repo: deterministic held-out file sample",
+        "seed": 20260616,
+        "held_out_fraction": 0.1,
+        "materialized_at": "2026-12-10T15:25:13Z",
+        "num_kept": 239,
+        "num_held_out": 26,
+        "configs": [
+          "services/evaluation/configs/dataset_scientific.yaml",
+          "services/evaluation/configs/partition_scientific.yaml",
+          "services/evaluation/configs/materialize_client.yaml"
+        ],
+        "note": "the scientific materialize_manifest.json records source_manifest_path='datasets/partitions/manifest.json' (the config default) although it was built with --manifest datasets/partitions/scientific/manifest.json; this audit records the manifest actually used"
+      },
+      "problems": [],
+      "splits": {
+        "train": {
+          "dir": "datasets/materialized/scientific/client-pandas/repo",
+          "n_files": 239,
+          "n_bytes": 5651412,
+          "fingerprint_sha256": "654310964d2ee6714a9855f714626a2fb5fad8010c1a2d541ba3e1d68d32a6a0",
+          "mismatched": [],
+          "absent": [],
+          "extra": [],
+          "ignored_non_python": []
+        },
+        "held_out": {
+          "dir": "datasets/materialized/scientific/client-pandas/held_out",
+          "n_files": 26,
+          "n_bytes": 536182,
+          "fingerprint_sha256": "3f1b7f486f46fa285d8207bea9b2674ec07827f86cbe530650905617c0cc8998",
+          "mismatched": [],
+          "absent": [],
+          "extra": [],
+          "ignored_non_python": []
+        }
+      }
+    },
+    "scientific/client-scikit-learn": {
+      "client": "scientific/client-scikit-learn",
+      "source": {
+        "repo_url": "https://github.com/scikit-learn/scikit-learn.git",
+        "ref_resolved_commit": "156ef141f3b270edb06c8ae9af37c55253c0aabe",
+        "license": "BSD-3-Clause",
+        "corpus_manifest": "services/evaluation/datasets/metadata/corpus_manifest_scientific.json",
+        "corpus_sha256": "5901ae1ae5c8327f853f707bcd002411bf8b0b5811565cf61b540a0b472333ed",
+        "corpus_created_at": "2026-08-13T17:30:14Z",
+        "acquisition_mode": "git",
+        "synthetic": false
+      },
+      "partition": {
+        "manifest": "services/evaluation/datasets/partitions/scientific/manifest.json",
+        "strategy": "project_level",
+        "seed": 20260616,
+        "shard": "datasets/partitions/scientific/client-scikit-learn.jsonl",
+        "shard_num_files": 247,
+        "shard_content_sha256_recorded": "676cf527086f185b6261783fde0bd31f6ffc725ec8c049b4f44f2380de49460d",
+        "shard_file_sha256_on_disk": "6215be867129b96a2598f1f2ddeedfbd838c980c378aaaa9b4af9fe4da39b90b"
+      },
+      "split_rule": {
+        "rule": "materialize_client_repo: deterministic held-out file sample",
+        "seed": 20260616,
+        "held_out_fraction": 0.1,
+        "materialized_at": "2026-12-10T15:25:14Z",
+        "num_kept": 222,
+        "num_held_out": 25,
+        "configs": [
+          "services/evaluation/configs/dataset_scientific.yaml",
+          "services/evaluation/configs/partition_scientific.yaml",
+          "services/evaluation/configs/materialize_client.yaml"
+        ],
+        "note": "the scientific materialize_manifest.json records source_manifest_path='datasets/partitions/manifest.json' (the config default) although it was built with --manifest datasets/partitions/scientific/manifest.json; this audit records the manifest actually used"
+      },
+      "problems": [],
+      "splits": {
+        "train": {
+          "dir": "datasets/materialized/scientific/client-scikit-learn/repo",
+          "n_files": 222,
+          "n_bytes": 5813033,
+          "fingerprint_sha256": "e341866959b1bed4e3bbb5d4337a8f20db20f03d9f2f1239c3d7131386a8afff",
+          "mismatched": [],
+          "absent": [],
+          "extra": [],
+          "ignored_non_python": []
+        },
+        "held_out": {
+          "dir": "datasets/materialized/scientific/client-scikit-learn/held_out",
+          "n_files": 25,
+          "n_bytes": 838024,
+          "fingerprint_sha256": "59a0c766b519e0b6f8493537c7597aa39ff9b0c0367acc7e2aa5521547519f30",
+          "mismatched": [],
+          "absent": [],
+          "extra": [],
+          "ignored_non_python": []
+        }
+      }
+    }
+  },
+  "held_out_train_duplicates_exact": [],
+  "held_out_train_duplicates_normalized": [],
+  "held_out_duplicates_between_clients": [],
+  "round1_reuse": {
+    "web/client-flask": {
+      "round1_train_files": 21,
+      "materialized_train_files": 21,
+      "identical_file_list": true
+    },
+    "web/client-requests": {
+      "round1_train_files": 16,
+      "materialized_train_files": 16,
+      "identical_file_list": true
+    },
+    "web/client-werkzeug": {
+      "round1_train_files": 44,
+      "materialized_train_files": 44,
+      "identical_file_list": true
+    },
+    "scientific/client-numpy": {
+      "round1_train_files": 199,
+      "materialized_train_files": 199,
+      "identical_file_list": true
+    },
+    "scientific/client-pandas": {
+      "round1_train_files": 239,
+      "materialized_train_files": 239,
+      "identical_file_list": true
+    },
+    "scientific/client-scikit-learn": {
+      "round1_train_files": 222,
+      "materialized_train_files": 222,
+      "identical_file_list": true
+    }
+  }
+}

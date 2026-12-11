@@ -87,12 +87,20 @@ if TORCH_AVAILABLE:
             alpha: float = DEFAULT_ALPHA,
             target_modules: tuple[str, ...] = TARGET_MODULES,
             seed: int = 0,
+            freeze_a: bool = False,
         ):
+            """``freeze_a=True`` is the FFA-LoRA mode (Sun et al., ICLR 2024):
+            every ``lora_A`` is created with ``requires_grad=False``, so it is
+            excluded from any optimizer built afterwards and only ``lora_B``
+            trains. The A values themselves come from the server's broadcast
+            (``set_adapter``), which is how every client gets the same A0.
+            """
             super().__init__()
             self.dim = dim
             self.rank = rank
             self.alpha = alpha
             self.target_modules = target_modules
+            self.freeze_a = freeze_a
             gen = torch.Generator().manual_seed(seed)
             self.base = torch.nn.ParameterDict()
             self.lora_a = torch.nn.ParameterDict()
@@ -101,7 +109,8 @@ if TORCH_AVAILABLE:
                 w0 = torch.randn(dim, dim, generator=gen) / dim**0.5
                 self.base[name] = torch.nn.Parameter(w0, requires_grad=False)
                 self.lora_a[name] = torch.nn.Parameter(
-                    0.02 * torch.randn(rank, dim, generator=gen)
+                    0.02 * torch.randn(rank, dim, generator=gen),
+                    requires_grad=not freeze_a,
                 )
                 self.lora_b[name] = torch.nn.Parameter(torch.zeros(dim, rank))
 
@@ -133,6 +142,22 @@ if TORCH_AVAILABLE:
                 rank=self.rank, alpha=self.alpha,
                 target_modules=self.target_modules, num_layers=1, modules=modules,
             )
+
+        # --- frozen base weights (FLoRA merges each round's correction here) -----
+
+        def get_base(self) -> dict[str, np.ndarray]:
+            return {n: self.base[n].detach().numpy().astype(np.float64) for n in self.target_modules}
+
+        def set_base(self, base: dict[str, np.ndarray]) -> None:
+            """Overwrite W0 in place; ``requires_grad`` stays False, so the base is
+            still frozen for local training. FLoRA uses this to hand every client
+            the server's current effective model W0 + sum of merged corrections."""
+            with torch.no_grad():
+                for name in self.target_modules:
+                    w = np.asarray(base[name])
+                    if w.shape != tuple(self.base[name].shape):
+                        raise ValueError(f"base {name}: shape {w.shape} != {tuple(self.base[name].shape)}")
+                    self.base[name].copy_(torch.from_numpy(w).float())
 
         def set_adapter(self, adapter: LoRAAdapter) -> None:
             adapter.validate()
@@ -167,8 +192,16 @@ if TORCH_AVAILABLE:
             return [p for p in self.model.parameters() if p.requires_grad]
 
         def train_local(self, global_adapter: LoRAAdapter) -> float:
-            """Run local FedProx steps from the given global adapter; return final loss."""
+            """Run local FedProx steps from the given global adapter; return final loss.
+
+            In FFA mode (``model.freeze_a``) A is not in the optimizer, and it is
+            checked bit-for-bit after training: a changed A would silently turn
+            the FFA baseline into the naive one, so it raises instead.
+            """
             self.model.set_adapter(global_adapter)
+            a_before = {n: p.detach().clone() for n, p in self.model.lora_a.items()}
+            b_before = {n: p.detach().clone() for n, p in self.model.lora_b.items()}
+            base_before = {n: p.detach().clone() for n, p in self.model.base.items()}
             global_params = [p.detach().clone() for p in self._trainable()]
             opt = torch.optim.SGD(self._trainable(), lr=self.lr)
             loss = torch.tensor(float("nan"))
@@ -181,6 +214,25 @@ if TORCH_AVAILABLE:
                 )
                 (loss + 0.5 * self.mu * prox).backward()
                 opt.step()
+            self.last_a_change = max(
+                float((p.detach() - a_before[n]).abs().max()) for n, p in self.model.lora_a.items()
+            )
+            self.last_b_change = max(
+                float((p.detach() - b_before[n]).abs().max()) for n, p in self.model.lora_b.items()
+            )
+            base_change = max(
+                float((p.detach() - base_before[n]).abs().max()) for n, p in self.model.base.items()
+            )
+            if base_change != 0.0:
+                raise RuntimeError(
+                    f"{self.client_id}: base weights changed by {base_change} during local "
+                    f"training; the base model must stay frozen"
+                )
+            if self.model.freeze_a and self.last_a_change != 0.0:
+                raise RuntimeError(
+                    f"{self.client_id}: lora_A changed by {self.last_a_change} during "
+                    f"FFA local training; A must stay frozen"
+                )
             return float(loss.detach())
 
         # --- Flower NumPyClient API ----------------------------------------------
@@ -198,6 +250,8 @@ if TORCH_AVAILABLE:
             return updated, len(self.x), {
                 "client_id": self.client_id,
                 "loss": final_loss,
+                "a_max_abs_change": self.last_a_change,
+                "b_max_abs_change": self.last_b_change,
                 "duration_s": (time.monotonic() - t0) + self.simulated_delay_s,
             }
 

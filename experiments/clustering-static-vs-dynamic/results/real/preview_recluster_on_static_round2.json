@@ -1,0 +1,89 @@
+{
+  "what": "PREVIEW: dynamic-arm re-clustering rule (configs/dynamic.yaml) applied to the STATIC arm's saved round-2 residuals. Rounds 1-2 of both arms use the same protocol, seeds and data, so this is the dynamic arm's expected input up to GPU nondeterminism. NOT the dynamic arm's own result.",
+  "source": "results/real/static/round_2/train/*/adapter",
+  "status": "fallback",
+  "method": "static_fallback",
+  "reason": "weak separation (within-between gap 0.045 < 0.1)",
+  "trigger_round": 2,
+  "applies_from_round": 3,
+  "previous_assignment": {
+    "scientific/client-numpy": "scientific",
+    "scientific/client-pandas": "scientific",
+    "scientific/client-scikit-learn": "scientific",
+    "web/client-flask": "web",
+    "web/client-requests": "web",
+    "web/client-werkzeug": "web"
+  },
+  "assignment": {
+    "scientific/client-numpy": "scientific",
+    "scientific/client-pandas": "scientific",
+    "scientific/client-scikit-learn": "scientific",
+    "web/client-flask": "web",
+    "web/client-requests": "web",
+    "web/client-werkzeug": "web"
+  },
+  "moved": {},
+  "clients_clustered": [
+    "scientific/client-numpy",
+    "scientific/client-pandas",
+    "scientific/client-scikit-learn",
+    "web/client-flask",
+    "web/client-requests",
+    "web/client-werkzeug"
+  ],
+  "excluded": {},
+  "missing": [],
+  "cohesion": 0.09597377608879375,
+  "separation": 0.051276426454494456,
+  "comparison": null,
+  "similarity": [
+    [
+      1.0,
+      0.06665809453058508,
+      0.07028653834539689,
+      0.0453522811757417,
+      0.057356260869409134,
+      0.0676732304885551
+    ],
+    [
+      0.06665809453058508,
+      1.0,
+      0.0867299570558422,
+      0.10431061997294286,
+      0.06384640942822983,
+      0.10831566551791849
+    ],
+    [
+      0.07028653834539689,
+      0.0867299570558422,
+      1.0,
+      0.06284752296457216,
+      0.04853572857817905,
+      0.0813242893034134
+    ],
+    [
+      0.0453522811757417,
+      0.10431061997294286,
+      0.06284752296457216,
+      1.0,
+      -0.0019346670702206172,
+      0.18703784324891598
+    ],
+    [
+      0.057356260869409134,
+      0.06384640942822983,
+      0.04853572857817905,
+      -0.0019346670702206172,
+      1.0,
+      -0.011009279786268783
+    ],
+    [
+      0.0676732304885551,
+      0.10831566551791849,
+      0.0813242893034134,
+      0.18703784324891598,
+      -0.011009279786268783,
+      1.0
+    ]
+  ]
+}

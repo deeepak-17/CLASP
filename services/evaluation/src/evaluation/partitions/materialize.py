@@ -130,7 +130,10 @@ def _safe_write(root: Path, relative_path: str, content: str) -> Path:
     if target != root_resolved and root_resolved not in target.parents:
         raise PartitionError(f"Refusing to write outside {root}: relative_path={relative_path!r}")
     ensure_dir(target.parent)
-    target.write_text(content, encoding="utf-8")
+    # newline="": write the shard's text byte-for-byte. Without it, Windows text
+    # mode turns every "\n" into "\r\n" and the file no longer matches the
+    # content_sha256 recorded for it in materialize_manifest.json.
+    target.write_text(content, encoding="utf-8", newline="")
     return target
 
 

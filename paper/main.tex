@@ -1,0 +1,40 @@
+% CLASP draft: P2 sections (introduction, related work, method, aggregation results).
+% Overleaf: upload main.tex, intro.tex, related_work.tex, method.tex,
+% results_aggregation.tex, figures/agg_error.tex and refs.bib to the same project,
+% set main.tex as the main document, and compile (pdfLaTeX + BibTeX run automatically).
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{cite}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\title{CLASP: Federated Fine-Tuning of Code Models Across Project Clusters (draft, P2 sections)}
+\author{\IEEEauthorblockN{P2 -- Prasanth}}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+\input{intro}
+
+\section{Related Work}
+\label{sec:related}
+\input{related_work}
+
+\section{Method}
+\label{sec:method}
+\input{method}
+
+\section{Results}
+\label{sec:results}
+\input{results_aggregation}
+\input{results_clustering}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

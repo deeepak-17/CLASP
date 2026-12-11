@@ -1,0 +1,44 @@
+% Results: static vs dynamic clustering on the code model (P2, Dec 10-11, 2026).
+% Numbers come from experiments/clustering-static-vs-dynamic/results/real/ via
+% export_real.py (reports/real_comparison*.md); do not type them by hand.
+% STATUS: PARTIAL. The static arm has completed rounds 0-2; rounds 3-5 and the whole
+% dynamic arm are still running. Rewrite this subsection from the final export.
+
+\subsection{Fixed versus dynamic membership on the code model}
+\label{sec:results-clustering}
+
+\paragraph{Setup.} Six clients (web: flask, requests, werkzeug; scientific: numpy,
+pandas, scikit-learn) start in clusters given by their project type. Each round, every
+client trains a rank-16 residual for 200 steps on the frozen 4-bit
+deepseek-coder-1.3b-base plus its cluster model, and each cluster folds its members'
+residuals with Eq.~\eqref{eq:residual} ($\alpha=1$). The two arms share every setting
+and seed and differ only in whether membership is re-evaluated after round~2. Quality is
+measured on each client's held-out files, which no client trained on, for the cluster
+model the client is served: held-out perplexity and next-line completion (60 problems
+per client, except requests, whose two held-out files yield 5). One seed, one run per
+arm, no error bars.
+
+\paragraph{Fixed membership, rounds 0--2 (partial).} Held-out perplexity of the served
+cluster model fell for all six clients in round~1 and again in round~2 (for example,
+flask 2.451 to 2.351 and pandas 2.910 to 2.851), and edit similarity rose for all six
+between round~0 and round~2. Exact match changed by at most two of 60 problems per
+client (up for three clients, unchanged for two, down by one problem for werkzeug),
+which one seed cannot distinguish from noise. We therefore do not claim improved
+completion quality from these rounds; the perplexity reductions are the consistent
+signal so far.
+
+\paragraph{Re-clustering on real updates (preview).} Applying the dynamic arm's rule
+to the fixed arm's saved round-2 residuals, which are the dynamic arm's input up to GPU
+nondeterminism because the arms coincide until round~2, gives pairwise cosine
+similarities between $-0.011$ and $0.187$ and a within-minus-between gap of $0.045$,
+below the required $0.1$; the rule keeps the warm start and moves no client. If the
+dynamic arm reproduces this decision, its membership equals the fixed arm's in every
+round. This agrees with the near-zero similarities measured earlier on the web clients'
+saved round-1 and round-2 updates: in this setting, update direction does not separate
+the two project domains. The synthetic mechanism check, where re-clustering did repair a
+mislabelled client, is a separate experiment and is not evidence about code quality.
+
+\paragraph{Cost of rank-16 folding.} Because every round's residuals add new directions
+to the cluster model, the rank-16 truncation discarded 30--34\% (relative Frobenius norm,
+mean over modules) of the folded update in round~2, against 1--2\% in round~1, when all
+clients shared one initialisation and there was no previous cluster model.

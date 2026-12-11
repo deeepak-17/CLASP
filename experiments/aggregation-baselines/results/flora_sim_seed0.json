@@ -1,0 +1,166 @@
+{
+  "experiment": "flora-simulation",
+  "label": "SYNTHETIC \u2014 toy simulation, not a code-completion result",
+  "utc": "2026-12-01T08:09:57Z",
+  "command": "cd services\\cluster; ..\\..\\.venv\\Scripts\\python.exe ..\\..\\experiments\\aggregation-baselines\\run_flora_sim.py",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "config": {
+    "data": "synthetic (toy linear regression, non-IID shifts; NOT code data)",
+    "clients": 6,
+    "dim": 64,
+    "local_width": 16,
+    "alpha": 16.0,
+    "rounds": 5,
+    "local_steps": 20,
+    "lr": 2.0,
+    "fedprox_mu": 0.01,
+    "samples_per_client": 64,
+    "seed": 0,
+    "client_weights": "num_examples, normalized to sum to 1"
+  },
+  "wall_seconds": 4.43,
+  "summary": {
+    "start_loss": 1.9619556069374084,
+    "final_loss": 0.4038928300142288,
+    "max_reconstruction_rel_err": 1.5606094480562738e-08,
+    "output_factor_width": 96,
+    "local_width": 16
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "post_merge_loss": 1.9619556069374084
+    },
+    {
+      "round": 1,
+      "post_merge_loss": 0.6479109823703766,
+      "mean_local_train_loss": 0.48769283294677734,
+      "reconstruction_rel_err": 9.561100931926071e-09,
+      "local_width": 16,
+      "output_factor_width": 96,
+      "correction_matrix_rank": {
+        "q_proj": 64,
+        "k_proj": 64,
+        "v_proj": 64,
+        "o_proj": 64
+      },
+      "scaling": 1.0,
+      "weights": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "min_a_change": 0.2011210322380066,
+      "min_b_change": 0.2436729073524475,
+      "round_seconds": 3.4178
+    },
+    {
+      "round": 2,
+      "post_merge_loss": 0.5307481288909912,
+      "mean_local_train_loss": 0.4647475332021713,
+      "reconstruction_rel_err": 1.2469080480335445e-08,
+      "local_width": 16,
+      "output_factor_width": 96,
+      "correction_matrix_rank": {
+        "q_proj": 64,
+        "k_proj": 64,
+        "v_proj": 64,
+        "o_proj": 64
+      },
+      "scaling": 1.0,
+      "weights": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "min_a_change": 0.09910713881254196,
+      "min_b_change": 0.1245918944478035,
+      "round_seconds": 0.2854
+    },
+    {
+      "round": 3,
+      "post_merge_loss": 0.47258687516053516,
+      "mean_local_train_loss": 0.4277731776237488,
+      "reconstruction_rel_err": 1.4061988844033157e-08,
+      "local_width": 16,
+      "output_factor_width": 96,
+      "correction_matrix_rank": {
+        "q_proj": 64,
+        "k_proj": 64,
+        "v_proj": 64,
+        "o_proj": 64
+      },
+      "scaling": 1.0,
+      "weights": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "min_a_change": 0.07127094268798828,
+      "min_b_change": 0.08440113812685013,
+      "round_seconds": 0.2501
+    },
+    {
+      "round": 4,
+      "post_merge_loss": 0.43316906690597534,
+      "mean_local_train_loss": 0.395855908592542,
+      "reconstruction_rel_err": 1.5606094480562738e-08,
+      "local_width": 16,
+      "output_factor_width": 96,
+      "correction_matrix_rank": {
+        "q_proj": 64,
+        "k_proj": 64,
+        "v_proj": 64,
+        "o_proj": 64
+      },
+      "scaling": 1.0,
+      "weights": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "min_a_change": 0.06184007227420807,
+      "min_b_change": 0.07796348631381989,
+      "round_seconds": 0.2147
+    },
+    {
+      "round": 5,
+      "post_merge_loss": 0.4038928300142288,
+      "mean_local_train_loss": 0.3727940271298091,
+      "reconstruction_rel_err": 1.5315978875623478e-08,
+      "local_width": 16,
+      "output_factor_width": 96,
+      "correction_matrix_rank": {
+        "q_proj": 64,
+        "k_proj": 64,
+        "v_proj": 64,
+        "o_proj": 64
+      },
+      "scaling": 1.0,
+      "weights": [
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.16666666666666666
+      ],
+      "min_a_change": 0.06251553446054459,
+      "min_b_change": 0.07827958464622498,
+      "round_seconds": 0.2303
+    }
+  ]
+}

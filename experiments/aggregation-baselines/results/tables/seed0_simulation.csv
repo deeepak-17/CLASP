@@ -1,0 +1,5 @@
+method,status,lr,rounds,clients,local_width,output_width,train_mse_round0,train_mse_final,heldout_metric,recon_mean_pct_final,recon_max_pct_final,recon_mean_pct_avg_rounds,recon_max_pct_worst_round,agg_s_round1,agg_s_mean_r2_last,round_s_round1,round_s_mean_r2_last
+naive,"measured (synthetic, training-data MSE)",2.0,8,6,16,16,1.961956,0.106185,,0.376,0.7572,4.21795,39.2479,0.011556,0.001801,4.0588,0.2342
+ffa,"measured (synthetic, training-data MSE)",50.0,8,6,16,16,1.961956,0.66021,,0.0,0.0,0.0,0.0,0.00193,0.002179,0.1714,0.1755
+flora,"measured (synthetic, training-data MSE)",2.0,8,6,16,96,1.961956,0.341855,,0.0,0.0,0.0,0.0,0.000506,0.00062,0.2136,0.2231
+svd,"measured (synthetic, training-data MSE)",2.0,8,6,16,16,1.961956,0.096792,,0.2863,0.6242,1.18995,5.9963,0.031189,0.015779,0.2778,0.248

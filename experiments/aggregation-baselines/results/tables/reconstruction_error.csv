@@ -1,0 +1,191 @@
+experiment_group,data,eval_split,method,seed,round,clients,local_width,output_width,metric,value,unit,value_percent,status,note,source
+G1-harness-synthetic-ownA,synthetic random factors (no training data),n/a,naive,0,one-shot,6,16,16,mean_rel_err,0.861573,fraction,86.1573,measured,untrained random factors; 4 modules,harness.json
+G1-harness-synthetic-ownA,synthetic random factors (no training data),n/a,naive,0,one-shot,6,16,16,max_rel_err,0.876071,fraction,87.6071,measured,untrained random factors; 4 modules,harness.json
+G1-harness-synthetic-ownA,synthetic random factors (no training data),n/a,ffa,0,one-shot,6,16,,mean_rel_err,,fraction,,not applicable,FFA-LoRA needs one frozen A shared by every client; layer 0 q_proj lora_A differs between clients,harness.json
+G1-harness-synthetic-ownA,synthetic random factors (no training data),n/a,ffa,0,one-shot,6,16,,max_rel_err,,fraction,,not applicable,FFA-LoRA needs one frozen A shared by every client; layer 0 q_proj lora_A differs between clients,harness.json
+G1-harness-synthetic-ownA,synthetic random factors (no training data),n/a,flora,0,one-shot,6,16,96,mean_rel_err,0.0,fraction,0,measured,untrained random factors; 4 modules,harness.json
+G1-harness-synthetic-ownA,synthetic random factors (no training data),n/a,flora,0,one-shot,6,16,96,max_rel_err,0.0,fraction,0,measured,untrained random factors; 4 modules,harness.json
+G1-harness-synthetic-ownA,synthetic random factors (no training data),n/a,svd,0,one-shot,6,16,16,mean_rel_err,0.472024,fraction,47.2024,measured,untrained random factors; 4 modules,harness.json
+G1-harness-synthetic-ownA,synthetic random factors (no training data),n/a,svd,0,one-shot,6,16,16,max_rel_err,0.488249,fraction,48.8249,measured,untrained random factors; 4 modules,harness.json
+G2-harness-synthetic-sharedA,synthetic random factors (no training data),n/a,naive,0,one-shot,6,16,16,mean_rel_err,0.0,fraction,0,measured,untrained random factors; 4 modules,harness.json
+G2-harness-synthetic-sharedA,synthetic random factors (no training data),n/a,naive,0,one-shot,6,16,16,max_rel_err,0.0,fraction,0,measured,untrained random factors; 4 modules,harness.json
+G2-harness-synthetic-sharedA,synthetic random factors (no training data),n/a,ffa,0,one-shot,6,16,16,mean_rel_err,0.0,fraction,0,measured,untrained random factors; 4 modules,harness.json
+G2-harness-synthetic-sharedA,synthetic random factors (no training data),n/a,ffa,0,one-shot,6,16,16,max_rel_err,0.0,fraction,0,measured,untrained random factors; 4 modules,harness.json
+G2-harness-synthetic-sharedA,synthetic random factors (no training data),n/a,flora,0,one-shot,6,16,96,mean_rel_err,0.0,fraction,0,measured,untrained random factors; 4 modules,harness.json
+G2-harness-synthetic-sharedA,synthetic random factors (no training data),n/a,flora,0,one-shot,6,16,96,max_rel_err,0.0,fraction,0,measured,untrained random factors; 4 modules,harness.json
+G2-harness-synthetic-sharedA,synthetic random factors (no training data),n/a,svd,0,one-shot,6,16,16,mean_rel_err,0.0,fraction,0,measured,untrained random factors; 4 modules,harness.json
+G2-harness-synthetic-sharedA,synthetic random factors (no training data),n/a,svd,0,one-shot,6,16,16,max_rel_err,0.0,fraction,0,measured,untrained random factors; 4 modules,harness.json
+G3-harness-real-web-round1,"REAL: round-1 web-cluster adapters (deepseek-coder-1.3b, 24 layers, q/k/v/o)",held_out (per-client code files),naive,0,1,3,16,16,mean_rel_err,0.329906,fraction,32.9906,measured,training seed from client manifests; 96 modules,harness_real_web_round1.json
+G3-harness-real-web-round1,"REAL: round-1 web-cluster adapters (deepseek-coder-1.3b, 24 layers, q/k/v/o)",held_out (per-client code files),naive,0,1,3,16,16,max_rel_err,0.392246,fraction,39.2246,measured,training seed from client manifests; 96 modules,harness_real_web_round1.json
+G3-harness-real-web-round1,"REAL: round-1 web-cluster adapters (deepseek-coder-1.3b, 24 layers, q/k/v/o)",held_out (per-client code files),ffa,0,1,3,16,,mean_rel_err,,fraction,,not applicable,FFA-LoRA needs one frozen A shared by every client; layer 0 q_proj lora_A differs between clients,harness_real_web_round1.json
+G3-harness-real-web-round1,"REAL: round-1 web-cluster adapters (deepseek-coder-1.3b, 24 layers, q/k/v/o)",held_out (per-client code files),ffa,0,1,3,16,,max_rel_err,,fraction,,not applicable,FFA-LoRA needs one frozen A shared by every client; layer 0 q_proj lora_A differs between clients,harness_real_web_round1.json
+G3-harness-real-web-round1,"REAL: round-1 web-cluster adapters (deepseek-coder-1.3b, 24 layers, q/k/v/o)",held_out (per-client code files),flora,0,1,3,16,48,mean_rel_err,0.0,fraction,0,measured,training seed from client manifests; 96 modules,harness_real_web_round1.json
+G3-harness-real-web-round1,"REAL: round-1 web-cluster adapters (deepseek-coder-1.3b, 24 layers, q/k/v/o)",held_out (per-client code files),flora,0,1,3,16,48,max_rel_err,0.0,fraction,0,measured,training seed from client manifests; 96 modules,harness_real_web_round1.json
+G3-harness-real-web-round1,"REAL: round-1 web-cluster adapters (deepseek-coder-1.3b, 24 layers, q/k/v/o)",held_out (per-client code files),svd,0,1,3,16,16,mean_rel_err,0.17192,fraction,17.192,measured,training seed from client manifests; 96 modules,harness_real_web_round1.json
+G3-harness-real-web-round1,"REAL: round-1 web-cluster adapters (deepseek-coder-1.3b, 24 layers, q/k/v/o)",held_out (per-client code files),svd,0,1,3,16,16,max_rel_err,0.22798,fraction,22.798,measured,training seed from client manifests; 96 modules,harness_real_web_round1.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,1,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,1,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,2,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,2,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,3,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,3,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,4,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,4,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,5,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,5,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,6,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,6,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,7,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,7,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,8,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,8,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,1,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,1,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,2,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,2,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,3,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,3,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,4,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,4,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,5,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,5,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,6,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,6,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,7,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,7,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,8,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,1,8,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,1,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,1,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,2,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,2,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,3,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,3,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,4,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,4,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,5,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,5,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,6,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,6,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,7,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,7,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,8,6,16,16,mean_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,2,8,6,16,16,max_rel_err,0.0,fraction,0,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,1,6,16,16,mean_rel_err,0.255503,fraction,25.5503,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,1,6,16,16,max_rel_err,0.392479,fraction,39.2479,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,2,6,16,16,mean_rel_err,0.035623,fraction,3.5623,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,2,6,16,16,max_rel_err,0.04744,fraction,4.744,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,3,6,16,16,mean_rel_err,0.016155,fraction,1.6155,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,3,6,16,16,max_rel_err,0.023952,fraction,2.3952,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,4,6,16,16,mean_rel_err,0.009834,fraction,0.9834,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,4,6,16,16,max_rel_err,0.016257,fraction,1.6257,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,5,6,16,16,mean_rel_err,0.006889,fraction,0.6889,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,5,6,16,16,max_rel_err,0.012332,fraction,1.2332,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,6,6,16,16,mean_rel_err,0.005293,fraction,0.5293,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,6,6,16,16,max_rel_err,0.010075,fraction,1.0075,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,7,6,16,16,mean_rel_err,0.004379,fraction,0.4379,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,7,6,16,16,max_rel_err,0.008683,fraction,0.8683,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,8,6,16,16,mean_rel_err,0.00376,fraction,0.376,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,8,6,16,16,max_rel_err,0.007572,fraction,0.7572,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,1,6,16,16,mean_rel_err,0.253266,fraction,25.3266,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,1,6,16,16,max_rel_err,0.356199,fraction,35.6199,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,2,6,16,16,mean_rel_err,0.039856,fraction,3.9856,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,2,6,16,16,max_rel_err,0.054102,fraction,5.4102,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,3,6,16,16,mean_rel_err,0.016859,fraction,1.6859,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,3,6,16,16,max_rel_err,0.027132,fraction,2.7132,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,4,6,16,16,mean_rel_err,0.01002,fraction,1.002,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,4,6,16,16,max_rel_err,0.01695,fraction,1.695,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,5,6,16,16,mean_rel_err,0.006941,fraction,0.6941,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,5,6,16,16,max_rel_err,0.011673,fraction,1.1673,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,6,6,16,16,mean_rel_err,0.005351,fraction,0.5351,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,6,6,16,16,max_rel_err,0.009047,fraction,0.9047,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,7,6,16,16,mean_rel_err,0.004402,fraction,0.4402,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,7,6,16,16,max_rel_err,0.007679,fraction,0.7679,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,8,6,16,16,mean_rel_err,0.003737,fraction,0.3737,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,1,8,6,16,16,max_rel_err,0.006812,fraction,0.6812,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,1,6,16,16,mean_rel_err,0.262409,fraction,26.2409,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,1,6,16,16,max_rel_err,0.449019,fraction,44.9019,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,2,6,16,16,mean_rel_err,0.035045,fraction,3.5045,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,2,6,16,16,max_rel_err,0.047385,fraction,4.7385,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,3,6,16,16,mean_rel_err,0.015022,fraction,1.5022,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,3,6,16,16,max_rel_err,0.022801,fraction,2.2801,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,4,6,16,16,mean_rel_err,0.009075,fraction,0.9075,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,4,6,16,16,max_rel_err,0.014368,fraction,1.4368,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,5,6,16,16,mean_rel_err,0.00639,fraction,0.639,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,5,6,16,16,max_rel_err,0.010597,fraction,1.0597,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,6,6,16,16,mean_rel_err,0.004944,fraction,0.4944,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,6,6,16,16,max_rel_err,0.008623,fraction,0.8623,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,7,6,16,16,mean_rel_err,0.004035,fraction,0.4035,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,7,6,16,16,max_rel_err,0.007375,fraction,0.7375,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,8,6,16,16,mean_rel_err,0.00342,fraction,0.342,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,2,8,6,16,16,max_rel_err,0.006506,fraction,0.6506,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,1,6,16,16,mean_rel_err,0.047814,fraction,4.7814,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,1,6,16,16,max_rel_err,0.059963,fraction,5.9963,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,2,6,16,16,mean_rel_err,0.017778,fraction,1.7778,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,2,6,16,16,max_rel_err,0.026204,fraction,2.6204,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,3,6,16,16,mean_rel_err,0.009154,fraction,0.9154,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,3,6,16,16,max_rel_err,0.015564,fraction,1.5564,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,4,6,16,16,mean_rel_err,0.005994,fraction,0.5994,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,4,6,16,16,max_rel_err,0.01108,fraction,1.108,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,5,6,16,16,mean_rel_err,0.00456,fraction,0.456,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,5,6,16,16,max_rel_err,0.008977,fraction,0.8977,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,6,6,16,16,mean_rel_err,0.003774,fraction,0.3774,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,6,6,16,16,max_rel_err,0.007758,fraction,0.7758,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,7,6,16,16,mean_rel_err,0.003259,fraction,0.3259,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,7,6,16,16,max_rel_err,0.006976,fraction,0.6976,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,8,6,16,16,mean_rel_err,0.002863,fraction,0.2863,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,8,6,16,16,max_rel_err,0.006242,fraction,0.6242,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,1,6,16,16,mean_rel_err,0.050351,fraction,5.0351,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,1,6,16,16,max_rel_err,0.05673,fraction,5.673,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,2,6,16,16,mean_rel_err,0.017152,fraction,1.7152,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,2,6,16,16,max_rel_err,0.024339,fraction,2.4339,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,3,6,16,16,mean_rel_err,0.009043,fraction,0.9043,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,3,6,16,16,max_rel_err,0.015033,fraction,1.5033,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,4,6,16,16,mean_rel_err,0.00597,fraction,0.597,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,4,6,16,16,max_rel_err,0.010223,fraction,1.0223,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,5,6,16,16,mean_rel_err,0.004518,fraction,0.4518,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,5,6,16,16,max_rel_err,0.007972,fraction,0.7972,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,6,6,16,16,mean_rel_err,0.003665,fraction,0.3665,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,6,6,16,16,max_rel_err,0.0066,fraction,0.66,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,7,6,16,16,mean_rel_err,0.003101,fraction,0.3101,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,7,6,16,16,max_rel_err,0.005879,fraction,0.5879,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,8,6,16,16,mean_rel_err,0.002701,fraction,0.2701,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,1,8,6,16,16,max_rel_err,0.005291,fraction,0.5291,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,1,6,16,16,mean_rel_err,0.049097,fraction,4.9097,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,1,6,16,16,max_rel_err,0.05962,fraction,5.962,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,2,6,16,16,mean_rel_err,0.016391,fraction,1.6391,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,2,6,16,16,max_rel_err,0.024433,fraction,2.4433,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,3,6,16,16,mean_rel_err,0.008635,fraction,0.8635,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,3,6,16,16,max_rel_err,0.014372,fraction,1.4372,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,4,6,16,16,mean_rel_err,0.005727,fraction,0.5727,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,4,6,16,16,max_rel_err,0.009831,fraction,0.9831,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,5,6,16,16,mean_rel_err,0.004372,fraction,0.4372,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,5,6,16,16,max_rel_err,0.007891,fraction,0.7891,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,6,6,16,16,mean_rel_err,0.003584,fraction,0.3584,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,6,6,16,16,max_rel_err,0.00682,fraction,0.682,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,7,6,16,16,mean_rel_err,0.003003,fraction,0.3003,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,7,6,16,16,max_rel_err,0.00597,fraction,0.597,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,8,6,16,16,mean_rel_err,0.002567,fraction,0.2567,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,2,8,6,16,16,max_rel_err,0.005256,fraction,0.5256,measured,,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,0,1-8,6,16,,mean_rel_err,,fraction,,missing,method not run in this setup,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,0,1-8,6,16,,max_rel_err,,fraction,,missing,method not run in this setup,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,1,1-8,6,16,,mean_rel_err,,fraction,,missing,method not run in this setup,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,1,1-8,6,16,,max_rel_err,,fraction,,missing,method not run in this setup,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,2,1-8,6,16,,mean_rel_err,,fraction,,missing,method not run in this setup,ffa_sim.json
+G4-sim-8round-3seed,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,2,1-8,6,16,,max_rel_err,,fraction,,missing,method not run in this setup,ffa_sim.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,0,1,6,16,96,max_rel_err,9.561100931926071e-09,fraction,9.5611e-07,measured,worst module; correction matrix rank 64 (factor width is not rank),flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,0,1,6,16,96,mean_rel_err,,fraction,,missing,run_flora_sim.py records only the worst module,flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,0,2,6,16,96,max_rel_err,1.2469080480335445e-08,fraction,1.24691e-06,measured,worst module; correction matrix rank 64 (factor width is not rank),flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,0,2,6,16,96,mean_rel_err,,fraction,,missing,run_flora_sim.py records only the worst module,flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,0,3,6,16,96,max_rel_err,1.4061988844033157e-08,fraction,1.4062e-06,measured,worst module; correction matrix rank 64 (factor width is not rank),flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,0,3,6,16,96,mean_rel_err,,fraction,,missing,run_flora_sim.py records only the worst module,flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,0,4,6,16,96,max_rel_err,1.5606094480562738e-08,fraction,1.56061e-06,measured,worst module; correction matrix rank 64 (factor width is not rank),flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,0,4,6,16,96,mean_rel_err,,fraction,,missing,run_flora_sim.py records only the worst module,flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,0,5,6,16,96,max_rel_err,1.5315978875623478e-08,fraction,1.5316e-06,measured,worst module; correction matrix rank 64 (factor width is not rank),flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),flora,0,5,6,16,96,mean_rel_err,,fraction,,missing,run_flora_sim.py records only the worst module,flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,1-5,6,16,,mean_rel_err,,fraction,,missing,method not run in this setup,flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),naive,0,1-5,6,16,,max_rel_err,,fraction,,missing,method not run in this setup,flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,1-5,6,16,,mean_rel_err,,fraction,,missing,method not run in this setup,flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),ffa,0,1-5,6,16,,max_rel_err,,fraction,,missing,method not run in this setup,flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,1-5,6,16,,mean_rel_err,,fraction,,missing,method not run in this setup,flora_sim_seed0.json
+G5-sim-flora-5round-seed0,"synthetic toy regression (non-IID), 64-dim, 4 modules",training data (no held-out split),svd,0,1-5,6,16,,max_rel_err,,fraction,,missing,method not run in this setup,flora_sim_seed0.json
