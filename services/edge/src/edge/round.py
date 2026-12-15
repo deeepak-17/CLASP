@@ -175,6 +175,9 @@ def main() -> None:
     scratch = out_dir / "_composites"
     scratch.mkdir(exist_ok=True)
     set_determinism(args.seed)
+    # The contract follows the declared rank: default 16 is D8; other values are
+    # the rank-sweep ablation (caps_override in experiments/rank-sweep/config.yaml).
+    contract = {**CONTRACT_HYPERPARAMS, "r": args.rank, "lora_alpha": args.rank}
 
     clients = discover_clients(Path(args.corpus_root))
     trained = collect_adapters(Path(args.adapters), clients)
@@ -221,7 +224,7 @@ def main() -> None:
             _, ccfg = load_adapter(cdir)
             member_cfgs = [load_adapter(trained[m])[1] for m in members]
             validate_compatibility([ccfg] + member_cfgs, [f"cluster-{cluster}"] + members,
-                                   contract=CONTRACT_HYPERPARAMS)
+                                   contract=contract)
             cluster_dirs[cluster] = cdir
             cluster_stats[cluster] = {"members": members, "source": str(cdir),
                                       "provenance": cluster_provenance(cdir)}
@@ -229,7 +232,7 @@ def main() -> None:
             continue
         adapters = [load_adapter(trained[m]) for m in members]
         validate_compatibility([c for _, c in adapters], members,
-                               contract=CONTRACT_HYPERPARAMS)
+                               contract=contract)
         # FedAvg sample weighting: the client's DATASET size, not its step budget.
         weights = [tokenizer_only_packs[m]["n_train_blocks"] for m in members]
         sd, cfg, stats = aggregate_svd(adapters, weights, rank=args.rank)

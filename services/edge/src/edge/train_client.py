@@ -788,6 +788,9 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--dp-epochs", type=int,
                     help="passes over the data under DP (default: the block budget "
                          "rounded to whole epochs, at least 1)")
+    ap.add_argument("--rank", type=int, default=LORA_R,
+                    help="LoRA rank r (lora_alpha = r, scaling 1.0). Default 16 = D8 contract; "
+                         "other values only for the rank-sweep ablation")
     ap.add_argument("--fedprox-mu", type=float, default=fedprox.DEFAULT_MU,
                     help="FedProx proximal coefficient: (mu/2)*||w - w0||^2 keeps this "
                          "client's update near the merged model it started from (0 = off)")
@@ -831,7 +834,7 @@ def main() -> None:
     if base_eval:
         print(f"base held-out : loss {base_eval['loss']:.4f}  ppl {base_eval['perplexity']:.2f}\n")
 
-    model = attach_lora(model, r=LORA_R, lora_alpha=LORA_ALPHA,
+    model = attach_lora(model, r=args.rank, lora_alpha=args.rank,
                         target_modules=LORA_TARGET_MODULES, dropout=LORA_DROPOUT)
 
     # D3: the frozen cluster layer goes in underneath the (still zero) client
@@ -949,7 +952,7 @@ def main() -> None:
             "bnb_4bit_use_double_quant": True,
         },
         "lora": {
-            "r": LORA_R, "lora_alpha": LORA_ALPHA,
+            "r": args.rank, "lora_alpha": args.rank,
             "target_modules": list(LORA_TARGET_MODULES), "lora_dropout": LORA_DROPOUT,
         },
         "data": {
