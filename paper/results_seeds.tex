@@ -2,7 +2,8 @@
 % Numbers come from experiments/clustering-static-vs-dynamic/results/stats/seed_stats.json
 % via seed_stats.py (reports/seed_stats.md) and make_seed_table.py
 % (figures/seed_stats_table.tex); do not type them by hand.
-% STATUS: seed 0 complete; seed 1 RUNNING (started Dec 16) -- rewrite when it completes.
+% STATUS: seed 0 complete; seed 1 INTERRUPTED Dec 16 09:12 (memory pressure) after round 0
+% and 3 of 6 round-1 trainings -- resume, then rerun seed_stats.py and rewrite this section.
 
 \subsection{Variation across training seeds}
 \label{sec:results-seeds}
@@ -24,9 +25,13 @@ Perplexity is a single corpus-level value per client, so it has no per-problem i
 
 \input{figures/seed_stats_table}
 
-\paragraph{Status} Seed~1 was started on Dec~16 and had not finished when this draft was
-compiled. Table~\ref{tab:seeds} therefore shows seed~0 only, and its seed-1 cells print as
---. No across-seed statistic is reported yet.
+\paragraph{Status} Seed~1 was started on Dec~16 and stopped during round-1 training of the
+fixed-membership arm, when the host ran critically low on memory. It resumes from its
+checkpoints. Only its round-0 evaluation is complete: the base model scored identically to
+seed~0 on every problem of every client (same examples, same predictions), as expected for
+greedy decoding without training. No trained seed-1 model has been evaluated, so
+Table~\ref{tab:seeds} shows seed~0 only, its seed-1 cells print as --, and no across-seed
+statistic is reported.
 
 \paragraph{What the per-problem intervals do and do not show} Within seed~0 the
 per-problem interval of one dynamic-minus-static difference excludes zero (numpy edit

@@ -1,0 +1,7 @@
+arm,round,client,train_cluster,served_cluster,moved_after_round,heldout_exact_match,heldout_edit_similarity,heldout_loss,heldout_perplexity,heldout_tokens,n_examples,examples_sha256,served_adapter_sha256,eval_seconds_client,eval_seconds_round
+static,0,scientific/client-numpy,,base,False,0.11666666666666667,0.39059135325336497,1.0063,2.735,108026,60,b136c30afa2852b566e967fbf001b132db125904a4abcd88cd759ebe23f5133b,,105.5,600.0
+static,0,scientific/client-pandas,,base,False,0.21666666666666667,0.48814809518370506,1.0681,2.91,162647,60,6bcd1b06b71a6015d0835bf99f5ad6de1ad14c9b08cd89132ea974388e12e847,,124.2,600.0
+static,0,scientific/client-scikit-learn,,base,False,0.23333333333333334,0.4379822403342164,0.949,2.583,248968,60,3ce1f684d04fcb09168acc86157a6a290d43789197df42e043503c744730829f,,155.3,600.0
+static,0,web/client-flask,,base,False,0.25,0.5333876149580021,0.8965,2.451,10549,60,654a5a91eb6d8e81fd52cb58aa70f6aee5847a80ff72cee7dff6fb9816ef05c9,,69.3,600.0
+static,0,web/client-requests,,base,False,0.2,0.42694388100067615,1.2433,3.467,513,5,769d162afb9f83a2b90a7e957578181c48b45634ab61f0dffe0075d4e319cad5,,9.4,600.0
+static,0,web/client-werkzeug,,base,False,0.26666666666666666,0.5405636235902663,1.0392,2.827,30279,60,c32a9f5fc9f28780ff994aec03d071dd248998100cc8d180077844144e636749,,76.4,600.0

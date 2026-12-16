@@ -107,7 +107,7 @@ def arm_status(results: Path, seed: int, rounds: int) -> dict:
         idn = read_json(ident)
         done = [t for t in range(0, rounds + 1)
                 if (d / f"round_{t}" / "eval" / "DONE.json").exists()]
-        out[arm] = {"state": "complete" if (d / "run_complete.json").exists() else "running/incomplete",
+        out[arm] = {"state": "complete" if (d / "run_complete.json").exists() else "incomplete (not finished; resumable from checkpoints)",
                     "rounds_evaluated": max(done, default=-1),
                     "config_seed": idn["config"].get("seed"),
                     "training_seeds": [idn["config"]["local_training"]["seed"] + t - 1

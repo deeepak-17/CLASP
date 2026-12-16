@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | 0 | static | complete | 5 | [0, 1, 2, 3, 4] | 0 |
 | 0 | dynamic | complete | 5 | [0, 1, 2, 3, 4] | 0 |
-| 1 | static | running/incomplete | -1 | [100, 101, 102, 103, 104] | 1 |
+| 1 | static | incomplete (not finished; resumable from checkpoints) | 0 | [100, 101, 102, 103, 104] | 1 |
 | 1 | dynamic | not started | -1 | — | — |
 
 **Seeds [1] are not complete, so they are not used.** Every across-seed cell below is empty until they are; per-seed numbers come only from seeds [0]. Re-run this script when the run finishes.

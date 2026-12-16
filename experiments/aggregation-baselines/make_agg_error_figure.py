@@ -101,8 +101,8 @@ def panel(rows: list[dict], ymax: float, ticks: list[float], title: str, yoff: f
         lx, ly = slot * 1.15, h - 0.32
         out += [f"\\draw[fill=white] ({lx:.3f},{ly:.3f}) rectangle ({lx + 0.22:.3f},{ly + 0.16:.3f});",
                 f"\\node[right,font=\\scriptsize] at ({lx + 0.24:.3f},{ly + 0.08:.3f}) {{mean over modules}};",
-                f"\\draw[fill=gray!55] ({lx + 2.3:.3f},{ly:.3f}) rectangle ({lx + 2.52:.3f},{ly + 0.16:.3f});",
-                f"\\node[right,font=\\scriptsize] at ({lx + 2.54:.3f},{ly + 0.08:.3f}) {{maximum}};"]
+                f"\\draw[fill=gray!55] ({lx + 2.95:.3f},{ly:.3f}) rectangle ({lx + 3.17:.3f},{ly + 0.16:.3f});",
+                f"\\node[right,font=\\scriptsize] at ({lx + 3.19:.3f},{ly + 0.08:.3f}) {{maximum}};"]
     out.append("\\end{scope}")
     return out
 
