@@ -397,3 +397,53 @@ def test_changed_delivered_adapter_is_detected_on_resume(tmp_path):
     target.write_bytes(target.read_bytes() + b"\0")
     with pytest.raises(DriverError, match="changed on disk"):
         run(tmp_path, "static", rounds=2)
+
+
+# --------------------------------------------------------------------------- #
+# repeat seeds (Dec 14)
+# --------------------------------------------------------------------------- #
+def test_seed0_config_is_unchanged_and_matches_saved_identity():
+    for arm in ("static", "dynamic"):
+        cfg = rd.load_arm(arm)
+        assert rd.config_for_seed(cfg, 0) == cfg
+        ident = HERE / "results" / "real" / arm / "run_identity.json"
+        if ident.exists():   # the completed seed-0 run keeps its identity
+            assert rd.read_json(ident)["config_sha256"] == rd.canonical_sha(rd.config_for_seed(cfg, 0))
+
+
+def test_seed1_differs_only_in_seed_fields_and_arms_stay_matched():
+    s0, d0 = rd.load_arm("static"), rd.load_arm("dynamic")
+    s1, d1 = rd.config_for_seed(s0, 1), rd.config_for_seed(d0, 1)
+    rd.check_arms_matched(s1, d1)
+    rd.check_seed_matched(s0, s1)
+    rd.check_seed_matched(d0, d1)
+    assert rd.config_diff(s0, s1) == sorted(rd.SEED_FIELDS)
+    assert s1["seed"] == 1 and s1["clustering"]["kmeans_seed"] == 1
+    assert s1["eval_settings"]["seed"] == s0["eval_settings"]["seed"] == 0
+    assert rd.canonical_sha(s1) != rd.canonical_sha(s0)
+
+
+def test_repeat_seeds_never_reuse_a_training_seed():
+    s0 = rd.load_arm("static")
+    seen = {}
+    for run in (0, 1, 2):
+        for t, s in enumerate(rd.training_seeds(rd.config_for_seed(s0, run)), start=1):
+            assert s not in seen, f"run {run} round {t} reuses {seen[s]}"
+            seen[s] = (run, t)
+    assert rd.training_seeds(s0) == [0, 1, 2, 3, 4]
+    assert rd.training_seeds(rd.config_for_seed(s0, 1)) == [100, 101, 102, 103, 104]
+
+
+def test_seed_check_rejects_other_changes():
+    s0 = rd.load_arm("static")
+    bad = rd.config_for_seed(s0, 1)
+    bad["local_training"]["max_steps"] = 100
+    with pytest.raises(DriverError):
+        rd.check_seed_matched(s0, bad)
+    with pytest.raises(DriverError):
+        rd.config_for_seed(rd.config_for_seed(s0, 1), 2)   # input must be the seed-0 config
+
+
+def test_packages_come_from_this_repository():
+    origins = rd.check_package_origins()          # conftest pinned the repo's packages
+    assert all(str(rd.REPO) in v for v in origins.values()), origins

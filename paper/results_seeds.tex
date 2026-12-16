@@ -1,0 +1,37 @@
+% Results: variation across training seeds (P2, Dec 15-16, 2026).
+% Numbers come from experiments/clustering-static-vs-dynamic/results/stats/seed_stats.json
+% via seed_stats.py (reports/seed_stats.md) and make_seed_table.py
+% (figures/seed_stats_table.tex); do not type them by hand.
+% STATUS: seed 0 complete; seed 1 RUNNING (started Dec 16) -- rewrite when it completes.
+
+\subsection{Variation across training seeds}
+\label{sec:results-seeds}
+
+\paragraph{Design} We repeat the comparison of Section~\ref{sec:results-clustering} with a
+second training seed. Everything else is unchanged: data, held-out files, initial
+membership, base model, rank, local budget, aggregation and evaluation. Run seed $s$ trains
+round $t$ with seed $100s + t - 1$, which sets the adapter initialisation and the sampled
+training blocks; the $k$-means initialisation uses seed $s$. The offset of 100 keeps the two
+runs from sharing any training seed (a plain seed of 1 would reuse four of seed~0's five).
+Evaluation is greedy and uses the same problems for every seed, so all comparisons are
+paired per problem. The experimental unit is one training run of one arm. Rounds, clients
+and completion problems are not replicates. Two kinds of uncertainty are reported separately.
+Test-set variation within one run is a paired bootstrap over the client's problems
+(10{,}000 resamples, percentile 95\% interval). Training variation is the spread of a
+difference across seeds. With two seeds the latter rests on one degree of freedom and its
+$t$-interval ($t_{0.975,1}=12.71$) is very wide, so we report it but do not test with it.
+Perplexity is a single corpus-level value per client, so it has no per-problem interval.
+
+\input{figures/seed_stats_table}
+
+\paragraph{Status} Seed~1 was started on Dec~16 and had not finished when this draft was
+compiled. Table~\ref{tab:seeds} therefore shows seed~0 only, and its seed-1 cells print as
+--. No across-seed statistic is reported yet.
+
+\paragraph{What the per-problem intervals do and do not show} Within seed~0 the
+per-problem interval of one dynamic-minus-static difference excludes zero (numpy edit
+similarity, $-0.011$ [$-0.024$, $-0.001$]), although both arms served identical clusters
+in every round. Section~\ref{sec:results-clustering} shows that two runs of the same
+setting already differ after round~1. A per-problem interval only measures how the score
+would vary over other problems for these two fixed adapters. It cannot attribute a gap to
+membership, and it does not replace the across-seed comparison.

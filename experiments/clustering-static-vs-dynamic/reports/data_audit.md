@@ -1,6 +1,6 @@
 # Data audit — real static-vs-dynamic run
 
-Generated 2026-12-10T15:25:34Z by `data_audit.py`. Status: **PASS**.
+Generated 2026-12-13T10:25:37Z by `data_audit.py`. Status: **PASS**.
 
 | Client | Source repo @ commit | Train files | Held-out files | Train fingerprint | Held-out fingerprint |
 |---|---|---|---|---|---|

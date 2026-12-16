@@ -62,7 +62,7 @@ adapted module, together with $n_k$. Uploads that fail integrity checks or arriv
 after the straggler deadline are excluded before aggregation, and the weights
 $p_k$ are computed over the uploads that remain.
 
-\paragraph{Exact weighted update.}
+\paragraph{Exact weighted update}
 The server first forms the exact weighted average of the client updates,
 \begin{equation}
   D = \sum_k p_k\,\Delta W_k = s \sum_k p_k\,B_k A_k
@@ -74,7 +74,7 @@ By contrast, averaging the factors separately, as FedAvg applied to LoRA does,
 gives $s\,(\sum_k p_k B_k)(\sum_k p_k A_k)$, which differs from $D$ by cross terms
 $p_i p_j B_i A_j$ that no client produced.
 
-\paragraph{Rank truncation.}
+\paragraph{Rank truncation}
 Forming the full-size weighted update and redistributing its truncated SVD is the
 aggregation rule of FlexLoRA~\cite{bai2024flexlora}, which truncates to each
 client's own rank; with one shared rank $r$, as in our runs, the server step below
@@ -103,7 +103,7 @@ is computed from the singular values and recorded in the round manifest. When
 $D=0$, the implementation records zero error. Stored factors are cast to their
 original dtype, so their measured reconstruction can also include rounding error.
 
-\paragraph{New LoRA factors.}
+\paragraph{New LoRA factors}
 The cluster model must again be a rank-$r$ adapter with scaling $s$, so its factors
 $(A', B')$ must satisfy $s\,B'A' = D_r$. The server splits the singular values
 evenly between the two factors,
@@ -120,7 +120,7 @@ the factors of Eq.~\eqref{eq:refactor}
 (\texttt{aggregation.truncated\_svd\_refactor}). With $s = 1$ the two forms are
 identical.
 
-\paragraph{Computing it without the dense matrix.}
+\paragraph{Computing it without the dense matrix}
 For the 2048-wide modules of the real model, forming $D$ for every module and
 decomposing it directly is too slow and too memory-hungry for a round. The server
 therefore uses the fact that $D/s = \hat{B}\hat{A}$ with
@@ -133,7 +133,7 @@ $U = Q_B U_c$ and $V = Q_A V_c$. This is the same decomposition, not an
 approximation; a test checks that both routes produce the same adapter
 (\texttt{aggregation.aggregate\_svd\_lowrank}).
 
-\paragraph{Later rounds on the live system.}
+\paragraph{Later rounds on the live system}
 From the second round onward, a live client does not retrain the cluster adapter
 itself. It trains a new residual adapter $R_k$ on top of the base model with the
 current cluster model $\Delta W_{\text{start}}$ merged in at composition weight
@@ -162,7 +162,7 @@ and a new one each round, so the sum of a cluster model and a round's residuals
 can have rank up to $2r$ before truncation; the truncation error of every round is
 recorded.
 
-\paragraph{Where error enters.}
+\paragraph{Where error enters}
 The weighted average (Eq.~\eqref{eq:exact-average}, and its residual form
 Eq.~\eqref{eq:residual}) is exact in real arithmetic. Compression uses rank-$r$
 truncation (Eq.~\eqref{eq:truncation}), whose error is Eq.~\eqref{eq:truncation-error}.
@@ -176,8 +176,8 @@ model predicts better, so our evaluation measures the two separately.
 \begin{algorithmic}[1]
 \Require accepted uploads $\{(A_k, B_k, n_k)\}_{k=1}^{K}$, rank $r$, scaling $s$
 \State $p_k \gets n_k / \sum_i n_i$ for every $k$
-\State $\hat{B} \gets [\,p_1 B_1 \mid \cdots \mid p_K B_K\,]$, \;
-       $\hat{A} \gets [\,A_1; \cdots; A_K\,]$ \Comment{$\hat{B}\hat{A} = D/s$}
+\State $\hat{B} \gets [\,p_1 B_1 \mid \cdots \mid p_K B_K\,]$
+\State $\hat{A} \gets [\,A_1; \cdots; A_K\,]$ \Comment{$\hat{B}\hat{A} = D/s$}
 \State $Q_B R_B \gets \mathrm{QR}(\hat{B})$, \; $Q_A R_A \gets \mathrm{QR}(\hat{A}^{\top})$
 \State $U_c\,\Sigma\,V_c^{\top} \gets \mathrm{SVD}(R_B R_A^{\top})$
 \State $U \gets Q_B U_c$, \; $V \gets Q_A V_c$
@@ -196,7 +196,7 @@ framework and a numerical library. CLASP therefore keeps one model per cluster a
 assigns clients to clusters by the \emph{direction} of their updates, following the
 idea of clustered federated learning~\cite{sattler2021clustered}.
 
-\paragraph{Update representation.}
+\paragraph{Update representation}
 The update used for clustering is what client $i$ changed in the round: its adapter
 product minus that of the adapter it started from,
 \begin{equation}
@@ -209,7 +209,7 @@ vector $u_i$ is the concatenation of $\operatorname{vec}(\delta_i)$ over all ada
 modules of all layers (\texttt{clustering.flatten\_update}). The scaling $s$ is
 omitted because it is shared by all clients and cancels in the cosine below.
 
-\paragraph{Similarity.}
+\paragraph{Similarity}
 Two clients are compared by the cosine of the angle between their updates,
 \begin{equation}
   \operatorname{sim}(u_i, u_j) = \frac{u_i^{\top} u_j}{\lVert u_i\rVert\,\lVert u_j\rVert}
@@ -230,8 +230,8 @@ at most $10^{-12}$ times the largest one in the round. Such a client, like a cli
 that sent no update, keeps its current cluster, and the decision record lists it
 with the reason.
 
-\paragraph{Grouping by update direction.}
-Clients are split into $k$ clusters (k = 2 in our experiments) by $k$-means on the
+\paragraph{Grouping by update direction}
+Clients are split into $k$ clusters ($k = 2$ in our experiments) by $k$-means on the
 unit vectors $\hat{u}_i = u_i/\lVert u_i\rVert$. For unit vectors
 $\lVert \hat{u}_i - \hat{u}_j\rVert^2 = 2 - 2\operatorname{sim}(u_i,u_j)$, so the
 distance of a point to a cluster centroid can be computed from the similarity matrix
@@ -249,7 +249,7 @@ cluster labels are matched to the existing cluster identifiers so that a cluster
 keeps its model and only the clients that changed group are moved
 (\texttt{clustering.ClusterAssigner.recluster}).
 
-\paragraph{Aggregation and redistribution per cluster.}
+\paragraph{Aggregation and redistribution per cluster}
 In each round, every cluster aggregates (Algorithm~\ref{alg:svd}) only the uploads of
 clients that trained from that cluster's model in that round. Re-clustering is
 evaluated after aggregation; a client moved to another cluster then receives that
@@ -257,7 +257,7 @@ cluster's model for the next round. A client therefore never contributes to, or
 trains from, a cluster it was not in at the start of the round
 (\texttt{federation.MultiClusterFederation.run\_round}).
 
-\paragraph{Fixed and dynamic membership.}
+\paragraph{Fixed and dynamic membership}
 Every client starts in a cluster given by its project type (the \emph{warm start}).
 With \emph{fixed} membership the assignment never changes; this is the baseline in
 our clustering comparison. With \emph{dynamic} membership the server re-runs the
@@ -273,7 +273,7 @@ simulation's round driver (\texttt{federation.MultiClusterFederation}) and in th
 driver of the code-model experiment, which trains real clients on the GPU, folds
 their residuals with Eq.~\eqref{eq:residual}, re-clusters, redistributes, checks
 isolation from its saved checkpoints and can resume an interrupted run
-(\texttt{experiments/clustering-static-vs-dynamic/real\_driver.py}). On the live system re-clustering
+(\path{experiments/clustering-static-vs-dynamic/real_driver.py}). On the live system re-clustering
 currently runs only when an operator requests it (\texttt{POST /recluster}).
 \emph{Proposed (not yet implemented):} an automatic trigger on the live server,
 using the same schedule.

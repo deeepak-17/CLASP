@@ -1,6 +1,6 @@
 {
   "static": {
-    "complete": false,
+    "complete": true,
     "decisions": {
       "1": {
         "decision": "static_mode",
@@ -28,6 +28,81 @@
         "cluster_seconds": 0.0
       },
       "2": {
+        "decision": "static_mode",
+        "reason": "static arm: membership never re-evaluated",
+        "due": false,
+        "moved": {},
+        "assignment_before": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "assignment_after": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "similarity": null,
+        "clients_clustered": null,
+        "cluster_seconds": 0.0
+      },
+      "3": {
+        "decision": "static_mode",
+        "reason": "static arm: membership never re-evaluated",
+        "due": false,
+        "moved": {},
+        "assignment_before": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "assignment_after": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "similarity": null,
+        "clients_clustered": null,
+        "cluster_seconds": 0.0
+      },
+      "4": {
+        "decision": "static_mode",
+        "reason": "static arm: membership never re-evaluated",
+        "due": false,
+        "moved": {},
+        "assignment_before": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "assignment_after": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "similarity": null,
+        "clients_clustered": null,
+        "cluster_seconds": 0.0
+      },
+      "5": {
         "decision": "static_mode",
         "reason": "static arm: membership never re-evaluated",
         "due": false,
@@ -125,9 +200,117 @@
           "aggregate_seconds": 3.83,
           "kept_previous": false
         }
+      },
+      "3": {
+        "scientific": {
+          "contributors": [
+            "scientific/client-numpy",
+            "scientific/client-pandas",
+            "scientific/client-scikit-learn"
+          ],
+          "weights_normalized": [
+            0.27553109904593687,
+            0.36120108419306063,
+            0.3632678167610025
+          ],
+          "reconstruction_error_mean": 0.330975,
+          "reconstruction_error_max": 0.522486,
+          "sha256": "c510662d656e6df48ad6e44fe053d89bbe290826ec852c88644990cef2ade95f",
+          "aggregate_seconds": 3.56,
+          "kept_previous": false
+        },
+        "web": {
+          "contributors": [
+            "web/client-flask",
+            "web/client-requests",
+            "web/client-werkzeug"
+          ],
+          "weights_normalized": [
+            0.26621134070344005,
+            0.1728470091901243,
+            0.5609416501064357
+          ],
+          "reconstruction_error_mean": 0.291171,
+          "reconstruction_error_max": 0.458107,
+          "sha256": "3ffbcf286c29802ea7adf331000e362d08108e323e1354335699f1598d7936ca",
+          "aggregate_seconds": 2.72,
+          "kept_previous": false
+        }
+      },
+      "4": {
+        "scientific": {
+          "contributors": [
+            "scientific/client-numpy",
+            "scientific/client-pandas",
+            "scientific/client-scikit-learn"
+          ],
+          "weights_normalized": [
+            0.27553109904593687,
+            0.36120108419306063,
+            0.3632678167610025
+          ],
+          "reconstruction_error_mean": 0.315874,
+          "reconstruction_error_max": 0.498374,
+          "sha256": "e5ab9f0309e1ee8c9f0df3380f6049d38b3a85d552e87a29fc83a75ca0284c31",
+          "aggregate_seconds": 3.33,
+          "kept_previous": false
+        },
+        "web": {
+          "contributors": [
+            "web/client-flask",
+            "web/client-requests",
+            "web/client-werkzeug"
+          ],
+          "weights_normalized": [
+            0.26621134070344005,
+            0.1728470091901243,
+            0.5609416501064357
+          ],
+          "reconstruction_error_mean": 0.273995,
+          "reconstruction_error_max": 0.434216,
+          "sha256": "e29fb43b3f6dc042bcd36b0779e2ca3d389ce62fa2861ceecb560c3467519604",
+          "aggregate_seconds": 2.74,
+          "kept_previous": false
+        }
+      },
+      "5": {
+        "scientific": {
+          "contributors": [
+            "scientific/client-numpy",
+            "scientific/client-pandas",
+            "scientific/client-scikit-learn"
+          ],
+          "weights_normalized": [
+            0.27553109904593687,
+            0.36120108419306063,
+            0.3632678167610025
+          ],
+          "reconstruction_error_mean": 0.301216,
+          "reconstruction_error_max": 0.486993,
+          "sha256": "ae99dc4771ff5bfa25fdcce13ad4b4e06d0daf1df26a2943e177e7eb34e7d465",
+          "aggregate_seconds": 3.86,
+          "kept_previous": false
+        },
+        "web": {
+          "contributors": [
+            "web/client-flask",
+            "web/client-requests",
+            "web/client-werkzeug"
+          ],
+          "weights_normalized": [
+            0.26621134070344005,
+            0.1728470091901243,
+            0.5609416501064357
+          ],
+          "reconstruction_error_mean": 0.257998,
+          "reconstruction_error_max": 0.415573,
+          "sha256": "4aad326688758a83c44a640988fa7297058458da56d0c8d3968ba0a5d9222a5f",
+          "aggregate_seconds": 3.56,
+          "kept_previous": false
+        }
       }
     },
-    "rounds_done": 2,
+    "rounds_done": 5,
     "config": {
       "experiment": "clustering-static-vs-dynamic",
       "owner": "P2 Prasanth",
@@ -180,6 +363,453 @@
         "kmeans_seed": 0,
         "update_definition": "delta_W(adapter returned) - delta_W(adapter the client started from)",
         "mode": "static"
+      },
+      "evaluation": {
+        "primary": "held-out code completion (edge.completion_eval) on each client's held_out split",
+        "secondary": "held-out perplexity of the composite the client is served",
+        "per_round": true,
+        "per_client": true,
+        "training_data_metrics": "logged separately, never used for quality claims"
+      },
+      "composition": {
+        "rule": "C_t[c] = SVD_r(sum_k w_k (C_{t-1}[c] + d_k)), sum_k w_k = 1; C_0 = 0",
+        "client_trains": "fresh rank-r residual d_k on frozen base + 1.0 * C_{t-1}[c] (D3, alpha 1)",
+        "cluster_alpha": 1.0,
+        "local_seed": "local_training.seed + round - 1 (same for every client in a round)"
+      },
+      "eval_settings": {
+        "max_examples": 60,
+        "stride": 7,
+        "prompt_tokens": 512,
+        "max_new_tokens": 48,
+        "batch_size": 4,
+        "seq_len": 1024,
+        "seed": 0,
+        "base_model": "deepseek-ai/deepseek-coder-1.3b-base"
+      }
+    },
+    "matched_config_sha256": "7572ac34437658105adf4f62ba1a496c2ffbe40c3ca0c43b98ee0fd5e1af9e92"
+  },
+  "dynamic": {
+    "complete": true,
+    "decisions": {
+      "1": {
+        "decision": "not_due",
+        "reason": "round 1 not in schedule [2]",
+        "due": false,
+        "moved": {},
+        "assignment_before": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "assignment_after": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "similarity": null,
+        "clients_clustered": null,
+        "cluster_seconds": 0.0
+      },
+      "2": {
+        "decision": "fallback",
+        "reason": "weak separation (within-between gap 0.044 < 0.1)",
+        "due": true,
+        "moved": {},
+        "assignment_before": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "assignment_after": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "similarity": [
+          [
+            1.0,
+            0.06596997316445029,
+            0.07052373427546975,
+            0.045391447116544234,
+            0.05755321273953878,
+            0.06789514889642356
+          ],
+          [
+            0.06596997316445029,
+            1.0,
+            0.08613243223510715,
+            0.10344445687100365,
+            0.06363190975020443,
+            0.10532771237812857
+          ],
+          [
+            0.07052373427546975,
+            0.08613243223510715,
+            1.0,
+            0.06254846304195442,
+            0.04940443025552269,
+            0.08077587610325591
+          ],
+          [
+            0.045391447116544234,
+            0.10344445687100365,
+            0.06254846304195442,
+            1.0,
+            -0.0028905937534135207,
+            0.18645366246114375
+          ],
+          [
+            0.05755321273953878,
+            0.06363190975020443,
+            0.04940443025552269,
+            -0.0028905937534135207,
+            1.0,
+            -0.010699485953082236
+          ],
+          [
+            0.06789514889642356,
+            0.10532771237812857,
+            0.08077587610325591,
+            0.18645366246114375,
+            -0.010699485953082236,
+            1.0
+          ]
+        ],
+        "clients_clustered": [
+          "scientific/client-numpy",
+          "scientific/client-pandas",
+          "scientific/client-scikit-learn",
+          "web/client-flask",
+          "web/client-requests",
+          "web/client-werkzeug"
+        ],
+        "cluster_seconds": 0.45
+      },
+      "3": {
+        "decision": "not_due",
+        "reason": "round 3 not in schedule [2]",
+        "due": false,
+        "moved": {},
+        "assignment_before": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "assignment_after": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "similarity": null,
+        "clients_clustered": null,
+        "cluster_seconds": 0.0
+      },
+      "4": {
+        "decision": "not_due",
+        "reason": "round 4 not in schedule [2]",
+        "due": false,
+        "moved": {},
+        "assignment_before": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "assignment_after": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "similarity": null,
+        "clients_clustered": null,
+        "cluster_seconds": 0.0
+      },
+      "5": {
+        "decision": "not_due",
+        "reason": "round 5 not in schedule [2]",
+        "due": false,
+        "moved": {},
+        "assignment_before": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "assignment_after": {
+          "web/client-flask": "web",
+          "web/client-requests": "web",
+          "web/client-werkzeug": "web",
+          "scientific/client-numpy": "scientific",
+          "scientific/client-pandas": "scientific",
+          "scientific/client-scikit-learn": "scientific"
+        },
+        "similarity": null,
+        "clients_clustered": null,
+        "cluster_seconds": 0.0
+      }
+    },
+    "aggregates": {
+      "1": {
+        "scientific": {
+          "contributors": [
+            "scientific/client-numpy",
+            "scientific/client-pandas",
+            "scientific/client-scikit-learn"
+          ],
+          "weights_normalized": [
+            0.275531,
+            0.361201,
+            0.363268
+          ],
+          "reconstruction_error_mean": 0.011743,
+          "reconstruction_error_max": 0.028018,
+          "sha256": "1f92381c35c3e27228b5a92c5216440f09cd84c0d26c26176ee679f38c66152e",
+          "aggregate_seconds": 14.65,
+          "kept_previous": false
+        },
+        "web": {
+          "contributors": [
+            "web/client-flask",
+            "web/client-requests",
+            "web/client-werkzeug"
+          ],
+          "weights_normalized": [
+            0.266211,
+            0.172847,
+            0.560942
+          ],
+          "reconstruction_error_mean": 0.017915,
+          "reconstruction_error_max": 0.051903,
+          "sha256": "e2cbd74f9db2b0f60fd5bf67ae91e416b85f02e74f048060d937b52dd0e01533",
+          "aggregate_seconds": 14.49,
+          "kept_previous": false
+        }
+      },
+      "2": {
+        "scientific": {
+          "contributors": [
+            "scientific/client-numpy",
+            "scientific/client-pandas",
+            "scientific/client-scikit-learn"
+          ],
+          "weights_normalized": [
+            0.27553109904593687,
+            0.36120108419306063,
+            0.3632678167610025
+          ],
+          "reconstruction_error_mean": 0.336632,
+          "reconstruction_error_max": 0.525596,
+          "sha256": "1d4a39bcb21029bafff32b874f574eae232ca52edb52bf7c0c764a2a536b8b6d",
+          "aggregate_seconds": 3.94,
+          "kept_previous": false
+        },
+        "web": {
+          "contributors": [
+            "web/client-flask",
+            "web/client-requests",
+            "web/client-werkzeug"
+          ],
+          "weights_normalized": [
+            0.26621134070344005,
+            0.1728470091901243,
+            0.5609416501064357
+          ],
+          "reconstruction_error_mean": 0.301425,
+          "reconstruction_error_max": 0.47262,
+          "sha256": "1e3c176e007c73a055dca0ae90d765e5bb6ba4f5d54c4411a46044fb671babdd",
+          "aggregate_seconds": 3.34,
+          "kept_previous": false
+        }
+      },
+      "3": {
+        "scientific": {
+          "contributors": [
+            "scientific/client-numpy",
+            "scientific/client-pandas",
+            "scientific/client-scikit-learn"
+          ],
+          "weights_normalized": [
+            0.27553109904593687,
+            0.36120108419306063,
+            0.3632678167610025
+          ],
+          "reconstruction_error_mean": 0.331319,
+          "reconstruction_error_max": 0.522548,
+          "sha256": "711e38a90d13b7abbdcdf91dc192ce6edbca197406765d33f0ef3f0e90154b28",
+          "aggregate_seconds": 2.06,
+          "kept_previous": false
+        },
+        "web": {
+          "contributors": [
+            "web/client-flask",
+            "web/client-requests",
+            "web/client-werkzeug"
+          ],
+          "weights_normalized": [
+            0.26621134070344005,
+            0.1728470091901243,
+            0.5609416501064357
+          ],
+          "reconstruction_error_mean": 0.291683,
+          "reconstruction_error_max": 0.45796,
+          "sha256": "24d5cb906417165d1e0c0e1706f2715eba4c8003007f66a803268fcaeb1364a4",
+          "aggregate_seconds": 1.92,
+          "kept_previous": false
+        }
+      },
+      "4": {
+        "scientific": {
+          "contributors": [
+            "scientific/client-numpy",
+            "scientific/client-pandas",
+            "scientific/client-scikit-learn"
+          ],
+          "weights_normalized": [
+            0.27553109904593687,
+            0.36120108419306063,
+            0.3632678167610025
+          ],
+          "reconstruction_error_mean": 0.316439,
+          "reconstruction_error_max": 0.498478,
+          "sha256": "d9ad00bbe2f4f565663a1a6d64b712f930e152a6dd14ab8d25d358781b12b84d",
+          "aggregate_seconds": 2.83,
+          "kept_previous": false
+        },
+        "web": {
+          "contributors": [
+            "web/client-flask",
+            "web/client-requests",
+            "web/client-werkzeug"
+          ],
+          "weights_normalized": [
+            0.26621134070344005,
+            0.1728470091901243,
+            0.5609416501064357
+          ],
+          "reconstruction_error_mean": 0.273634,
+          "reconstruction_error_max": 0.434245,
+          "sha256": "54e2ac0e6722db03e863d3f08650095e91cf89f83d687aa332cc6b4c4b404524",
+          "aggregate_seconds": 2.75,
+          "kept_previous": false
+        }
+      },
+      "5": {
+        "scientific": {
+          "contributors": [
+            "scientific/client-numpy",
+            "scientific/client-pandas",
+            "scientific/client-scikit-learn"
+          ],
+          "weights_normalized": [
+            0.27553109904593687,
+            0.36120108419306063,
+            0.3632678167610025
+          ],
+          "reconstruction_error_mean": 0.301167,
+          "reconstruction_error_max": 0.486941,
+          "sha256": "905d8017090ef8e3a94519624eceefce370b0ecebe4787e40a5bb9786d09a8cc",
+          "aggregate_seconds": 2.98,
+          "kept_previous": false
+        },
+        "web": {
+          "contributors": [
+            "web/client-flask",
+            "web/client-requests",
+            "web/client-werkzeug"
+          ],
+          "weights_normalized": [
+            0.26621134070344005,
+            0.1728470091901243,
+            0.5609416501064357
+          ],
+          "reconstruction_error_mean": 0.25792,
+          "reconstruction_error_max": 0.415277,
+          "sha256": "68de679d39a61f6d80b4455c4529484dc4457e2e603a078b7738f01158d77032",
+          "aggregate_seconds": 2.85,
+          "kept_previous": false
+        }
+      }
+    },
+    "rounds_done": 5,
+    "config": {
+      "experiment": "clustering-static-vs-dynamic",
+      "owner": "P2 Prasanth",
+      "seed": 0,
+      "rounds": 5,
+      "base_model": "deepseek-ai/deepseek-coder-1.3b-base",
+      "quantization": {
+        "load_in_4bit": true,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_compute_dtype": "bfloat16"
+      },
+      "lora": {
+        "r": 16,
+        "alpha": 16,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ],
+        "dropout": 0.0
+      },
+      "local_training": {
+        "max_steps": 200,
+        "seq_len": 1024,
+        "fedprox_mu": 0.01,
+        "lr": 0.0002,
+        "seed": 0
+      },
+      "aggregation": "svd",
+      "client_weights": "training_tokens",
+      "clients": {
+        "web/client-flask": "web",
+        "web/client-requests": "web",
+        "web/client-werkzeug": "web",
+        "scientific/client-numpy": "scientific",
+        "scientific/client-pandas": "scientific",
+        "scientific/client-scikit-learn": "scientific"
+      },
+      "cluster_ids": [
+        "scientific",
+        "web"
+      ],
+      "clustering": {
+        "k": 2,
+        "recluster_after_round": 2,
+        "recluster_every": null,
+        "min_cluster_size": 2,
+        "min_separation": 0.1,
+        "kmeans_seed": 0,
+        "update_definition": "delta_W(adapter returned) - delta_W(adapter the client started from)",
+        "mode": "dynamic"
       },
       "evaluation": {
         "primary": "held-out code completion (edge.completion_eval) on each client's held_out split",

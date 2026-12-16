@@ -55,7 +55,7 @@ project:
         does preventing that leak cost in completion quality?
 \end{itemize}
 
-\paragraph{Contributions.}
+\paragraph{Contributions}
 \begin{enumerate}
   \item \emph{A system (implemented).} CLASP, an on-premise federated fine-tuning
         pipeline for a 1.3B-parameter code model with 4-bit weights that runs on
@@ -69,27 +69,31 @@ project:
         client started from and computed from the factors; a grouping replaces the
         current one only if it passes size and separation checks, and every decision
         is logged (Section~\ref{sec:method-clustering}).
-  \item \emph{A controlled comparison of merging rules (in progress).} Naive factor
-        averaging, FFA-LoRA, FLoRA and SVD truncation on the same client updates,
-        measured separately for reconstruction error and for held-out quality.
-  \item \emph{An evaluation protocol for code without benchmarks (in progress).}
-        Per-client held-out completion and perplexity, with clustering, merging and
-        composition ablations as evidence for the research questions.
+  \item \emph{Measured: reconstruction error of four merging rules (RQ2).} Naive
+        factor averaging, FFA-LoRA, FLoRA and SVD truncation on the same real client
+        updates, reported with the output width each rule needs
+        (Section~\ref{sec:results-agg}). Held-out quality of the adapters these rules
+        produce has not been measured yet.
+  \item \emph{Measured: fixed versus dynamic cluster membership on the code model
+        (RQ2).} A five-round comparison of the two membership policies with every
+        other setting matched, scored per client on held-out files, with the
+        re-clustering decisions logged (Section~\ref{sec:results-clustering}).
 \end{enumerate}
+RQ1, RQ3 and RQ4 are studied by the companion tracks of this project (non-federated
+baselines, adapter composition, and differential privacy with a membership-inference
+attack); this draft reports none of their results.
 
-\paragraph{Scope of the evidence in this draft.}
-% STATUS PARAGRAPH: remove or rewrite once the held-out evaluations exist.
-The measurements available so far are limited, and we state them as such. On real
-adapters (one trained round, seed~0, the three web clients), SVD truncation to rank
-16 leaves a mean relative reconstruction error of 17.2\% over 96 modules, against
-33.0\% for naive factor averaging, while FLoRA is exact at a factor width of 48
-(Fig.~\ref{fig:agg-error}). Reconstruction error is not completion quality: no merged
-real adapter has yet been scored on held-out code. In a synthetic simulation a
-lower reconstruction error did not imply a lower training error. The real
-static-versus-dynamic comparison on the code model is running
-(Section~\ref{sec:results-clustering}): with fixed membership, held-out perplexity of
-the served cluster model fell for all six clients over the first two rounds, while
-exact match moved by at most two of 60 problems, so we do not yet claim better
-completion. On the real round-2 updates the re-clustering rule finds no separation
-between the two domains and keeps the initial grouping. All results here come from a
-single seed.
+\paragraph{Scope of the evidence in this draft}
+On real adapters (one trained round, seed~0, the three web clients), SVD truncation
+to rank 16 leaves a mean relative reconstruction error of 17.2\% over 96 modules,
+against 33.0\% for naive factor averaging, while FLoRA is exact at a factor width of
+48 (Fig.~\ref{fig:agg-error}). Reconstruction error is not completion quality, and
+in a synthetic simulation a lower reconstruction error did not imply a lower training
+error. In the five-round static-versus-dynamic comparison on the code model
+(Section~\ref{sec:results-clustering}), held-out perplexity of the served cluster
+model fell for all six clients in every round, by 1.4--5.0\% in total (seed~0),
+while exact match moved by at most two of 60 problems, so we do not claim better
+completion. On the real round-2 updates the re-clustering rule found no separation
+between the two domains and kept the initial grouping, so both arms served the same
+clusters; what remains between them is a training-run difference, whose size across
+seeds is reported in Section~\ref{sec:results-seeds}.

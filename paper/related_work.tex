@@ -4,7 +4,7 @@
 % against the paper notes in experiments/aggregation-baselines/STUDY_NOTES_federated_LoRA.md
 % (sections 0.2 and 2.1-2.5 record which parts of each paper were read and verified).
 
-\paragraph{Aggregating federated LoRA adapters.}
+\paragraph{Aggregating federated LoRA adapters}
 Low-rank adaptation (LoRA) is a natural fit for federated fine-tuning of large
 models: each client trains a small pair of factors $B_k A_k$ on top of a frozen
 base weight $W_0$, so only the factors have to be communicated. FedIT applies
@@ -37,7 +37,7 @@ not lossless when the clients' updates together span more than $r$ directions. A
 lower reconstruction error does not by itself imply better downstream quality, so
 we compare these methods on both measures.
 
-\paragraph{Clustered and personalized federated LoRA.}
+\paragraph{Clustered and personalized federated LoRA}
 Because CLASP aggregates within clusters, it is related to clustered federated
 learning. IFCA lets each client select the cluster model with the lowest local
 loss~\cite{ghosh2020ifca}, and Sattler et al.\ split clients by the cosine similarity

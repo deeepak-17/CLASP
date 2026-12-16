@@ -3,6 +3,11 @@
     .venv\\Scripts\\python.exe experiments\\clustering-static-vs-dynamic\\run_real.py --arm static
     .venv\\Scripts\\python.exe experiments\\clustering-static-vs-dynamic\\run_real.py --arm dynamic
 
+Repeat seeds (Dec 14): add ``--seed 1`` (or 2). The configs are derived from
+the seed-0 files by ``real_driver.config_for_seed`` (only the training,
+k-means and top-level seeds change) and written to ``results/real_seed1/<arm>``;
+seed 0 keeps its configs, its run identity and ``results/real/<arm>``.
+
 Each arm runs in its own process and its own output directory
 (``results/real/<arm>/``), so the arms share no mutable state; both read the
 same configs (checked to differ only in ``clustering.mode``) and start from
@@ -40,9 +45,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from real_driver import (  # noqa: E402
-    REPO, Driver, DriverError, EvalJob, TrainJob, check_arms_matched, load_arm, short,
+    REPO, Driver, DriverError, EvalJob, TrainJob, check_arms_matched, check_seed_matched,
+    config_for_seed, load_arm, short, check_package_origins, pin_repo_packages,
 )
 
+CHILD_ENV = pin_repo_packages()      # this repo's edge/cluster/contracts/evaluation first
 CORPUS = REPO / "datasets" / "materialized"
 PY = sys.executable
 
@@ -55,7 +62,7 @@ class SubprocessGPUBackend:
         self.log = log
 
     def _run(self, cmd, log_path: Path, what: str) -> float:
-        env = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONIOENCODING="utf-8")
+        env = dict(CHILD_ENV, PYTHONUNBUFFERED="1", PYTHONIOENCODING="utf-8")
         t0 = time.time()
         with open(log_path, "w", encoding="utf-8") as fh:
             fh.write("$ " + " ".join(str(c) for c in cmd) + "\n")
@@ -110,14 +117,24 @@ def main() -> int:
     ap.add_argument("--arm", required=True, choices=["static", "dynamic"])
     ap.add_argument("--out", help="output directory (default results/real/<arm>)")
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--seed", type=int, default=0,
+                    help="run seed (repeat) under real_driver's seed policy; 0 = the configs "
+                         "on disk, unchanged. Seed s > 0 writes to results/real_seed<s>/<arm>")
     args = ap.parse_args()
 
-    static, dynamic = load_arm("static"), load_arm("dynamic")
+    static0, dynamic0 = load_arm("static"), load_arm("dynamic")
+    check_arms_matched(static0, dynamic0)
+    static, dynamic = config_for_seed(static0, args.seed), config_for_seed(dynamic0, args.seed)
     check_arms_matched(static, dynamic)
+    check_seed_matched(static0, static)
+    check_seed_matched(dynamic0, dynamic)
     cfg = static if args.arm == "static" else dynamic
     if args.smoke:
         cfg = smoke_config(cfg)
-    out = Path(args.out) if args.out else HERE / "results" / ("smoke" if args.smoke else "real") / args.arm
+    kind = "smoke" if args.smoke else "real"
+    if args.seed:
+        kind += f"_seed{args.seed}"
+    out = Path(args.out) if args.out else HERE / "results" / kind / args.arm
     log_path = out / "driver.log"
     out.mkdir(parents=True, exist_ok=True)
 
@@ -127,6 +144,19 @@ def main() -> int:
         with open(log_path, "a", encoding="utf-8") as fh:
             fh.write(line + "\n")
 
+    try:
+        origins = check_package_origins()
+        child = subprocess.run([PY, "-c", "import json,real_driver as r;"
+                                "print(json.dumps(r.check_package_origins()))"],
+                               cwd=str(HERE), env=CHILD_ENV, capture_output=True, text=True)
+        if child.returncode != 0:
+            raise DriverError(f"child processes would import packages from elsewhere: "
+                              f"{child.stderr[-1500:]}")
+    except DriverError as exc:
+        log(f"STOPPED: {exc}")
+        return 1
+    log(f"[{args.arm}] seed {args.seed}; packages from {origins}; training seeds "
+        f"{[cfg['local_training']['seed'] + t - 1 for t in range(1, cfg['rounds'] + 1)]}")
     backend = SubprocessGPUBackend(CORPUS, log)
     driver = Driver(cfg=cfg, arm=args.arm, out=out, backend=backend, log=log)
     try:

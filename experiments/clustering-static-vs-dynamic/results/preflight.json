@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-10T15:37:22Z",
+  "utc": "2026-12-13T10:25:54Z",
   "status": "READY",
   "checks": [
     {
@@ -101,13 +101,13 @@
     {
       "check": "data audit (fingerprints, split leakage)",
       "ok": true,
-      "detail": "PASS at 2026-12-10T15:25:34Z (data_audit.py)",
+      "detail": "PASS at 2026-12-13T10:25:37Z (data_audit.py)",
       "blocking": true
     },
     {
       "check": "disk space",
       "ok": true,
-      "detail": "14 GiB free",
+      "detail": "23 GiB free",
       "blocking": false
     },
     {

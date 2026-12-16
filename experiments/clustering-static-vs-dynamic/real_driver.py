@@ -64,6 +64,53 @@ import yaml
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 
+# This repository's own packages. The shared .venv's editable installs can point
+# at another checkout (on Dec 14 edge/contracts/evaluation were re-installed from
+# a teammate's worktree on another branch); the experiment must run the code in
+# THIS repository, the code seed 0 ran with. run_real.py and the tests put these
+# first on sys.path and on the children's PYTHONPATH.
+REPO_PACKAGE_SRC = [REPO / "services" / "edge" / "src", REPO / "contracts" / "src",
+                    REPO / "services" / "evaluation" / "src", REPO / "services" / "cluster" / "src"]
+
+
+def pin_repo_packages(env: Optional[dict] = None) -> dict:
+    """Prepend REPO_PACKAGE_SRC to sys.path (this process) and return ``env`` with
+    PYTHONPATH set the same way (for child processes)."""
+    import sys
+
+    paths = [str(p) for p in REPO_PACKAGE_SRC]
+    for p in reversed(paths):
+        if p in sys.path:
+            sys.path.remove(p)
+        sys.path.insert(0, p)
+    env = dict(os.environ if env is None else env)
+    rest = [p for p in env.get("PYTHONPATH", "").split(os.pathsep) if p and p not in paths]
+    env["PYTHONPATH"] = os.pathsep.join(paths + rest)
+    return env
+
+
+def package_origins() -> Dict[str, str]:
+    """Where edge / cluster / contracts / evaluation are imported from (logged)."""
+    import importlib
+
+    out = {}
+    for name in ("edge", "cluster", "contracts", "evaluation"):
+        try:
+            out[name] = str(Path(importlib.import_module(name).__file__).resolve().parent)
+        except Exception as exc:  # noqa: BLE001 - recorded, not hidden
+            out[name] = f"import failed: {exc}"
+    return out
+
+
+def check_package_origins() -> Dict[str, str]:
+    origins = package_origins()
+    wrong = {k: v for k, v in origins.items()
+             if not Path(v).is_absolute() or not str(Path(v)).startswith(str(REPO))}
+    if wrong:
+        raise DriverError(f"packages imported from outside {REPO}: {wrong}")
+    return origins
+
+
 CLUSTER_ALPHA = 1.0
 RULE_ID = "d3-residual-fold-v1: C_t = SVD_r(sum_k w_k (C_{t-1} + d_k)), sum w = 1"
 
@@ -119,6 +166,61 @@ def check_arms_matched(static: dict, dynamic: dict) -> None:
 
 def local_seed(cfg: dict, round_id: int) -> int:
     return int(cfg["local_training"]["seed"]) + round_id - 1
+
+
+# --------------------------------------------------------------------------- #
+# repeat seeds (P2, Dec 14)
+# --------------------------------------------------------------------------- #
+# Seed policy for repeats of the experiment (run seed s = 0, 1, 2):
+#
+# * training (LoRA init + block sampling, edge.train_client set_determinism and
+#   random.Random(seed)): local_training.seed = LOCAL_SEED_STRIDE * s, so round
+#   t trains with seed STRIDE * s + t - 1. With a stride of 100 no round of run
+#   s reuses a training seed of run s' != s (5 rounds << 100). The naive choice
+#   local_training.seed = s would give run 1 the seeds 1..5, i.e. the same LoRA
+#   init and block draws as run 0's rounds 2..5, and understate seed variance.
+# * clustering: clustering.kmeans_seed = s (the k-means initialisation used
+#   when the dynamic arm's re-clustering is due).
+# * evaluation: eval_settings.seed stays 0. Evaluation is greedy and its
+#   examples are chosen by stride, not by seed, so every run seed scores the
+#   identical held-out examples (checked by examples_sha256) and the arms and
+#   seeds can be paired example by example.
+# * everything else (data, held-out split, initial membership, base model,
+#   rank, local budget, aggregation, evaluation settings) is unchanged.
+#
+# Run seed 0 is the configuration on disk, returned unchanged, so the seed-0
+# run identity (config_sha256) is not altered.
+LOCAL_SEED_STRIDE = 100
+SEED_FIELDS = ["clustering.kmeans_seed", "local_training.seed", "seed"]
+
+
+def config_for_seed(cfg: dict, run_seed: int) -> dict:
+    """The arm config for repeat ``run_seed`` under the seed policy above."""
+    run_seed = int(run_seed)
+    if run_seed < 0:
+        raise DriverError(f"run seed must be >= 0, got {run_seed}")
+    out = copy.deepcopy(cfg)
+    if run_seed == 0:
+        return out
+    if int(cfg.get("seed", -1)) != 0 or int(cfg["local_training"]["seed"]) != 0:
+        raise DriverError("config_for_seed expects the seed-0 config as its input")
+    out["seed"] = run_seed
+    out["local_training"]["seed"] = LOCAL_SEED_STRIDE * run_seed
+    out["clustering"]["kmeans_seed"] = run_seed
+    return out
+
+
+def check_seed_matched(seed0: dict, other: dict) -> None:
+    """A repeat may differ from the seed-0 config only in the seed fields."""
+    differ = config_diff(seed0, other)
+    if "clustering.mode" in differ:
+        raise DriverError("seed check compares the same arm only")
+    if not set(differ) <= set(SEED_FIELDS):
+        raise DriverError(f"seed repeat differs from seed 0 outside the seed fields: {differ}")
+
+
+def training_seeds(cfg: dict, rounds: Optional[int] = None) -> List[int]:
+    return [local_seed(cfg, t) for t in range(1, int(rounds or cfg["rounds"]) + 1)]
 
 
 # --------------------------------------------------------------------------- #

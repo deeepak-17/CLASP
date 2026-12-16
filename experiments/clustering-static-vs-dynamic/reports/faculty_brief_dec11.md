@@ -1,9 +1,9 @@
 # CLASP P2 (Prasanth) — status for faculty, Fri Dec 11, 2026
 
-**Real run status at the time of writing:** static arm, rounds 0–2 complete (3–5 running);
-dynamic arm not started yet (it runs after static; ~5 h). Every number below is copied from
-`reports/real_comparison_partial.md`, which `export_real.py` builds from the saved run files.
-Seed 0, one run: no error bars.
+**Real run status at the time of writing (09:10):** static arm, rounds 0–4 complete (round 5
+running, due ~10:00); dynamic arm not started yet (it runs after static; ~5 h). Every number
+below is copied from `reports/real_comparison_partial.md`, which `export_real.py` builds from
+the saved run files. Seed 0, one run: no error bars.
 
 ## What was done (Dec 4–10 tasks)
 1. **Scientific clients materialized from the real repositories** (numpy v2.1.3, pandas v2.2.3,
@@ -20,24 +20,25 @@ Seed 0, one run: no error bars.
 
 ## Real results so far — static clustering, held-out files only
 
-Model each client is served: base (round 0) and its cluster model after round 2.
+Model each client is served: base (round 0) and its cluster model after round 4.
 
-| Client | Exact match r0 → r2 | Edit similarity r0 → r2 | Perplexity r0 → r2 |
+| Client | Exact match r0 → r4 | Edit similarity r0 → r4 | Perplexity r0 → r4 |
 |---|---|---|---|
-| numpy | 0.117 → 0.133 | 0.391 → 0.429 | 2.735 → 2.703 |
-| pandas | 0.217 → 0.250 | 0.488 → 0.506 | 2.910 → 2.851 |
-| scikit-learn | 0.233 → 0.233 | 0.438 → 0.453 | 2.583 → 2.524 |
-| flask | 0.250 → 0.283 | 0.533 → 0.545 | 2.451 → 2.351 |
-| requests* | 0.200 → 0.200 | 0.427 → 0.446 | 3.467 → 3.360 |
-| werkzeug | 0.267 → 0.250 | 0.541 → 0.548 | 2.827 → 2.724 |
+| numpy | 0.117 → 0.133 | 0.391 → 0.425 | 2.735 → 2.699 |
+| pandas | 0.217 → 0.250 | 0.488 → 0.504 | 2.910 → 2.838 |
+| scikit-learn | 0.233 → 0.217 | 0.438 → 0.440 | 2.583 → 2.512 |
+| flask | 0.250 → 0.300 | 0.533 → 0.555 | 2.451 → 2.333 |
+| requests* | 0.200 → 0.200 | 0.427 → 0.431 | 3.467 → 3.329 |
+| werkzeug | 0.267 → 0.250 | 0.541 → 0.547 | 2.827 → 2.710 |
 
 \*requests has only 5 held-out completion problems (its held-out split is 2 small files);
 the others have 60. One problem = 0.017 exact match (0.2 for requests).
 
-- **Perplexity fell for all 6 clients** in round 1 and again in round 2.
-- **Edit similarity rose for all 6 clients** from round 0 to round 2.
-- **Exact match**: up for 3 clients, unchanged for 2, down for 1 (werkzeug, by one problem). These
-  changes are 0–2 problems out of 60, too small to call an improvement from one seed.
+- **Perplexity fell for all 6 clients in every round** (rounds 1, 2, 3 and 4).
+- **Edit similarity is above the base model for all 6 clients** at round 4, by 0.002–0.034.
+- **Exact match**: up for 3 clients (flask +3 problems, pandas +2, numpy +1), unchanged for 1,
+  down by one problem for 2 (scikit-learn, werkzeug). Too small to call a completion-quality
+  improvement from one seed.
 
 ## Dynamic re-clustering — preview, not the dynamic arm's result
 The dynamic rule (configs/dynamic.yaml) applied to the static arm's saved round-2 updates.
@@ -52,7 +53,7 @@ Rounds 1–2 are the same protocol in both arms, so this is the dynamic arm's ex
 
 ## Limitations (stated plainly)
 - One seed; small held-out sets (requests: 5 problems).
-- Rank-16 SVD truncation discards 30–34% of the cluster update per round from round 2 on
+- Rank-16 SVD truncation discards 27–34% of the folded cluster update per round from round 2 on
   (measured), because each round's residuals add new directions.
 - Synthetic mechanism results (where re-clustering repaired a mislabelled client) are kept
   separate and are **not** code-quality evidence.

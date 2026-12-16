@@ -1,8 +1,17 @@
 % CLASP draft: P2 sections (introduction, related work, method, aggregation results).
 % Overleaf: upload main.tex, intro.tex, related_work.tex, method.tex,
-% results_aggregation.tex, figures/agg_error.tex and refs.bib to the same project,
+% results_aggregation.tex, results_clustering.tex, results_seeds.tex, figures/*.tex and
+% refs.bib to the same project,
 % set main.tex as the main document, and compile (pdfLaTeX + BibTeX run automatically).
 \documentclass[conference]{IEEEtran}
+% Under XeTeX (e.g. Tectonic) use a Times clone so the layout matches pdfLaTeX's Times;
+% no effect under pdfLaTeX.
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
 \usepackage{amsmath,amssymb}
 \usepackage{cite}
 \usepackage{algorithm}
@@ -33,6 +42,7 @@
 \label{sec:results}
 \input{results_aggregation}
 \input{results_clustering}
+\input{results_seeds}
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
